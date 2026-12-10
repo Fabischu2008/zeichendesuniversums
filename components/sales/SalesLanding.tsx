@@ -121,7 +121,7 @@ export function SalesLanding() {
               </a>
             </div>
             <ul className="mt-6 space-y-1.5 text-sm text-[#f6efe2]/80">
-              <li>✦ 76 Seiten, sofort lesbar</li>
+              <li>✦ 76 Seiten als PDF, nach der Zahlung</li>
               <li>✦ Für alle 12 Sternzeichen</li>
               <li>✦ Mondtermine 2027 inklusive</li>
             </ul>
@@ -364,8 +364,8 @@ export function SalesLanding() {
               Für alle zwölf. Und ihre Gegenpole.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#c8bfd8]">
-              Du brauchst nur dein Geburtsdatum. Ein Buch reicht für die ganze
-              Familie – jedes Zeichen ist enthalten.
+              Du brauchst nur dein Geburtsdatum. Ein Exemplar beschreibt alle
+              zwölf Zeichen. Die PDF ist für deinen eigenen Gebrauch.
             </p>
             <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
               {SALES_SIGNS.map((item) => {
@@ -444,15 +444,15 @@ export function SalesLanding() {
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-[#c8bfd8]">
               Du bringst eine Situation mit, die dich gerade beschäftigt.
-              Gemeinsam schauen wir sie aus der dritten Perspektive an, bis sich
-              etwas löst und du klarer siehst.
+              Gemeinsam schauen wir sie aus der dritten Perspektive an. Der Call
+              ist eine Reflexion, kein zugesichertes Ergebnis und keine Beratung.
             </p>
             <ol className="mt-8 grid gap-4 md:grid-cols-2">
               {[
                 ["1", "Was ist wirklich passiert?", "Tatsachen trennen von der Geschichte, die du dir erzählst."],
                 ["2", "Dein Zeichen und dein Gegenpol", "Welches Muster ist aktiv – und welche Qualität fehlt dir jetzt?"],
                 ["3", "Der Blick aus dem Bewusstsein", "Aus dem stillen Beobachter wird sichtbar, was die Situation zeigen kann."],
-                ["4", "Dein nächster Schritt", "Du gehst mit einer neuen Sicht und einem machbaren Schritt."],
+                ["4", "Ein möglicher nächster Schritt", "Zum Schluss hältst du fest, was du als Nächstes tun kannst."],
               ].map(([n, title, body]) => (
                 <li
                   key={n}
@@ -526,7 +526,9 @@ export function SalesLanding() {
                 <p className="mt-2 text-3xl font-semibold text-[#e8d5a3]">
                   {eur(BOOK_PRICE)}
                 </p>
-                <p className="mt-1 text-xs text-[#c8bfd8]">einmalig · digital</p>
+                <p className="mt-1 text-xs text-[#c8bfd8]">
+                  Endpreis · PDF · keine Umsatzsteuer (§ 19 UStG)
+                </p>
                 <ul className="mt-6 space-y-2 text-sm leading-6 text-[#c8bfd8]">
                   <li>✦ 76 Seiten, Lila-Gold-Design</li>
                   <li>✦ Alle 12 Zeichen mit Gegenpol und vier Stufen</li>
@@ -538,7 +540,8 @@ export function SalesLanding() {
                   {bookCta}
                 </Link>
                 <p className="mt-3 text-xs text-[#c8bfd8]">
-                  Sofort lesen, auf jedem Gerät oder ausgedruckt.
+                  PDF nach vollständiger Zahlung. Du liest am Gerät oder druckst
+                  selbst. Kein Versand eines gedruckten Buchs.
                 </p>
               </article>
 
@@ -553,22 +556,79 @@ export function SalesLanding() {
                   {eur(CALL_PRICE)}
                 </p>
                 <p className="mt-1 text-xs text-[#c8bfd8]">
-                  Das Buch ist enthalten. Der Call sind 55,55 € extra.
+                  Ein Endpreis. Das digitale Buch ist enthalten. Keine
+                  Umsatzsteuer (§ 19 UStG).
                 </p>
                 <ul className="mt-6 space-y-2 text-sm leading-6 text-[#c8bfd8]">
                   <li>✦ Das komplette Buch</li>
                   <li>✦ Persönlicher Call, 20–30 Minuten</li>
                   <li>✦ Deine Situation aus der dritten Perspektive</li>
                   <li>✦ Zeichen und Gegenpol, auf dich angewendet</li>
-                  <li>✦ Du gehst mit einem klaren nächsten Schritt</li>
+                  <li>✦ Ein möglicher nächster Schritt, ohne Ergebnisgarantie</li>
                 </ul>
                 <Link href={CALL_CHECKOUT_HREF} className={`${goldBtn} mt-8 w-full`}>
                   Bundle wählen · {eur(CALL_PRICE)}
                 </Link>
                 <p className="mt-3 text-xs text-[#c8bfd8]">
-                  Nach dem Kauf wählst du deinen Termin.
+                  Nach der Zahlung wählst du den Termin auf der
+                  Bestätigungsseite. 20–30 Minuten.
                 </p>
               </article>
+            </div>
+
+            <div className="mx-auto mt-10 max-w-3xl space-y-3 text-sm leading-6 text-[#c8bfd8]">
+              <p>
+                22,22 € und 77,77 € sind Endpreise. Als Kleinunternehmer im
+                Sinne von § 19 UStG wird keine Umsatzsteuer ausgewiesen.
+              </p>
+              <p>
+                Das Buch ist ein digitales PDF mit 76 Seiten. Nach
+                vollständiger Zahlung speicherst du es auf der
+                Bestätigungsseite. An die Checkout-E-Mail geht es nur, wenn du
+                dort den Button nutzt. Ein gedrucktes Exemplar versenden wir
+                nicht. Die Datei ist für deinen eigenen Gebrauch und nicht zur
+                Weitergabe bestimmt.
+              </p>
+              <p>
+                Der Perspektivenwechsel ist ein Gespräch von 20–30 Minuten zu
+                einer Situation, die du mitbringst. Den Termin wählst du nach
+                der Zahlung über den Link auf der Bestätigungsseite. Das Buch
+                ist im Endpreis von {eur(CALL_PRICE)} enthalten.
+              </p>
+              <p>
+                Verbraucher haben ein 14-tägiges Widerrufsrecht. Bei digitalen
+                Inhalten kann es vorzeitig erlöschen, wenn du ausdrücklich
+                zustimmst, dass vor Ablauf der Frist mit der Ausführung begonnen
+                wird, und du bestätigst, dass du dein Widerrufsrecht dadurch
+                verlierst. Für den Call gilt dieselbe{" "}
+                <Link href="/widerruf" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  Widerrufsbelehrung
+                </Link>
+                . Einzelheiten auch in § 6 der{" "}
+                <Link href="/agb" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  AGB
+                </Link>
+                .
+              </p>
+              <p>
+                Buch und Call sind Reflexion. Sie ersetzen keine medizinische
+                oder psychotherapeutische Beratung. In einer akuten Krise wende
+                dich an eine Ärztin, einen Arzt oder eine Beratungsstelle.
+              </p>
+              <p className="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+                <Link href="/impressum" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  Impressum
+                </Link>
+                <Link href="/datenschutz" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  Datenschutz
+                </Link>
+                <Link href="/agb" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  AGB
+                </Link>
+                <Link href="/widerruf" className="underline underline-offset-4 hover:text-[#f6efe2]">
+                  Widerruf
+                </Link>
+              </p>
             </div>
           </div>
         </section>
@@ -611,6 +671,17 @@ export function SalesLanding() {
               Nur das Buch · {eur(BOOK_PRICE)}
             </Link>
           </div>
+          <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-[#c8bfd8]">
+            Es gelten die{" "}
+            <Link href="/agb" className="underline underline-offset-4 hover:text-[#f6efe2]">
+              AGB
+            </Link>
+            . Hinweise zum Widerruf stehen in der{" "}
+            <Link href="/widerruf" className="underline underline-offset-4 hover:text-[#f6efe2]">
+              Widerrufsbelehrung
+            </Link>
+            . Anbieter: {LEGAL_PROVIDER.name}, {LEGAL_PROVIDER.zipCity}.
+          </p>
         </section>
       </main>
 

@@ -90,12 +90,22 @@ export const SALES_FAQS = [
   {
     question: "Wie erhalte ich das Buch?",
     answer:
-      "Direkt nach dem Kauf als PDF-Download – wie ein Freebie, nur für dich. Optional kannst du es dir per Knopfdruck an die Checkout-E-Mail schicken. Am Ende liegen vier helle Vorlagen, die Tinte sparen.",
+      "Nach vollständiger Zahlung als PDF auf der Bestätigungsseite. Dort speicherst du die Datei; an die Checkout-E-Mail geht sie nur, wenn du den Button dafür nutzt. Ein gedrucktes Exemplar versenden wir nicht. Bei manchen Zahlarten, etwa SEPA, steht der Download erst, wenn die Zahlung bestätigt ist. Die Datei ist für deinen eigenen Gebrauch.",
+  },
+  {
+    question: "Sind 22,22 € und 77,77 € Endpreise?",
+    answer:
+      "Ja. Die auf der Website angegebenen Preise sind Endpreise. Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer ausgewiesen.",
   },
   {
     question: "Wie läuft der Perspektivenwechsel ab?",
     answer:
-      "Nach dem Kauf wählst du einen Termin. 20 bis 30 Minuten, eine konkrete Situation, die dich gerade beschäftigt. Das Buch musst du vorher nicht gelesen haben.",
+      "Nach vollständiger Zahlung wählst du auf der Bestätigungsseite einen Termin. 20 bis 30 Minuten, eine konkrete Situation, die dich gerade beschäftigt. Das digitale Buch ist im Preis von 77,77 € enthalten und muss vorher nicht gelesen sein. Der Call ist eine Reflexion, kein zugesichertes Ergebnis.",
+  },
+  {
+    question: "Kann ich widerrufen?",
+    answer:
+      "Verbraucher haben ein 14-tägiges Widerrufsrecht. Wie du es ausübst und wann es bei digitalen Inhalten vorzeitig erlöschen kann, steht in der Widerrufsbelehrung und in § 6 der AGB. Für den Call gilt dieselbe Widerrufsbelehrung.",
   },
   {
     question: "Wann fange ich am besten an?",
