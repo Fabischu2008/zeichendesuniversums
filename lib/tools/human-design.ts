@@ -164,6 +164,24 @@ function lineFromLongitude(longitude: number): number {
   return Math.min(6, Math.floor(inGate / LINE_SPAN) + 1);
 }
 
+/** Anzeigenamen. Die internen Schlüssel bleiben für die Berechnung. */
+export function labelHumanDesign(value: string): string {
+  const labels: Record<string, string> = {
+    "Manifesting Generator": "Manifestierender Generator",
+    Projector: "Projektor",
+    Reflector: "Reflektor",
+    Emotional: "Emotionale",
+    Sacral: "Sakrale",
+    Splenic: "Milz",
+    "Self-Projected": "Selbstprojizierte",
+    Lunar: "Mond",
+    "Single Definition": "Einfache Definition",
+    "Split Definition": "Geteilte Definition",
+    Milz: "Milzzentrum",
+  };
+  return labels[value] ?? value;
+}
+
 function strategyForType(type: HumanDesignType): string {
   switch (type) {
     case "Generator":
@@ -477,7 +495,7 @@ export function buildHumanDesignResult(input: {
 
   const incarnationTheme = `${signFromEclipticLongitude(
     birthLongitudes.sun,
-  )} · Gate ${consciousSunGate}/${consciousEarthGate}`;
+  )} · Tor ${consciousSunGate}/${consciousEarthGate}`;
   const incarnationCross = `Rechtwinkeliges Kreuz (${consciousSunGate}/${consciousEarthGate} | ${designSunGate}/${designEarthGate})`;
 
   const digestionOptions = ["Konsekutiv", "Alternierend", "Heiß", "Kalt", "Hochsensibel", "Wechselnd"];

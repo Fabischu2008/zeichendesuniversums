@@ -619,16 +619,19 @@ export default function AstroMapToolPage() {
 
             <AstroMapSvg lines={visibleLines} focusedLineId={focusedLineId} />
             <p className="text-xs text-black/55 dark:text-white/55">
-              Projektion: Natural Earth · Zeitzone: {result.meta?.tz ?? "—"} · UTC:{" "}
-              {result.meta?.utc ?? "—"}
+              Ortszeit: {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr
+              {result.meta?.tz ? ` (${result.meta.tz})` : ""}.
+              {result.meta?.utc
+                ? ` Das entspricht ${new Intl.DateTimeFormat("de-DE", {
+                    day: "2-digit",
+                    month: "2-digit",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    timeZone: "UTC",
+                  }).format(new Date(result.meta.utc))} UTC.`
+                : ""}
             </p>
-            {result.quality ? (
-              <p className="text-xs text-black/55 dark:text-white/55">
-                Validierung: MC/IC max. Fehler {result.quality.mcIcHourAngleMaxErrorHours.toFixed(4)} h ·
-                AC/DC max. Höhenfehler {result.quality.acDcAltitudeMaxErrorDegrees.toExponential(2)}°
-                ({result.quality.sampledPoints} Samples)
-              </p>
-            ) : null}
 
             <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {legendLines.map((line) => (

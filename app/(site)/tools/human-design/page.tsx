@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HumanDesignBodygraph } from "@/components/HumanDesignBodygraph";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import type {
-  HumanDesignGuidance,
-  HumanDesignResult,
+import {
+  labelHumanDesign,
+  type HumanDesignGuidance,
+  type HumanDesignResult,
 } from "@/lib/tools/human-design";
 import { backLink, btnPrimary, eyebrow, sectionCard } from "@/lib/ui";
 
@@ -339,7 +340,7 @@ export default function HumanDesignToolPage() {
                 Dein Ergebnis
               </h2>
               <p className="text-black/70 dark:text-white/70">
-                {birthdate}, {birthtime}
+                {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr Ortszeit
               </p>
               <p className="text-black/70 dark:text-white/70">{selectedLabel}</p>
             </div>
@@ -364,9 +365,9 @@ export default function HumanDesignToolPage() {
               subtitle="Die vier Eckpfeiler deines Designs"
             >
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <StatChip label="Typ" value={result.profileData.core.type} />
+                <StatChip label="Typ" value={labelHumanDesign(result.profileData.core.type)} />
                 <StatChip label="Profil" value={result.profileData.core.profile} />
-                <StatChip label="Autorität" value={result.profileData.core.authority} />
+                <StatChip label="Autorität" value={labelHumanDesign(result.profileData.core.authority)} />
                 <StatChip label="Strategie" value={result.profileData.core.strategy} />
               </div>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -395,14 +396,25 @@ export default function HumanDesignToolPage() {
                   />
                 </div>
                 <div className="space-y-3">
-                  <StatChip label="Definition" value={result.profileData.mechanics.definition} />
+                  <StatChip
+                    label="Definition"
+                    value={labelHumanDesign(result.profileData.mechanics.definition)}
+                  />
                   <StatChip
                     label="Definierte Zentren"
-                    value={result.profileData.mechanics.definedCenters.join(", ") || "-"}
+                    value={
+                      result.profileData.mechanics.definedCenters
+                        .map(labelHumanDesign)
+                        .join(", ") || "-"
+                    }
                   />
                   <StatChip
                     label="Offene Zentren"
-                    value={result.profileData.mechanics.openCenters.join(", ") || "-"}
+                    value={
+                      result.profileData.mechanics.openCenters
+                        .map(labelHumanDesign)
+                        .join(", ") || "-"
+                    }
                   />
                   <StatChip
                     label="Kanäle"

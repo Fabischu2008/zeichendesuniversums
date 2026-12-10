@@ -216,7 +216,7 @@ function southNodeSignExplanation(sign: string): string {
 }
 
 function moonNodeCalculationHint(): string {
-  return "Berechnung: mittlerer Mondknoten (ekliptikal), Whole-Sign-Häuser.";
+  return "Berechnung: mittlerer Mondknoten, Ganzzeichen-Häuser.";
 }
 
 function houseFieldHint(house: number): string {
@@ -446,7 +446,7 @@ export function AstroProfileDisplay({
         >
           <h3 className="text-xl font-semibold tracking-tight">Dein Chart</h3>
           <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-            Radix-Darstellung mit Whole-Sign-Häusern, Planeten und sensitiven Punkten.
+            Radix mit Ganzzeichen-Häusern, Planeten und sensitiven Punkten.
           </p>
           <div className="mt-6 flex justify-center">
             <AstroRadixChart chart={chart} />
