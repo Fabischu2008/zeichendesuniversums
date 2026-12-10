@@ -7,6 +7,7 @@ import type { ZodiacSign } from "@/lib/astro/signs";
 import { LEGAL_PROVIDER } from "@/lib/legal";
 import {
   BOOK_CHECKOUT_HREF,
+  BOOK_LANDING_PATH,
   BOOK_PREVIEWS,
   BOOK_PRICE,
   CALL_CHECKOUT_HREF,
@@ -67,7 +68,7 @@ export function SalesLanding() {
 
         <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0b0618]/80 backdrop-blur-md">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <Link href="/" className="inline-flex min-w-0 items-center gap-2">
+            <Link href={BOOK_LANDING_PATH} className="inline-flex min-w-0 items-center gap-2">
               <Image
                 src="/images/logo-eye-inline.png"
                 alt=""
@@ -629,7 +630,7 @@ export function SalesLanding() {
             <Link href="/widerruf" className="hover:text-[#f6efe2]">
               Widerruf
             </Link>
-            <Link href="/start" className="hover:text-[#f6efe2]">
+            <Link href="/" className="hover:text-[#f6efe2]">
               Zur Website
             </Link>
           </nav>

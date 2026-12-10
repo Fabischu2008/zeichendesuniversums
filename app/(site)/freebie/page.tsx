@@ -52,7 +52,7 @@ const freebieFaqs = [
   {
     question: "Was kann ich danach als nächsten Schritt machen?",
     answer:
-      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder tiefer mit Readings und Coaching arbeiten.",
+      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder ein persönliches Reading buchen.",
   },
 ] as const;
 

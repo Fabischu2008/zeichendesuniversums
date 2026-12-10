@@ -1,5 +1,8 @@
 import { CANONICAL_SITE_ORIGIN } from "@/lib/brand";
 
+/** Verkaufsseite „Dein Sternzeichen in Balance“. Die Startseite bleibt die Website. */
+export const BOOK_LANDING_PATH = "/buch";
+
 /**
  * Kanonische Basis-URL der Site (OG, Sitemap, E-Mails).
  *

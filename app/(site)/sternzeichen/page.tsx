@@ -75,7 +75,7 @@ const sternzeichenFaqs = [
   {
     question: "Was kann ich danach als nächsten Schritt machen?",
     answer:
-      "Nach dem Guide kannst du direkt in die Astrologie-Tools gehen oder mit Readings und Coaching tiefer einsteigen.",
+      "Nach dem Guide kannst du direkt in die Astrologie-Tools gehen oder ein persönliches Reading buchen.",
   },
 ] as const;
 

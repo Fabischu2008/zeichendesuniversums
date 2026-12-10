@@ -62,7 +62,7 @@ const freebieBeziehungFaqs = [
   {
     question: "Was ist ein sinnvoller nächster Schritt danach?",
     answer:
-      "Nach dem Freebie kannst du direkt in die Astrologie-Tools wechseln oder mit Readings und Coaching tiefer einsteigen.",
+      "Nach dem Freebie kannst du direkt in die Astrologie-Tools wechseln oder ein persönliches Reading buchen.",
   },
 ] as const;
 

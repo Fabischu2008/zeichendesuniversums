@@ -8,7 +8,7 @@ import {
   SOCIAL_PREVIEW_IMAGE_SIZE,
 } from "@/lib/brand";
 import { SALES_FAQS } from "@/lib/sales-book";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, BOOK_LANDING_PATH } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -16,12 +16,19 @@ export const metadata: Metadata = {
   },
   description:
     "76 Seiten Bewusstseins-Buch für alle 12 Sternzeichen: Zeichen, Gegenpol und kosmischer Kalender 2027. Digital 22,22 € – oder mit persönlichem Call 77,77 €.",
-  alternates: { canonical: "/" },
+  keywords: [
+    "Dein Sternzeichen in Balance",
+    "Sternzeichen Buch",
+    "Gegenpol",
+    "Bewusstsein",
+    "Zeichen des Universums",
+  ],
+  alternates: { canonical: BOOK_LANDING_PATH },
   openGraph: {
     title: `Dein Sternzeichen in Balance · ${SITE_NAME}`,
     description:
       "Erkenne dein Zeichen. Umarme deinen Gegenpol. Das Bewusstseins-Buch für 2027.",
-    url: absoluteUrl("/"),
+    url: absoluteUrl(BOOK_LANDING_PATH),
     images: [
       {
         url: absoluteUrl(SOCIAL_PREVIEW_IMAGE),
@@ -30,6 +37,13 @@ export const metadata: Metadata = {
         type: "image/jpeg",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Dein Sternzeichen in Balance · ${SITE_NAME}`,
+    description:
+      "Erkenne dein Zeichen. Umarme deinen Gegenpol. Das Bewusstseins-Buch für 2027.",
+    images: [absoluteUrl(SOCIAL_PREVIEW_IMAGE)],
   },
 };
 
@@ -57,7 +71,7 @@ const productLd = {
       price: PRICE_BOOK_BALANCE,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      url: absoluteUrl("/"),
+      url: absoluteUrl(BOOK_LANDING_PATH),
     },
     {
       "@type": "Offer",
@@ -65,7 +79,7 @@ const productLd = {
       price: PRICE_BOOK_BALANCE_CALL,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
-      url: absoluteUrl("/"),
+      url: absoluteUrl(BOOK_LANDING_PATH),
     },
   ],
 };

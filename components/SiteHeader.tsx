@@ -1,10 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import MobileNav from "@/components/SiteHeaderMobileNav";
+import { BOOK_LANDING_PATH } from "@/lib/site";
 import { btnPrimary } from "@/lib/ui";
 
 const nav = [
   { href: "/tools", label: "Tools" },
+  { href: BOOK_LANDING_PATH, label: "Buch" },
   { href: "/beziehung", label: "Beziehung" },
   { href: "/blog", label: "Blog" },
   { href: "/reading", label: "Reading" },
