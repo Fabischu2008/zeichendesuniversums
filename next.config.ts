@@ -18,6 +18,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/start",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/partnerschaft",
         destination: "/freebie_beziehung",
         permanent: true,
@@ -53,8 +58,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/coaching",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/shop/coaching-einfluss",
-        destination: "/coaching",
+        destination: "/",
         permanent: true,
       },
     ];

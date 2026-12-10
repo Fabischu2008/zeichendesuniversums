@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 export const VOLLREPORT_CTA_READING_HREF = "/reading";
-export const VOLLREPORT_CTA_COACHING_HREF = "/coaching";
 
 export function VollreportCoachingCta({
   context = "astro",
@@ -12,7 +11,7 @@ export function VollreportCoachingCta({
     context === "relationship" ? "Nach der Paaranalyse" : "Nach dem Horoskop";
   const body =
     context === "relationship"
-      ? "Wenn du die Dynamik persönlich durchgehen willst: das Reading zu Geburtshoroskop und Energieflüssen – oder ein Erstgespräch fürs Coaching."
+      ? "Wenn du die Dynamik persönlich durchgehen willst: das Reading zu Geburtshoroskop und Energieflüssen, mit einem konkreten nächsten Schritt."
       : "Die Chart-Ansicht ist der Startpunkt. Im Reading gehen wir Geburtshoroskop und Energieflüsse durch und du nimmst einen konkreten nächsten Schritt mit.";
 
   return (
@@ -41,12 +40,6 @@ export function VollreportCoachingCta({
             className="inline-flex h-12 w-full items-center justify-center rounded-full bg-black px-6 text-sm font-semibold text-white transition hover:bg-black/90 sm:w-auto dark:bg-white dark:text-black dark:hover:bg-white/90"
           >
             Reading buchen
-          </Link>
-          <Link
-            href={VOLLREPORT_CTA_COACHING_HREF}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-black/12 bg-white/90 px-6 text-sm font-medium text-black hover:bg-black/5 sm:w-auto dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
-          >
-            Coaching anfragen
           </Link>
         </div>
       </div>

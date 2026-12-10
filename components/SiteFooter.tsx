@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/brand";
+import { BOOK_LANDING_PATH } from "@/lib/site";
 
 const legal = [
   { href: "/impressum", label: "Impressum" },
@@ -37,10 +38,10 @@ const columns = [
   {
     heading: "Angebot",
     links: [
+      { href: BOOK_LANDING_PATH, label: "Sternzeichen in Balance" },
       { href: "/freebie-auswahl", label: "Kostenlose Guides" },
       { href: "/beziehung", label: "Beziehung & Paaranalyse" },
       { href: "/reading", label: "Persönliches Reading" },
-      { href: "/coaching", label: "Coaching" },
       { href: "/shop", label: "Shop" },
     ],
   },

@@ -11,6 +11,8 @@ import {
   type ZodiacSign,
 } from "@/lib/astro/signs";
 
+export { BOOK_LANDING_PATH } from "@/lib/site";
+
 export const BOOK_CHECKOUT_HREF = checkoutHrefForProduct(PRODUCT_ID_BOOK_BALANCE);
 export const CALL_CHECKOUT_HREF = checkoutHrefForProduct(
   PRODUCT_ID_BOOK_BALANCE_CALL,

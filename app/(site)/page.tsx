@@ -5,35 +5,49 @@ import { EmailForm } from "@/components/EmailForm";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import {
+  SITE_DESCRIPTION,
   SITE_NAME,
+  SITE_SEO_KEYWORDS,
   SOCIAL_PREVIEW_IMAGE,
   SOCIAL_PREVIEW_IMAGE_SIZE,
 } from "@/lib/brand";
+import {
+  BOOK_CHECKOUT_HREF,
+  BOOK_LANDING_PATH,
+  BOOK_PRICE,
+  CALL_PRICE,
+} from "@/lib/sales-book";
 import { absoluteUrl } from "@/lib/site";
+
+function eur(amount: number) {
+  return new Intl.NumberFormat("de-DE", {
+    style: "currency",
+    currency: "EUR",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
 
 export const metadata: Metadata = {
   title: "Astrologie-Tools, kostenlose Guides & Bewusstsein",
-  description:
-    "Zeichen des Universums: kostenlose Guides, Astrologie-Tools und klare nächste Schritte für Selbstverständnis, Beziehungsklarheit und Bewusstsein.",
-  keywords: [
-    "Astrologie Tools",
-    "kostenlose Guides",
-    "Sternzeichen",
-    "Beziehung",
-    "Paaranalyse",
-    "Bewusstsein",
-    "Zeichen des Universums",
-  ],
+  description: SITE_DESCRIPTION,
+  keywords: [...SITE_SEO_KEYWORDS],
   robots: {
-    index: false,
+    index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
-  alternates: { canonical: "/start" },
+  alternates: { canonical: "/" },
   openGraph: {
-    title: `Zeichen des Universums · ${SITE_NAME}`,
-    description:
-      "Starte kostenlos mit dem passenden Freebie und gehe danach direkt in die Tools.",
-    url: absoluteUrl("/start"),
+    title: `${SITE_NAME} · praktische Astrologie & Bewusstsein`,
+    description: SITE_DESCRIPTION,
+    url: absoluteUrl("/"),
     locale: "de_DE",
     type: "website",
     images: [
@@ -47,9 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Zeichen des Universums · ${SITE_NAME}`,
-    description:
-      "Kostenlose Guides, Astrologie-Tools und klare nächste Schritte für deinen Alltag.",
+    title: `${SITE_NAME} · praktische Astrologie & Bewusstsein`,
+    description: SITE_DESCRIPTION,
     images: [absoluteUrl(SOCIAL_PREVIEW_IMAGE)],
   },
 };
@@ -63,7 +76,7 @@ const entryCards = [
   },
   {
     title: "Tools",
-    body: "Big Three, Paaranalyse, Astro-Map und Bewusstseins-Tool an einem Ort.",
+    body: "Geburtshoroskop, Kompatibilität, Human Design, Astro-Map und Bewusstsein an einem Ort.",
     href: "/tools",
     cta: "Zu den Tools",
   },
@@ -124,6 +137,12 @@ const toolTeaser = [
     body: "Synastry für zwei Profile: Reibungspunkte, Dynamik und Potenziale.",
     href: "/tools/compatibility",
     badge: "Beziehung",
+  },
+  {
+    title: "Human Design",
+    body: "Typ, Strategie und Autorität – ein klarer Blick auf deine Energie.",
+    href: "/tools/human-design",
+    badge: "Bewusstsein",
   },
 ] as const;
 
@@ -200,6 +219,41 @@ export default function HomePage() {
         imageSrc="/images/hero-cosmic-eye.png"
         imageAlt="Kosmischer Hintergrund"
       />
+
+      <section className="overflow-hidden rounded-3xl border border-[#e8d5a3]/40 bg-[#0b0618] text-[#f6efe2]">
+        <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.4fr_auto] lg:items-center">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e8d5a3]">
+              Das Buch
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+              Dein Sternzeichen in Balance
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#f6efe2]/85 sm:text-base">
+              Du hast um ein Zeichen gebeten. Hier ist es. 76 Seiten zu deinem
+              Zeichen, dem Gegenpol und dem kosmischen Kalender 2027 – digital
+              sofort lesbar, oder zusammen mit einem persönlichen Call.
+            </p>
+            <p className="mt-4 text-sm text-[#e8d5a3]">
+              Digital {eur(BOOK_PRICE)} · mit Call {eur(CALL_PRICE)}
+            </p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <Link
+              href={BOOK_LANDING_PATH}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-[#f3e6c4] px-6 text-sm font-semibold text-[#0b0618] transition hover:bg-[#ffe9b0]"
+            >
+              Zum Buch
+            </Link>
+            <Link
+              href={BOOK_CHECKOUT_HREF}
+              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-medium text-[#f6efe2] transition hover:bg-white/10"
+            >
+              Buch sichern · {eur(BOOK_PRICE)}
+            </Link>
+          </div>
+        </div>
+      </section>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -346,7 +400,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {toolTeaser.map((tool) => (
             <article
               key={tool.href}

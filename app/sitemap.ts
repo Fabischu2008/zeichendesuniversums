@@ -1,12 +1,17 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl } from "@/lib/site";
 import { getPosts } from "@/lib/cms";
+import { absoluteUrl, BOOK_LANDING_PATH } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: now, changeFrequency: "weekly" },
+    {
+      url: absoluteUrl(BOOK_LANDING_PATH),
+      lastModified: now,
+      changeFrequency: "weekly",
+    },
     { url: absoluteUrl("/freebie"), lastModified: now, changeFrequency: "monthly" },
     {
       url: absoluteUrl("/freebie-auswahl"),
@@ -112,7 +117,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
     },
     { url: absoluteUrl("/reading"), lastModified: now, changeFrequency: "monthly" },
-    { url: absoluteUrl("/coaching"), lastModified: now, changeFrequency: "monthly" },
     { url: absoluteUrl("/impressum"), lastModified: now, changeFrequency: "yearly" },
     { url: absoluteUrl("/datenschutz"), lastModified: now, changeFrequency: "yearly" },
     { url: absoluteUrl("/agb"), lastModified: now, changeFrequency: "yearly" },
