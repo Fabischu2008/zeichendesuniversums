@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/tools/stone-finder",
+        destination: "/tools",
+        permanent: true,
+      },
+      {
         source: "/coaching",
         destination: "/",
         permanent: true,
