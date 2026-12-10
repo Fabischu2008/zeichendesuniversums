@@ -4,11 +4,14 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { HumanDesignBodygraph } from "@/components/HumanDesignBodygraph";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import type {
-  HumanDesignGuidance,
-  HumanDesignResult,
+import {
+  labelHumanDesign,
+  type HumanDesignAuthority,
+  type HumanDesignGuidance,
+  type HumanDesignResult,
+  type HumanDesignType,
 } from "@/lib/tools/human-design";
-import { backLink, btnPrimary, eyebrow, sectionCard } from "@/lib/ui";
+import { backLink, btnPrimary, card, eyebrow, sectionCard } from "@/lib/ui";
 
 type Place = {
   id: string;
@@ -29,75 +32,359 @@ function safeJsonParse(raw: string): unknown {
   }
 }
 
-function StatChip({ label, value }: { label: string; value: string }) {
+const TYPE_COPY: Record<HumanDesignType, { hero: string; card: string }> = {
+  Generator: {
+    hero: "Deine Energie hält, wenn du auf das reagierst, was dich wirklich anspricht. Ein klares Ja aus dem Körper zeigt, worauf du dich einlässt.",
+    card: "Ausdauernde Lebensenergie. Sie kommt in Fluss, sobald etwas von außen dich anspricht.",
+  },
+  "Manifesting Generator": {
+    hero: "Du reagierst und gehst dann schnell, oft auf mehreren Wegen. Sag den Menschen Bescheid, bevor du die Richtung wechselst.",
+    card: "Schnelle, vielseitige Energie. Erst die Reaktion, dann der Schritt, und die anderen wissen Bescheid.",
+  },
+  Projector: {
+    hero: "Du siehst, wie Energie bei anderen sinnvoll fließt. Warte auf die Einladung, bevor du führst oder korrigierst.",
+    card: "Klarer Blick für Menschen und Abläufe. Dein Beitrag wirkt, wenn er erbeten ist.",
+  },
+  Manifestor: {
+    hero: "Du setzt Dinge in Bewegung. Informiere die Menschen, die dein Schritt berührt, dann bleibt der Weg frei.",
+    card: "Impuls zum Anfangen. Informieren schützt den Frieden um dich herum.",
+  },
+  Reflector: {
+    hero: "Du nimmst dein Umfeld wie ein Spiegel wahr. Große Entscheidungen reifen über einen Mondzyklus.",
+    card: "Offen für den Ort und die Menschen. Was bleibt, zeigt sich über die Zeit.",
+  },
+};
+
+const PROFILE_LINES: Record<number, { name: string; text: string }> = {
+  1: {
+    name: "Untersucher",
+    text: "Du brauchst ein sicheres Fundament, bevor du dich festlegst.",
+  },
+  2: {
+    name: "Naturtalent",
+    text: "Manches kannst du, ohne es zu erklären. Rückzug hält diese Gabe klar.",
+  },
+  3: {
+    name: "Experiment",
+    text: "Du lernst über Versuch und Irrtum. Was nicht trägt, ist eine Information.",
+  },
+  4: {
+    name: "Netzwerk",
+    text: "Deine Chancen kommen über Menschen, die dich schon kennen.",
+  },
+  5: {
+    name: "Projektion",
+    text: "Andere sehen Lösungen in dir. Prüfe, welche Erwartung wirklich zu dir passt.",
+  },
+  6: {
+    name: "Vorbild",
+    text: "Mit der Zeit wirst du zum Beispiel, durch dein Leben und nicht durch Vorsatz.",
+  },
+};
+
+const AUTHORITY_COPY: Record<HumanDesignAuthority, string> = {
+  Emotional:
+    "Klarheit kommt, wenn die Gefühlswelle durch ist. Triff nichts Wichtiges im Hoch oder im Tief.",
+  Sacral: "Der Bauch antwortet im Moment, oft als Laut oder Körpergefühl. Ein klares Ja oder Nein reicht.",
+  Splenic: "Die Milz spricht leise und nur einmal. Achte auf das erste, spontane Gespür.",
+  Ego: "Der Wille zeigt, was dir die Anstrengung wert ist. Versprich nur, was du wirklich tragen willst.",
+  "Self-Projected": "Sprich es aus. In deiner eigenen Stimme hörst du, was sich richtig anfühlt.",
+  Lunar: "Warte einen Mondzyklus. Die Umgebung spiegelt dir, was bleibt.",
+};
+
+const STRATEGY_COPY: Record<HumanDesignType, string> = {
+  Generator: "Nicht aus dem Kopf starten. Erst kommt das Signal von außen, dann deine Antwort.",
+  "Manifesting Generator":
+    "Reagiere auf das, was dich packt, sag kurz Bescheid und korrigiere den Kurs, wenn es kippt.",
+  Projector: "Warte, bis deine Sicht gebraucht wird. Ohne Einladung verpufft der Einsatz.",
+  Manifestor: "Bevor du losgehst, informiere die Menschen, die es betrifft.",
+  Reflector: "Lass große Fragen über einen Mondzyklus liegen und schau, was sich wiederholt.",
+};
+
+const SIGNATURE_COPY: Record<string, string> = {
+  Zufriedenheit: "Dieses Gefühl zeigt, dass du auf das Richtige reagiert hast.",
+  Erfolg: "Erfolg heißt hier: gesehen werden und den passenden Beitrag leisten.",
+  Frieden: "Frieden stellt sich ein, wenn dein Impuls den Weg nicht gegen andere erzwingen muss.",
+  Überraschung: "Überraschung ist das Zeichen, dass du dem Leben seinen Lauf gelassen hast.",
+};
+
+const NOT_SELF_COPY: Record<string, string> = {
+  Frustration: "Sie kommt, wenn du startest, ohne dass etwas von außen dich gerufen hat.",
+  Verbitterung: "Sie entsteht, wenn du gibst, ohne eingeladen worden zu sein.",
+  Wut: "Sie zeigt Widerstand, oft weil andere deinen Schritt nicht kannten.",
+  Enttäuschung: "Sie kommt, wenn du dich zu früh festlegst oder am falschen Ort bleibst.",
+};
+
+const DEFINITION_COPY: Record<string, string> = {
+  "Single Definition":
+    "Deine definierten Zentren hängen zusammen. Du nimmst dich meist als ein Stück wahr.",
+  "Split Definition":
+    "Deine definierten Bereiche bilden zwei Gruppen. Begegnung mit anderen schließt die Lücke oft.",
+};
+
+function profileCopy(profile: string): { title: string; text: string } {
+  const [rawA, rawB] = profile.split("/");
+  const left = PROFILE_LINES[Number(rawA)];
+  const right = PROFILE_LINES[Number(rawB)];
+  const title = [left?.name, right?.name].filter(Boolean).join(" / ");
+  return {
+    title: title ? `${profile} · ${title}` : profile,
+    text: [left?.text, right?.text].filter(Boolean).join(" "),
+  };
+}
+
+function ExplainCard({
+  label,
+  value,
+  text,
+}: {
+  label: string;
+  value: string;
+  text: string;
+}) {
   return (
-    <div className="rounded-2xl border border-black/10 bg-white px-4 py-3 dark:border-white/15 dark:bg-black/20">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
-        {label}
-      </p>
+    <article className={card}>
+      <p className={eyebrow}>{label}</p>
+      <p className="mt-2 text-lg font-semibold tracking-tight">{value}</p>
+      <p className="mt-2 text-sm leading-6 text-black/70">{text}</p>
+    </article>
+  );
+}
+
+function DetailItem({ label, value, text }: { label: string; value: string; text: string }) {
+  return (
+    <div className="rounded-2xl border border-black/5 bg-white px-4 py-3">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-700">{label}</p>
       <p className="mt-1 text-sm font-semibold">{value}</p>
+      <p className="mt-1 text-sm leading-6 text-black/65">{text}</p>
     </div>
   );
 }
 
-function SectionCard({
-  id,
-  title,
-  subtitle,
-  children,
-}: {
-  id: string;
-  title: string;
-  subtitle?: string;
-  children: React.ReactNode;
-}) {
+function GuidanceList({ guidance }: { guidance: HumanDesignGuidance }) {
+  const columns = [
+    { title: "Heute", items: guidance.today },
+    { title: "Diese Woche", items: guidance.week },
+    { title: "Lieber lassen", items: guidance.avoid },
+  ];
   return (
-    <section
-      id={id}
-      className="scroll-mt-28 rounded-3xl border border-black/10 bg-white/80 p-5 shadow-sm dark:border-white/10 dark:bg-white/5 sm:p-6"
-    >
-      <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">{title}</h2>
-      {subtitle ? (
-        <p className="mt-1 text-sm text-black/65 dark:text-white/65">{subtitle}</p>
-      ) : null}
-      <div className="mt-5">{children}</div>
-    </section>
+    <div className="grid gap-4 md:grid-cols-3">
+      {columns.map((column) => (
+        <div key={column.title} className="rounded-2xl border border-black/5 bg-white p-4">
+          <p className={eyebrow}>{column.title}</p>
+          <ul className="mt-3 space-y-2 text-sm leading-6 text-black/75">
+            {column.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
-function GuidanceList({ guidance }: { guidance: HumanDesignGuidance }) {
+function ResultView({
+  result,
+  birthdate,
+  birthtime,
+  placeLabel,
+}: {
+  result: HumanDesignResult;
+  birthdate: string;
+  birthtime: string;
+  placeLabel: string;
+}) {
+  const type = result.profileData.core.type;
+  const typeLabel = labelHumanDesign(type);
+  const profile = profileCopy(result.profileData.core.profile);
+  const authority = result.profileData.core.authority;
+  const definedCenters =
+    result.profileData.mechanics.definedCenters.map(labelHumanDesign).join(", ") || "keine";
+  const openCenters =
+    result.profileData.mechanics.openCenters.map(labelHumanDesign).join(", ") || "keine";
+  const personality = result.activations.personality;
+  const design = result.activations.design;
+
   return (
-    <div className="grid gap-4 md:grid-cols-3">
-      <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-800">
-          Heute
+    <div className="space-y-8">
+      <section className="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-white p-6 sm:p-8">
+        <p className={eyebrow}>Dein Typ</p>
+        <h2 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{typeLabel}</h2>
+        <p className="mt-3 max-w-2xl text-base leading-7 text-black/75">{TYPE_COPY[type].hero}</p>
+        <p className="mt-4 text-sm text-black/55">
+          {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr Ortszeit · {placeLabel}
         </p>
-        <ul className="mt-3 space-y-2 text-sm text-black/80">
-          {guidance.today.map((item) => (
-            <li key={item}>• {item}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-900">
-          Diese Woche
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2">
+        <ExplainCard label="Typ" value={typeLabel} text={TYPE_COPY[type].card} />
+        <ExplainCard label="Profil" value={profile.title} text={profile.text} />
+        <ExplainCard
+          label="Autorität"
+          value={labelHumanDesign(authority)}
+          text={AUTHORITY_COPY[authority]}
+        />
+        <ExplainCard
+          label="Strategie"
+          value={result.profileData.core.strategy}
+          text={STRATEGY_COPY[type]}
+        />
+        <ExplainCard
+          label="Signatur"
+          value={result.profileData.core.signature}
+          text={SIGNATURE_COPY[result.profileData.core.signature] ?? ""}
+        />
+        <ExplainCard
+          label="Nicht-Selbst"
+          value={result.profileData.core.notSelfTheme}
+          text={NOT_SELF_COPY[result.profileData.core.notSelfTheme] ?? ""}
+        />
+      </section>
+
+      <section className={sectionCard}>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Bodygraph</h2>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-black/65">
+          Definierte Zentren sind in den klassischen Farben gefüllt, offene bleiben
+          weiß. Schwarz ist die Persönlichkeit, Rot das Design. Ein gestreiftes Tor
+          trägt beide Seiten.
         </p>
-        <ul className="mt-3 space-y-2 text-sm text-black/80">
-          {guidance.week.map((item) => (
-            <li key={item}>• {item}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="rounded-2xl border border-amber-500/25 bg-amber-500/10 p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-900">
-          Vermeiden
+        <div className="mt-6">
+          <HumanDesignBodygraph
+            definedCenters={result.profileData.mechanics.definedCenters}
+            channels={result.profileData.mechanics.channels}
+            gates={result.profileData.mechanics.gates}
+            personalityGates={result.personalityGates}
+            designGates={result.designGates}
+            personality={result.activations.personality}
+            design={result.activations.design}
+          />
+        </div>
+        <div className="mt-6 grid gap-3 sm:grid-cols-2">
+          <ExplainCard
+            label="Definition"
+            value={labelHumanDesign(result.profileData.mechanics.definition)}
+            text={DEFINITION_COPY[result.profileData.mechanics.definition]}
+          />
+          <div className={`${card} space-y-4`}>
+            <div>
+              <p className={eyebrow}>Definierte Zentren</p>
+              <p className="mt-2 text-sm leading-6">{definedCenters}</p>
+            </div>
+            <div>
+              <p className={eyebrow}>Offene Zentren</p>
+              <p className="mt-2 text-sm leading-6">{openCenters}</p>
+            </div>
+          </div>
+        </div>
+        {result.profileData.mechanics.channels.length > 0 ? (
+          <p className="mt-4 text-sm leading-6 text-black/65">
+            Aktive Kanäle: {result.profileData.mechanics.channels.join(", ")}
+          </p>
+        ) : (
+          <p className="mt-4 text-sm leading-6 text-black/65">Keine aktiven Kanäle.</p>
+        )}
+      </section>
+
+      <section className={sectionCard}>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          Planeten-Aktivierungen
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-black/65">
+          Tor und Linie. Persönlichkeit ist die bewusste Seite, Design die unbewusste.
         </p>
-        <ul className="mt-3 space-y-2 text-sm text-black/80">
-          {guidance.avoid.map((item) => (
-            <li key={item}>• {item}</li>
-          ))}
-        </ul>
-      </div>
+        <div className="mt-5 overflow-x-auto">
+          <table className="w-full min-w-[18rem] border-separate border-spacing-0 text-left text-sm">
+            <thead>
+              <tr className="text-xs uppercase tracking-[0.14em] text-black/50">
+                <th className="border-b border-black/10 px-3 py-2 font-semibold">Planet</th>
+                <th className="border-b border-black/10 px-3 py-2 font-semibold text-violet-700">
+                  Persönlichkeit
+                </th>
+                <th className="border-b border-black/10 px-3 py-2 font-semibold text-[#1e1b4b]">
+                  Design
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {personality.map((row, index) => {
+                const designRow = design[index];
+                return (
+                  <tr key={row.name}>
+                    <th className="border-b border-black/5 px-3 py-2.5 font-medium">{row.name}</th>
+                    <td className="border-b border-black/5 px-3 py-2.5 tabular-nums text-violet-800">
+                      {row.gate}.{row.line}
+                    </td>
+                    <td className="border-b border-black/5 px-3 py-2.5 tabular-nums">
+                      {designRow ? `${designRow.gate}.${designRow.line}` : "–"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className={sectionCard}>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Weitere Ebenen</h2>
+        <p className="mt-1 text-sm leading-6 text-black/65">
+          Abgeleitet aus Sonne, Erde und Aszendent. Sie ergänzen Typ und Autorität.
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <DetailItem
+            label="Inkarnationskreuz"
+            value={result.profileData.advanced.incarnationCross}
+            text="Das Kreuz aus Sonne und Erde, einmal bewusst und einmal als Design."
+          />
+          <DetailItem
+            label="Thema"
+            value={result.profileData.advanced.incarnationTheme}
+            text="Sonnenzeichen und die beiden bewussten Tore von Sonne und Erde."
+          />
+          <DetailItem
+            label="Verdauung"
+            value={result.profileData.advanced.digestion}
+            text="Wie du Information und Nahrung am leichtesten aufnimmst."
+          />
+          <DetailItem
+            label="Umgebung"
+            value={result.profileData.advanced.environment}
+            text="Die Art von Ort, an dem du klarer wirst."
+          />
+          <DetailItem
+            label="Motivation"
+            value={result.profileData.advanced.motivation}
+            text="Der innere Antrieb hinter deinen Fragen."
+          />
+          <DetailItem
+            label="Perspektive"
+            value={result.profileData.advanced.perspective}
+            text="Der Blickwinkel, aus dem du Situationen liest."
+          />
+          <DetailItem
+            label="Wahrnehmung"
+            value={result.profileData.advanced.cognition}
+            text="Der Sinn, über den du am zuverlässigsten erkennst."
+          />
+          <DetailItem
+            label="Sinn"
+            value={result.profileData.advanced.designSense}
+            text="Woran dein Körper merkt, dass etwas stimmt."
+          />
+        </div>
+      </section>
+
+      <section className={sectionCard}>
+        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
+          Impulse für den Alltag
+        </h2>
+        <p className="mt-1 text-sm leading-6 text-black/65">
+          Kurze Hinweise aus Typ und Autorität, kein Fahrplan.
+        </p>
+        <div className="mt-5">
+          <GuidanceList guidance={result.profileData.guidance} />
+        </div>
+      </section>
     </div>
   );
 }
@@ -214,13 +501,6 @@ export default function HumanDesignToolPage() {
     ? `${place.city || place.label}, ${place.countryCode || place.country}`
     : "Ort wählen";
 
-  const navItems = [
-    { id: "hd-core", label: "Grundlagen" },
-    { id: "hd-mechanics", label: "Mechanik" },
-    { id: "hd-advanced", label: "Details" },
-    { id: "hd-guidance", label: "Impulse" },
-  ] as const;
-
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <Link href="/tools" className={backLink}>
@@ -333,120 +613,12 @@ export default function HumanDesignToolPage() {
         ) : null}
 
         {result ? (
-          <div className="space-y-6">
-            <div className="space-y-1">
-              <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-                Dein Ergebnis
-              </h2>
-              <p className="text-black/70 dark:text-white/70">
-                {birthdate}, {birthtime}
-              </p>
-              <p className="text-black/70 dark:text-white/70">{selectedLabel}</p>
-            </div>
-
-            <div className="sticky top-2 z-20 rounded-2xl border border-black/10 bg-white/95 p-3 backdrop-blur dark:border-white/15 dark:bg-black/70">
-              <div className="flex flex-wrap gap-2">
-                {navItems.map((item) => (
-                  <a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    className="rounded-full border border-black/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <SectionCard
-              id="hd-core"
-              title="Grundlagen"
-              subtitle="Die vier Eckpfeiler deines Designs"
-            >
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <StatChip label="Typ" value={result.profileData.core.type} />
-                <StatChip label="Profil" value={result.profileData.core.profile} />
-                <StatChip label="Autorität" value={result.profileData.core.authority} />
-                <StatChip label="Strategie" value={result.profileData.core.strategy} />
-              </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4">
-                  <p className="text-xs uppercase tracking-[0.14em] text-emerald-900">Signatur</p>
-                  <p className="mt-1 text-sm font-semibold">{result.profileData.core.signature}</p>
-                </div>
-                <div className="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-4">
-                  <p className="text-xs uppercase tracking-[0.14em] text-amber-900">Nicht-Selbst</p>
-                  <p className="mt-1 text-sm font-semibold">{result.profileData.core.notSelfTheme}</p>
-                </div>
-              </div>
-            </SectionCard>
-
-            <SectionCard
-              id="hd-mechanics"
-              title="Bodygraph & Mechanik"
-              subtitle="Zentren, Kanäle und Tore in deinem Chart"
-            >
-              <div className="grid gap-6 lg:grid-cols-[1.05fr_1fr]">
-                <div className="rounded-2xl border border-black/10 bg-white/70 p-3 dark:border-white/15 dark:bg-black/30">
-                  <HumanDesignBodygraph
-                    definedCenters={result.profileData.mechanics.definedCenters}
-                    channels={result.profileData.mechanics.channels}
-                    gates={result.profileData.mechanics.gates}
-                  />
-                </div>
-                <div className="space-y-3">
-                  <StatChip label="Definition" value={result.profileData.mechanics.definition} />
-                  <StatChip
-                    label="Definierte Zentren"
-                    value={result.profileData.mechanics.definedCenters.join(", ") || "-"}
-                  />
-                  <StatChip
-                    label="Offene Zentren"
-                    value={result.profileData.mechanics.openCenters.join(", ") || "-"}
-                  />
-                  <StatChip
-                    label="Kanäle"
-                    value={result.profileData.mechanics.channels.join(", ") || "-"}
-                  />
-                  <StatChip
-                    label="Tore"
-                    value={result.profileData.mechanics.gates.join(", ") || "-"}
-                  />
-                </div>
-              </div>
-            </SectionCard>
-
-            <SectionCard
-              id="hd-advanced"
-              title="Details"
-              subtitle="Feinere Ebenen deines Designs"
-            >
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                <StatChip
-                  label="Inkarnations-Kreuz"
-                  value={result.profileData.advanced.incarnationCross}
-                />
-                <StatChip
-                  label="Inkarnations-Thema"
-                  value={result.profileData.advanced.incarnationTheme}
-                />
-                <StatChip label="Verdauung" value={result.profileData.advanced.digestion} />
-                <StatChip label="Umgebung" value={result.profileData.advanced.environment} />
-                <StatChip label="Motivation" value={result.profileData.advanced.motivation} />
-                <StatChip label="Perspektive" value={result.profileData.advanced.perspective} />
-                <StatChip label="Wahrnehmung" value={result.profileData.advanced.cognition} />
-                <StatChip label="Sinn" value={result.profileData.advanced.designSense} />
-              </div>
-            </SectionCard>
-
-            <SectionCard
-              id="hd-guidance"
-              title="Impulse für Alltag & Woche"
-              subtitle="Konkrete Ansatzpunkte aus deinem Design"
-            >
-              <GuidanceList guidance={result.profileData.guidance} />
-            </SectionCard>
-          </div>
+          <ResultView
+            result={result}
+            birthdate={birthdate}
+            birthtime={birthtime}
+            placeLabel={selectedLabel}
+          />
         ) : (
           <p className="rounded-2xl border border-black/10 bg-white/80 p-5 text-sm text-black/65 dark:border-white/10 dark:bg-white/5 dark:text-white/65">
             Trag deine Geburtsdaten ein und berechne dein Design, um den

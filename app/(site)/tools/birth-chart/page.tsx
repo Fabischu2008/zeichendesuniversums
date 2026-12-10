@@ -319,6 +319,25 @@ export default function BirthChartToolPage() {
 
         {big3 ? (
           <div className="space-y-2">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ["Sonne", big3.sun],
+                  ["Mond", big3.moon],
+                  ["Aszendent", big3.ascendant],
+                ] as const
+              ).map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 dark:border-white/15 dark:bg-black/20"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
+                    {label}
+                  </p>
+                  <p className="mt-1 text-lg font-semibold">{value}</p>
+                </div>
+              ))}
+            </div>
             <p className="text-sm text-black/70 dark:text-white/70">
               Deine Daten sind berechnet und gespeichert. Jetzt kannst du direkt
               dein vollständiges Profil öffnen.
@@ -326,7 +345,17 @@ export default function BirthChartToolPage() {
 
             {big3.meta?.tz ? (
               <p className="text-xs text-black/50 dark:text-white/50">
-                Zeitzone: {big3.meta.tz}
+                {birthtime} Uhr Ortszeit ({big3.meta.tz})
+                {big3.meta.utc
+                  ? ` · ${new Intl.DateTimeFormat("de-DE", {
+                      day: "2-digit",
+                      month: "2-digit",
+                      year: "numeric",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      timeZone: "UTC",
+                    }).format(new Date(big3.meta.utc))} UTC`
+                  : ""}
               </p>
             ) : null}
             <div className="mt-5 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.08] p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">

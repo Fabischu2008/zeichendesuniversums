@@ -128,7 +128,10 @@ function buildWholeSignHouseCusps(ascLon: number): number[] {
 
 function degreeWithinSign(longitude: number) {
   const d = normalizeDegrees(longitude) % 30;
-  return `${d.toFixed(1)}°`;
+  return `${d.toLocaleString("de-DE", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  })}°`;
 }
 
 function wholeSignHouseFromAsc(ascLon: number, planetLon: number) {
@@ -528,7 +531,7 @@ export function calculateAstroProfile(input: {
 
   return {
     meta: {
-      model: `Whole-Sign-Häuser, mittlerer Mondknoten, Chiron geozentrisch (JPL SBDB-Oszulation, Näherung)${chironPoint ? "" : " — Chiron ausgelassen"}, mittleres Lilith (Apogäum), Pars Fortunae klassisch Tag/Nacht.`,
+      model: `Ganzzeichen-Häuser. Mondknoten mittel, Chiron genähert, Lilith mittel, Glückspunkt klassisch.${chironPoint ? "" : " Chiron konnte nicht berechnet werden."}`,
     },
     planets,
     specialPoints,

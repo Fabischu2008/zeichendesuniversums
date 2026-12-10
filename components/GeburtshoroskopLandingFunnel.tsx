@@ -283,15 +283,35 @@ export function GeburtshoroskopLandingFunnel() {
 
         {big3 ? (
           <div className="space-y-4">
+            <div className="grid gap-3 sm:grid-cols-3">
+              {(
+                [
+                  ["Sonne", big3.sun],
+                  ["Mond", big3.moon],
+                  ["Aszendent", big3.ascendant],
+                ] as const
+              ).map(([label, value]) => (
+                <div
+                  key={label}
+                  className="rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 dark:border-white/15 dark:bg-white/5"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
+                    {label}
+                  </p>
+                  <p className="mt-1 text-lg font-semibold">{value}</p>
+                </div>
+              ))}
+            </div>
             <p className="text-sm text-black/75 dark:text-white/75">
-              Deine Daten sind gespeichert. Oeffne jetzt direkt dein vollstaendiges
-              astrologisches Profil mit allen Planeten, Haeusern und Aspekten.
+              {birthtime} Uhr ist Ortszeit
+              {big3.meta?.tz ? ` (${big3.meta.tz})` : ""}. Öffne jetzt dein
+              vollständiges Profil mit allen Planeten, Häusern und Aspekten.
             </p>
             <Link
               href="/tools/birth-chart/profile#vollreport"
               className="inline-flex h-12 items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
             >
-              Vollstaendiges Profil kostenlos oeffnen
+              Vollständiges Profil kostenlos öffnen
             </Link>
           </div>
         ) : (
