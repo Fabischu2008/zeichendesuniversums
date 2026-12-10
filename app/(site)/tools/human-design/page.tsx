@@ -244,8 +244,9 @@ function ResultView({
       <section className={sectionCard}>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Bodygraph</h2>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-black/65">
-          Definierte Zentren sind gefüllt, offene bleiben weiß. Violett ist die
-          Persönlichkeit, Dunkelblau das Design, gestreift sind beide Seiten aktiv.
+          Definierte Zentren sind in den klassischen Farben gefüllt, offene bleiben
+          weiß. Schwarz ist die Persönlichkeit, Rot das Design. Ein gestreiftes Tor
+          trägt beide Seiten.
         </p>
         <div className="mt-6">
           <HumanDesignBodygraph
@@ -254,6 +255,8 @@ function ResultView({
             gates={result.profileData.mechanics.gates}
             personalityGates={result.personalityGates}
             designGates={result.designGates}
+            personality={result.activations.personality}
+            design={result.activations.design}
           />
         </div>
         <div className="mt-6 grid gap-3 sm:grid-cols-2">

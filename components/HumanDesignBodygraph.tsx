@@ -1,199 +1,406 @@
+/**
+ * Bodygraph-Geometrie aus @roxyapi/ui 1.15.0.
+ * Copyright (c) 2026 Roxy Labs. MIT License.
+ * https://github.com/RoxyAPI/ui
+ *
+ * Übernommen sind die Zentren, die 64 Tor-Anker, die 36 geraden Kanäle
+ * und die Silhouette (Raster 0–100, viewBox 0 0 432 612).
+ * Farben, Beschriftung und die React-Ausgabe sind von uns.
+ */
+
+import type { HumanDesignActivation } from "@/lib/tools/human-design";
+
+type Point = { x: number; y: number };
+type CenterId =
+  | "head"
+  | "ajna"
+  | "throat"
+  | "g"
+  | "heart"
+  | "spleen"
+  | "sacral"
+  | "solar-plexus"
+  | "root";
+
 type HumanDesignBodygraphProps = {
   definedCenters: string[];
   channels?: string[];
   gates?: number[];
   personalityGates?: number[];
   designGates?: number[];
+  personality?: HumanDesignActivation[];
+  design?: HumanDesignActivation[];
 };
 
-type Point = { x: number; y: number };
+const GRID = 6;
+const ORIGIN_X = 14;
+const AXIS = 50;
+const WIDTH = (86 - ORIGIN_X) * GRID;
+const HEIGHT = 102 * GRID;
+const GATE_R = 1.02 * GRID;
 
-type CenterShape = { key: string; d: string; fill: string };
+const COL = 2.87;
+const WIDE = 4.4;
+const EDGE = 5.65;
 
-type ChannelLink = {
-  a: number;
-  b: number;
-  /** Fester Pfad, wenn eine Gerade durch ein Zentrum laufen würde. */
-  d?: string;
-  bend?: number;
-};
-
-const CENTERS: CenterShape[] = [
-  { key: "Kopf", d: "M170 16 L114 96 L226 96 Z", fill: "#ede9fe" },
-  { key: "Ajna", d: "M114 106 L226 106 L170 188 Z", fill: "#ddd6fe" },
-  {
-    key: "Kehle",
-    d: "M114 204 H226 A8 8 0 0 1 234 212 V296 A8 8 0 0 1 226 304 H114 A8 8 0 0 1 106 296 V212 A8 8 0 0 1 114 204 Z",
-    fill: "#ede9fe",
-  },
-  { key: "G", d: "M170 332 L234 396 L170 460 L106 396 Z", fill: "#ddd6fe" },
-  { key: "Herzzentrum", d: "M250 348 L332 396 L250 444 Z", fill: "#f3e8ff" },
-  { key: "Milz", d: "M96 388 L4 510 L96 632 Z", fill: "#e0e7ff" },
-  { key: "Solarplexus-Zentrum", d: "M242 468 L332 548 L242 628 Z", fill: "#fae8ff" },
-  {
-    key: "Sakralzentrum",
-    d: "M114 488 H226 A8 8 0 0 1 234 496 V576 A8 8 0 0 1 226 584 H114 A8 8 0 0 1 106 576 V496 A8 8 0 0 1 114 488 Z",
-    fill: "#ede9fe",
-  },
-  {
-    key: "Wurzelzentrum",
-    d: "M114 608 H226 A8 8 0 0 1 234 616 V692 A8 8 0 0 1 226 700 H114 A8 8 0 0 1 106 692 V616 A8 8 0 0 1 114 608 Z",
-    fill: "#ddd6fe",
-  },
-];
-
-const GATES: Record<number, Point> = {
-  64: { x: 142, y: 80 },
-  61: { x: 170, y: 80 },
-  63: { x: 198, y: 80 },
-  47: { x: 142, y: 118 },
-  24: { x: 170, y: 118 },
-  4: { x: 198, y: 118 },
-  17: { x: 156, y: 150 },
-  43: { x: 170, y: 168 },
-  11: { x: 184, y: 150 },
-  62: { x: 142, y: 218 },
-  23: { x: 170, y: 218 },
-  56: { x: 198, y: 218 },
-  16: { x: 128, y: 242 },
-  20: { x: 128, y: 268 },
-  31: { x: 146, y: 290 },
-  8: { x: 170, y: 290 },
-  33: { x: 194, y: 290 },
-  45: { x: 212, y: 236 },
-  12: { x: 212, y: 258 },
-  35: { x: 212, y: 280 },
-  1: { x: 170, y: 354 },
-  7: { x: 146, y: 372 },
-  13: { x: 194, y: 372 },
-  10: { x: 124, y: 396 },
-  25: { x: 216, y: 400 },
-  15: { x: 146, y: 424 },
-  2: { x: 170, y: 440 },
-  46: { x: 194, y: 424 },
-  51: { x: 268, y: 372 },
-  21: { x: 294, y: 380 },
-  26: { x: 262, y: 424 },
-  40: { x: 292, y: 412 },
-  48: { x: 80, y: 430 },
-  57: { x: 80, y: 468 },
-  44: { x: 80, y: 506 },
-  50: { x: 84, y: 548 },
-  32: { x: 50, y: 530 },
-  28: { x: 34, y: 492 },
-  18: { x: 76, y: 590 },
-  5: { x: 146, y: 506 },
-  14: { x: 170, y: 506 },
-  29: { x: 198, y: 506 },
-  34: { x: 128, y: 530 },
-  27: { x: 128, y: 558 },
-  42: { x: 146, y: 568 },
-  3: { x: 170, y: 568 },
-  9: { x: 198, y: 568 },
-  59: { x: 212, y: 536 },
-  53: { x: 146, y: 624 },
-  60: { x: 170, y: 624 },
-  52: { x: 198, y: 624 },
-  54: { x: 128, y: 646 },
-  38: { x: 128, y: 668 },
-  58: { x: 128, y: 688 },
-  19: { x: 212, y: 646 },
-  39: { x: 212, y: 668 },
-  41: { x: 212, y: 688 },
-  22: { x: 258, y: 496 },
-  36: { x: 258, y: 534 },
-  6: { x: 258, y: 568 },
-  37: { x: 280, y: 516 },
-  49: { x: 280, y: 586 },
-  55: { x: 296, y: 556 },
-  30: { x: 256, y: 608 },
-};
-
-const LINKS: ChannelLink[] = [
-  { a: 64, b: 47 },
-  { a: 61, b: 24 },
-  { a: 63, b: 4 },
-  { a: 17, b: 62 },
-  { a: 43, b: 23 },
-  { a: 11, b: 56 },
-  { a: 31, b: 7 },
-  { a: 8, b: 1 },
-  { a: 33, b: 13 },
-  { a: 15, b: 5 },
-  { a: 2, b: 14 },
-  { a: 46, b: 29 },
-  { a: 42, b: 53 },
-  { a: 3, b: 60 },
-  { a: 9, b: 52 },
-  { a: 27, b: 50 },
-  { a: 59, b: 6 },
-  { a: 25, b: 51 },
-  { a: 37, b: 40 },
-  { a: 48, b: 16, d: "M80 430 C96 360 108 290 128 242" },
-  { a: 57, b: 20, d: "M80 468 C98 400 110 320 128 268" },
-  { a: 57, b: 10, d: "M80 468 C100 448 112 420 124 396" },
-  { a: 34, b: 57, d: "M128 530 C112 512 96 490 80 468" },
-  { a: 20, b: 10, d: "M128 268 C120 320 120 370 124 396" },
-  { a: 20, b: 34, d: "M128 268 C116 350 116 470 128 530" },
-  { a: 10, b: 34, d: "M124 396 L128 530" },
-  { a: 45, b: 21, d: "M212 236 C246 270 274 330 294 380" },
-  { a: 12, b: 22, d: "M212 258 C248 320 262 420 258 496" },
-  { a: 35, b: 36, d: "M212 280 C268 350 280 450 258 534" },
-  { a: 44, b: 26, d: "M80 506 C150 468 210 448 262 424" },
-  { a: 32, b: 54, d: "M50 530 L128 646" },
-  { a: 28, b: 38, d: "M34 492 L128 668" },
-  { a: 18, b: 58, d: "M76 590 L128 688" },
-  { a: 19, b: 49, d: "M212 646 C236 630 260 610 280 586" },
-  { a: 39, b: 55, d: "M212 668 C258 640 286 600 296 556" },
-  { a: 41, b: 30, d: "M212 688 C228 660 242 630 256 608" },
-];
-
-function channelPath(link: ChannelLink): string {
-  if (link.d) return link.d;
-  const from = GATES[link.a];
-  const to = GATES[link.b];
-  if (!from || !to) return "";
-  if (!link.bend) return `M${from.x} ${from.y} L${to.x} ${to.y}`;
-  const mx = (from.x + to.x) / 2;
-  const my = (from.y + to.y) / 2;
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  const len = Math.hypot(dx, dy) || 1;
-  const cx = mx + (-dy / len) * link.bend;
-  const cy = my + (dx / len) * link.bend;
-  return `M${from.x} ${from.y} Q${cx} ${cy} ${to.x} ${to.y}`;
+function mapPoint(x: number, y: number): Point {
+  return { x: (x - ORIGIN_X) * GRID, y: y * GRID };
 }
 
-type Tone = "personality" | "design" | "mixed" | "off";
+function mirror(x: number) {
+  return AXIS * 2 - x;
+}
 
-function toneFor(
-  a: number,
-  b: number,
-  active: boolean,
+const GATE_GRID: Record<number, [number, number]> = {};
+
+function place(centerGates: Record<number, [number, number]>) {
+  Object.assign(GATE_GRID, centerGates);
+}
+
+place({
+  64: [AXIS - COL, 11.2],
+  61: [AXIS, 11.2],
+  63: [AXIS + COL, 11.2],
+  47: [AXIS - COL, 18],
+  24: [AXIS, 18],
+  4: [AXIS + COL, 18],
+  17: [AXIS - COL, 20.6],
+  11: [AXIS + COL, 20.6],
+  43: [AXIS, 25.3],
+  62: [AXIS - COL, 32.4],
+  23: [AXIS, 32.4],
+  56: [AXIS + COL, 32.4],
+  16: [AXIS - WIDE, 34.7],
+  35: [AXIS + WIDE, 34.7],
+  20: [AXIS - WIDE, 37.3],
+  12: [AXIS + WIDE, 37.3],
+  45: [AXIS + WIDE, 39.6],
+  31: [AXIS - COL, 41.9],
+  8: [AXIS, 41.9],
+  33: [AXIS + COL, 41.9],
+  1: [AXIS, 47.7],
+  7: [AXIS - COL, 50.3],
+  13: [AXIS + COL, 50.3],
+  10: [AXIS - EDGE, 53.4],
+  25: [AXIS + EDGE, 53.4],
+  15: [AXIS - COL, 56.8],
+  46: [AXIS + COL, 56.8],
+  2: [AXIS, 59.2],
+  21: [63.9, 59.5],
+  51: [62.1, 61.3],
+  26: [60.1, 63.3],
+  40: [66.6, 63.3],
+  48: [20, 70.8],
+  57: [22.5, 72.4],
+  44: [25, 73.8],
+  50: [27.7, 75.3],
+  32: [25, 76.6],
+  28: [22.5, 78],
+  18: [20, 79.5],
+  5: [AXIS - COL, 72.7],
+  14: [AXIS, 72.7],
+  29: [AXIS + COL, 72.7],
+  34: [AXIS - WIDE, 75.4],
+  27: [AXIS - WIDE, 79],
+  59: [AXIS + WIDE, 79],
+  42: [AXIS - COL, 81.7],
+  3: [AXIS, 81.7],
+  9: [AXIS + COL, 81.7],
+  53: [AXIS - COL, 90.2],
+  60: [AXIS, 90.2],
+  52: [AXIS + COL, 90.2],
+  54: [AXIS - WIDE, 92.6],
+  19: [AXIS + WIDE, 92.6],
+  38: [AXIS - WIDE, 95.3],
+  39: [AXIS + WIDE, 95.3],
+  58: [AXIS - WIDE, 98.1],
+  41: [AXIS + WIDE, 98.1],
+});
+
+const SOLAR_FROM_SPLEEN: Record<number, number> = {
+  48: 36,
+  57: 22,
+  44: 37,
+  50: 6,
+  32: 49,
+  28: 55,
+  18: 30,
+};
+
+for (const [spleenGate, solarGate] of Object.entries(SOLAR_FROM_SPLEEN)) {
+  const [x, y] = GATE_GRID[Number(spleenGate)];
+  GATE_GRID[solarGate] = [mirror(x), y];
+}
+
+const GATES: Record<number, Point> = {};
+for (const [gate, [x, y]] of Object.entries(GATE_GRID)) {
+  GATES[Number(gate)] = mapPoint(x, y);
+}
+
+function corners(halfWidth: number, top: number, bottom: number): Point[] {
+  return [
+    mapPoint(AXIS - halfWidth, top),
+    mapPoint(AXIS + halfWidth, top),
+    mapPoint(AXIS + halfWidth, bottom),
+    mapPoint(AXIS - halfWidth, bottom),
+  ];
+}
+
+const SPLEEN_GRID: Array<[number, number]> = [
+  [18.3, 68.3],
+  [18.3, 82],
+  [30.3, 75.15],
+];
+
+const CENTERS: Array<{ id: CenterId; keys: string[]; points: Point[]; radius: number }> = [
+  {
+    id: "head",
+    keys: ["Kopf"],
+    points: [mapPoint(43.55, 12.5), mapPoint(56.45, 12.5), mapPoint(50, 1.7)],
+    radius: 5,
+  },
+  {
+    id: "ajna",
+    keys: ["Ajna"],
+    points: [mapPoint(43.55, 16.5), mapPoint(56.45, 16.5), mapPoint(50, 27.7)],
+    radius: 5,
+  },
+  { id: "throat", keys: ["Kehle"], points: corners(5.9, 31, 43.3), radius: 8 },
+  {
+    id: "g",
+    keys: ["G"],
+    points: [
+      mapPoint(50, 45.8),
+      mapPoint(57.7, 53.6),
+      mapPoint(50, 61.4),
+      mapPoint(42.3, 53.6),
+    ],
+    radius: 5,
+  },
+  {
+    id: "heart",
+    keys: ["Herzzentrum"],
+    points: [mapPoint(56.65, 65.23), mapPoint(64.2, 56.74), mapPoint(69.75, 65.23)],
+    radius: 4,
+  },
+  {
+    id: "spleen",
+    keys: ["Milz"],
+    points: SPLEEN_GRID.map(([x, y]) => mapPoint(x, y)),
+    radius: 5,
+  },
+  { id: "sacral", keys: ["Sakralzentrum"], points: corners(5.9, 71.3, 83.1), radius: 8 },
+  {
+    id: "solar-plexus",
+    keys: ["Solarplexus-Zentrum"],
+    points: SPLEEN_GRID.map(([x, y]) => mapPoint(mirror(x), y)),
+    radius: 5,
+  },
+  { id: "root", keys: ["Wurzelzentrum"], points: corners(5.9, 88.5, 99.8), radius: 8 },
+];
+
+const DEFINED_FILL: Record<CenterId, { fill: string; stroke: string }> = {
+  head: { fill: "#f3e2ae", stroke: "#b0893e" },
+  ajna: { fill: "#c9deb4", stroke: "#6d9454" },
+  throat: { fill: "#e6d2b3", stroke: "#a68455" },
+  g: { fill: "#f3e2ae", stroke: "#b0893e" },
+  heart: { fill: "#f0b7ae", stroke: "#c2685c" },
+  spleen: { fill: "#e6d2b3", stroke: "#a68455" },
+  sacral: { fill: "#f0b7ae", stroke: "#c2685c" },
+  "solar-plexus": { fill: "#e6d2b3", stroke: "#a68455" },
+  root: { fill: "#e6d2b3", stroke: "#a68455" },
+};
+
+const CHANNELS: Array<[number, number]> = [
+  [64, 47],
+  [61, 24],
+  [63, 4],
+  [17, 62],
+  [11, 56],
+  [43, 23],
+  [16, 48],
+  [20, 34],
+  [20, 10],
+  [7, 31],
+  [1, 8],
+  [13, 33],
+  [21, 45],
+  [12, 22],
+  [35, 36],
+  [57, 20],
+  [15, 5],
+  [2, 14],
+  [46, 29],
+  [34, 10],
+  [10, 57],
+  [25, 51],
+  [27, 50],
+  [57, 34],
+  [26, 44],
+  [18, 58],
+  [28, 38],
+  [32, 54],
+  [3, 60],
+  [9, 52],
+  [42, 53],
+  [59, 6],
+  [19, 49],
+  [39, 55],
+  [41, 30],
+  [37, 40],
+];
+
+const PERSONALITY = "#241c18";
+const DESIGN = "#c23b32";
+const CHANNEL_WIDTH = 5.25;
+
+const SILHOUETTE = bodySilhouette();
+
+function bodySilhouette() {
+  const right: Array<[number, number]> = [
+    [50, 3],
+    [58, 3],
+    [60, 10],
+    [57, 17.5],
+    [56.5, 20.5],
+    [53.5, 23.5],
+    [51.5, 27],
+    [54, 28],
+    [64, 30],
+    [79, 35],
+    [83, 42],
+    [84, 58],
+    [83, 74],
+    [83, 86],
+    [76, 93],
+    [68, 97],
+    [64, 99],
+    [62, 100.5],
+    [60, 100.5],
+  ];
+  const at = (x: number, y: number) => {
+    const p = mapPoint(x, y);
+    return `${p.x} ${p.y}`;
+  };
+  const commands = [`M ${at(right[0][0], right[0][1])}`];
+  for (let i = 1; i + 2 < right.length; i += 3) {
+    commands.push(
+      `C ${at(right[i][0], right[i][1])} ${at(right[i + 1][0], right[i + 1][1])} ${at(right[i + 2][0], right[i + 2][1])}`,
+    );
+  }
+  const last = right[right.length - 1];
+  commands.push(`L ${at(mirror(last[0]), last[1])}`);
+  for (let i = right.length - 3; i >= 1; i -= 3) {
+    commands.push(
+      `C ${at(mirror(right[i + 1][0]), right[i + 1][1])} ${at(mirror(right[i][0]), right[i][1])} ${at(mirror(right[i - 1][0]), right[i - 1][1])}`,
+    );
+  }
+  commands.push("Z");
+  return commands.join(" ");
+}
+
+function roundedPolygon(points: Point[], radius: number) {
+  const count = points.length;
+  const commands: string[] = [];
+  for (let index = 0; index < count; index += 1) {
+    const previous = points[(index - 1 + count) % count];
+    const current = points[index];
+    const next = points[(index + 1) % count];
+    const toPrevious = { x: current.x - previous.x, y: current.y - previous.y };
+    const toNext = { x: next.x - current.x, y: next.y - current.y };
+    const previousLength = Math.hypot(toPrevious.x, toPrevious.y) || 1;
+    const nextLength = Math.hypot(toNext.x, toNext.y) || 1;
+    const used = Math.min(radius, previousLength / 2.4, nextLength / 2.4);
+    const start = {
+      x: current.x - (toPrevious.x / previousLength) * used,
+      y: current.y - (toPrevious.y / previousLength) * used,
+    };
+    const end = {
+      x: current.x + (toNext.x / nextLength) * used,
+      y: current.y + (toNext.y / nextLength) * used,
+    };
+    commands.push(
+      index === 0
+        ? `M ${start.x} ${start.y}`
+        : `L ${start.x} ${start.y}`,
+    );
+    commands.push(`Q ${current.x} ${current.y} ${end.x} ${end.y}`);
+  }
+  commands.push("Z");
+  return commands.join(" ");
+}
+
+type GateSide = "personality" | "design" | "both" | "none";
+
+function gateSide(
+  gate: number,
   personality: Set<number>,
   design: Set<number>,
-): Tone {
-  if (!active) return "off";
-  const sides = [a, b].map((gate) => {
-    const inPersonality = personality.has(gate);
-    const inDesign = design.has(gate);
-    if (inPersonality && inDesign) return "both" as const;
-    if (inDesign) return "design" as const;
-    if (inPersonality) return "personality" as const;
-    return "neutral" as const;
-  });
-  const used = new Set(sides.filter((side) => side !== "neutral"));
-  if (used.has("both") || used.size > 1) return "mixed";
-  if (used.has("design")) return "design";
-  return "personality";
+  active: Set<number>,
+): GateSide {
+  const inPersonality = personality.has(gate);
+  const inDesign = design.has(gate);
+  if (inPersonality && inDesign) return "both";
+  if (inPersonality) return "personality";
+  if (inDesign) return "design";
+  if (active.has(gate)) return "personality";
+  return "none";
 }
 
-const TONE_STROKE: Record<Tone, string> = {
-  personality: "#7c3aed",
-  design: "#1e1b4b",
-  mixed: "url(#hd-mixed)",
-  off: "#e7e5e4",
+const PLANET_GLYPH: Record<string, string> = {
+  Sonne: "☉",
+  Erde: "⊕",
+  Mond: "☽",
+  Merkur: "☿",
+  Venus: "♀",
+  Mars: "♂",
+  Jupiter: "♃",
+  Saturn: "♄",
+  Uranus: "♅",
+  Neptun: "♆",
+  Pluto: "♇",
 };
+
+function ActivationColumn({
+  title,
+  rows,
+  tone,
+}: {
+  title: string;
+  rows: HumanDesignActivation[];
+  tone: "design" | "personality";
+}) {
+  const color = tone === "design" ? DESIGN : PERSONALITY;
+  return (
+    <div className="min-w-0">
+      <p
+        className="text-[10px] font-semibold uppercase tracking-[0.14em]"
+        style={{ color }}
+      >
+        {title}
+      </p>
+      <ol className="mt-2 space-y-1">
+        {rows.map((row) => (
+          <li
+            key={`${tone}-${row.name}`}
+            className="flex items-baseline justify-between gap-2 text-[13px] leading-5 tabular-nums"
+            style={{ color }}
+          >
+            <span className="flex items-baseline gap-1.5">
+              <span aria-hidden className="w-4 text-center text-sm">
+                {PLANET_GLYPH[row.name] ?? "•"}
+              </span>
+              <span className="sr-only">{row.name}</span>
+            </span>
+            <span className="font-medium">
+              {row.gate}.{row.line}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
 export function HumanDesignBodygraph({
   definedCenters,
@@ -201,162 +408,183 @@ export function HumanDesignBodygraph({
   gates = [],
   personalityGates = [],
   designGates = [],
+  personality = [],
+  design = [],
 }: HumanDesignBodygraphProps) {
   const defined = new Set(definedCenters);
   const channelSet = new Set(channels);
-  const gateSet = new Set(gates);
-  const personality = new Set(personalityGates);
-  const design = new Set(designGates);
-
-  const isChannelActive = (a: number, b: number) =>
+  const activeGates = new Set(gates);
+  const personalitySet = new Set(personalityGates);
+  const designSet = new Set(designGates);
+  const isChannelOn = (a: number, b: number) =>
     channelSet.has(`${a}-${b}`) || channelSet.has(`${b}-${a}`);
 
   return (
-    <figure className="mx-auto w-full max-w-[420px]">
-      <svg
-        viewBox="0 0 340 716"
-        className="h-auto w-full"
-        role="img"
-        aria-label="Bodygraph mit neun Zentren, Kanälen und Toren"
-        shapeRendering="geometricPrecision"
-      >
-        <defs>
-          <pattern
-            id="hd-mixed"
-            width="8"
-            height="8"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(40)"
-          >
-            <rect width="8" height="8" fill="#1e1b4b" />
-            <rect width="4" height="8" fill="#7c3aed" />
-          </pattern>
-          <pattern
-            id="hd-gate-mixed"
-            width="6"
-            height="6"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(40)"
-          >
-            <rect width="6" height="6" fill="#1e1b4b" />
-            <rect width="3" height="6" fill="#7c3aed" />
-          </pattern>
-        </defs>
-
-        <ellipse cx="170" cy="54" rx="22" ry="28" fill="#f3e8ff" opacity="0.7" />
-        <path
-          d="M132 210 C124 270 126 340 132 400 C124 470 126 550 136 630 C144 680 154 704 170 708 C186 704 196 680 204 630 C214 550 216 470 208 400 C214 340 216 270 208 210 C192 186 148 186 132 210 Z"
-          fill="#f5f3ff"
-        />
-
-        {LINKS.map((link) => {
-          if (isChannelActive(link.a, link.b)) return null;
-          return (
-            <path
-              key={`off-${link.a}-${link.b}`}
-              d={channelPath(link)}
-              fill="none"
-              stroke="#d4d4d8"
-              strokeWidth={4.25}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          );
-        })}
-        {LINKS.map((link) => {
-          const active = isChannelActive(link.a, link.b);
-          if (!active) return null;
-          const tone = toneFor(link.a, link.b, true, personality, design);
-          return (
-            <path
-              key={`on-${link.a}-${link.b}`}
-              d={channelPath(link)}
-              fill="none"
-              stroke={TONE_STROKE[tone]}
-              strokeWidth={8}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          );
-        })}
-
-        {CENTERS.map((center) => {
-          const on = defined.has(center.key);
-          return (
-            <path
-              key={center.key}
-              d={center.d}
-              fill={on ? center.fill : "#ffffff"}
-              stroke={on ? "#6d28d9" : "#a8a29e"}
-              strokeWidth={on ? 2.25 : 1.5}
-              strokeLinejoin="round"
-            />
-          );
-        })}
-
-        {Object.entries(GATES).map(([gateKey, point]) => {
-          const gate = Number(gateKey);
-          const active = gateSet.has(gate);
-          const inPersonality = personality.has(gate);
-          const inDesign = design.has(gate);
-          const both = inPersonality && inDesign;
-          const fill = !active
-            ? "none"
-            : both
-              ? "url(#hd-gate-mixed)"
-              : inDesign
-                ? "#1e1b4b"
-                : "#7c3aed";
-          return (
-            <g key={gate}>
-              {active ? <circle cx={point.x} cy={point.y} r={9.5} fill={fill} /> : null}
-              <text
-                x={point.x}
-                y={point.y}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fill={active ? "#ffffff" : "#78716c"}
-                fontSize={active ? 11 : 10}
-                fontWeight={active ? 650 : 500}
-                fontFamily="inherit"
-              >
-                {gate}
-              </text>
-            </g>
-          );
-        })}
-      </svg>
-      <figcaption className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-black/65">
+    <figure data-bodygraph className="mx-auto w-full max-w-3xl">
+      <div className="sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] sm:items-start sm:gap-4">
+        <svg
+          viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+          className="h-auto w-full sm:col-start-2 sm:row-start-1"
+          role="img"
+          aria-label="Bodygraph mit neun Zentren, 36 Kanälen und Toren"
+          shapeRendering="geometricPrecision"
+        >
+          <path d={SILHOUETTE} fill="#f4efe8" />
+          {CHANNELS.map(([a, b]) => {
+            const from = GATES[a];
+            const to = GATES[b];
+            return (
+              <line
+                key={`off-${a}-${b}`}
+                x1={from.x}
+                y1={from.y}
+                x2={to.x}
+                y2={to.y}
+                stroke="#d9d3cb"
+                strokeWidth={CHANNEL_WIDTH}
+                strokeLinecap="round"
+              />
+            );
+          })}
+          {CHANNELS.map(([a, b]) => {
+            if (!isChannelOn(a, b)) return null;
+            const from = GATES[a];
+            const to = GATES[b];
+            const mid = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2 };
+            return (
+              <g key={`on-${a}-${b}`}>
+                {[
+                  [a, from],
+                  [b, to],
+                ].map(([gate, point]) => {
+                  const side = gateSide(
+                    gate as number,
+                    personalitySet,
+                    designSet,
+                    activeGates,
+                  );
+                  const at = point as Point;
+                  if (side === "both") {
+                    return (
+                      <g key={gate as number}>
+                        <line
+                          x1={at.x}
+                          y1={at.y}
+                          x2={mid.x}
+                          y2={mid.y}
+                          stroke={DESIGN}
+                          strokeWidth={CHANNEL_WIDTH}
+                          strokeLinecap="butt"
+                        />
+                        <line
+                          x1={at.x}
+                          y1={at.y}
+                          x2={mid.x}
+                          y2={mid.y}
+                          stroke={PERSONALITY}
+                          strokeWidth={CHANNEL_WIDTH}
+                          strokeLinecap="butt"
+                          strokeDasharray="3.5 3.5"
+                        />
+                      </g>
+                    );
+                  }
+                  return (
+                    <line
+                      key={gate as number}
+                      x1={at.x}
+                      y1={at.y}
+                      x2={mid.x}
+                      y2={mid.y}
+                      stroke={side === "design" ? DESIGN : PERSONALITY}
+                      strokeWidth={CHANNEL_WIDTH}
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
+              </g>
+            );
+          })}
+          {CENTERS.map((center) => {
+            const on = center.keys.some((key) => defined.has(key));
+            const paint = DEFINED_FILL[center.id];
+            return (
+              <path
+                key={center.id}
+                d={roundedPolygon(center.points, center.radius)}
+                fill={on ? paint.fill : "#ffffff"}
+                stroke={on ? paint.stroke : "#c9c2b8"}
+                strokeWidth={on ? 1.8 : 1.35}
+                strokeLinejoin="round"
+              />
+            );
+          })}
+          {Object.entries(GATES).map(([gateKey, point]) => {
+            const gate = Number(gateKey);
+            const side = gateSide(gate, personalitySet, designSet, activeGates);
+            const on = side !== "none";
+            return (
+              <g key={gate}>
+                {side === "both" ? (
+                  <>
+                    <path d={semicircle(point, 1)} fill={DESIGN} />
+                    <path d={semicircle(point, 0)} fill={PERSONALITY} />
+                  </>
+                ) : (
+                  <circle
+                    cx={point.x}
+                    cy={point.y}
+                    r={GATE_R}
+                    fill={
+                      side === "design" ? DESIGN : side === "personality" ? PERSONALITY : "#ffffff"
+                    }
+                    stroke={on ? "none" : "#d5cfc7"}
+                    strokeWidth={0.8}
+                  />
+                )}
+                <text
+                  x={point.x}
+                  y={point.y}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  fill={on ? "#ffffff" : "#6f675f"}
+                  fontSize={7.35}
+                  fontWeight={650}
+                  fontFamily="inherit"
+                >
+                  {gate}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:contents">
+          <div className="sm:col-start-1 sm:row-start-1 sm:mt-8">
+            <ActivationColumn title="Design" rows={design} tone="design" />
+          </div>
+          <div className="sm:col-start-3 sm:row-start-1 sm:mt-8">
+            <ActivationColumn title="Persönlichkeit" rows={personality} tone="personality" />
+          </div>
+        </div>
+      </div>
+      <figcaption className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-black/60">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#7c3aed]" />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: PERSONALITY }} />
           Persönlichkeit
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#1e1b4b]" />
+          <span className="h-2.5 w-2.5 rounded-full" style={{ background: DESIGN }} />
           Design
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span
-            className="h-2.5 w-2.5 rounded-full"
-            style={{
-              background: "repeating-linear-gradient(45deg,#7c3aed 0 3px,#1e1b4b 3px 6px)",
-            }}
-          />
-          Beide
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#d4d4d8]" />
-          Kanal nicht aktiv
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm border border-[#6d28d9] bg-[#ddd6fe]" />
-          Zentrum definiert
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm border border-[#d6d3d1] bg-white" />
+          <span className="h-2.5 w-2.5 rounded-full border border-[#c9c2b8] bg-white" />
           Zentrum offen
         </span>
       </figcaption>
     </figure>
   );
+}
+
+function semicircle(point: Point, sweep: 0 | 1) {
+  return `M ${point.x} ${point.y - GATE_R} A ${GATE_R} ${GATE_R} 0 0 ${sweep} ${point.x} ${point.y + GATE_R} Z`;
 }
