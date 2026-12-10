@@ -105,7 +105,7 @@ export const SALES_FAQS = [
   {
     question: "Kann ich widerrufen?",
     answer:
-      "Verbraucher haben ein 14-tägiges Widerrufsrecht. Wie du es ausübst und wann es bei digitalen Inhalten vorzeitig erlöschen kann, steht in der Widerrufsbelehrung und in § 6 der AGB. Für den Call gilt dieselbe Widerrufsbelehrung.",
+      "Verbraucher haben ein 14-tägiges Widerrufsrecht. Im Checkout stimmst du zu, dass der digitale Inhalt sofort bereitgestellt wird, und nimmst zur Kenntnis, dass das Widerrufsrecht für diesen Inhalt damit erlischt. Für den Call behauptet diese Zustimmung kein Erlöschen. Einzelheiten stehen in der Widerrufsbelehrung und in § 6 der AGB.",
   },
   {
     question: "Wann fange ich am besten an?",
