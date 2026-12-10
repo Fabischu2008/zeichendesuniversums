@@ -372,9 +372,9 @@ function ActivationColumn({
 }) {
   const color = tone === "design" ? DESIGN : PERSONALITY;
   return (
-    <div className="min-w-0">
+    <div>
       <p
-        className="text-[10px] font-semibold uppercase tracking-[0.14em]"
+        className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em]"
         style={{ color }}
       >
         {title}
@@ -420,8 +420,8 @@ export function HumanDesignBodygraph({
     channelSet.has(`${a}-${b}`) || channelSet.has(`${b}-${a}`);
 
   return (
-    <figure data-bodygraph className="mx-auto w-full max-w-3xl">
-      <div className="sm:grid sm:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem] sm:items-start sm:gap-4">
+    <figure data-bodygraph className="mx-auto w-full px-1 sm:px-3">
+      <div className="sm:grid sm:grid-cols-[11rem_minmax(0,1fr)_11rem] sm:items-start sm:gap-x-6">
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
           className="h-auto w-full sm:col-start-2 sm:row-start-1"
