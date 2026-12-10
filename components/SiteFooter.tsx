@@ -93,6 +93,8 @@ export function SiteFooter() {
                 alt=""
                 width={56}
                 height={56}
+                sizes="56px"
+                quality={65}
                 className="h-14 w-14 object-contain"
                 aria-hidden
               />

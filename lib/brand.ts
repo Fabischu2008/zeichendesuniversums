@@ -44,4 +44,4 @@ export const SOCIAL_PREVIEW_IMAGE_SIZE = { width: 1024, height: 1024 } as const;
 export const EMAIL_FROM_DISPLAY = "Zeichen des Universums";
 
 /** Cache-Buster für Favicon-URLs (`favicon.svg` + `favicon.jpg`); bei neuem Favicon hochzählen. */
-export const FAVICON_QUERY = "v=20260410-4";
+export const FAVICON_QUERY = "v=20261210-5";

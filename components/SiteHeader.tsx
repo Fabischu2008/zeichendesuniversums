@@ -27,8 +27,10 @@ export function SiteHeader() {
           <Image
             src="/images/logo-eye-inline.png"
             alt=""
-            width={80}
-            height={80}
+            width={64}
+            height={64}
+            sizes="64px"
+            quality={65}
             className="h-16 w-16 object-contain"
             aria-hidden
           />

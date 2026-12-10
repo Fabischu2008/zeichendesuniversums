@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    // 65 für Hero/LCP, 55 für dekorative Bilder unter dem Fold.
+    qualities: [55, 60, 65, 75],
   },
   async redirects() {
     return [

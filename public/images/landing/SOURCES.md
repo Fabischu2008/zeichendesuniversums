@@ -1,6 +1,7 @@
 # Landing Images Sources
 
 All images were downloaded from Pexels (free commercial use under Pexels license).
+The pages use the compressed `-v2` files. The large original downloads are not kept in `public/`.
 
 - `lp-aszendent-berechnen.jpg`  
   https://images.pexels.com/photos/16193316/pexels-photo-16193316.jpeg

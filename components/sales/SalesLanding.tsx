@@ -120,7 +120,8 @@ export function SalesLanding() {
                   src={page.src}
                   alt={page.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  quality={55}
+                  sizes="(max-width: 640px) calc(100vw - 2rem), 33vw"
                   className="object-cover object-top transition duration-300 group-hover:scale-[1.02]"
                 />
               </span>

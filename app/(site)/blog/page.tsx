@@ -56,7 +56,8 @@ export default function BlogPage() {
             alt="Blog zu Astrologie und Beziehung"
             fill
             priority
-            sizes="100vw"
+            quality={65}
+            sizes="(max-width: 896px) calc(100vw - 2rem), 864px"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/15" />

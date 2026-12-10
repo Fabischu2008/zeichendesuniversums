@@ -96,7 +96,9 @@ export default function MondzeichenBeziehungPage() {
             src="/images/landing/lp-mondzeichen-beziehung-v2.jpg"
             alt="Beziehung und Mondzeichen"
             fill
-            sizes="100vw"
+            priority
+            quality={60}
+            sizes="(max-width: 896px) calc(100vw - 2rem), 864px"
             className="object-cover object-center"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
