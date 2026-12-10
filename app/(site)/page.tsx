@@ -271,14 +271,16 @@ export default function HomePage() {
                   src={teaser.imageMobile}
                   alt={`${teaser.title} Hintergrund mobil`}
                   fill
-                  sizes="100vw"
+                  quality={55}
+                  sizes="(min-width: 640px) 0px, calc(100vw - 2rem)"
                   className="object-cover object-center sm:hidden"
                 />
                 <Image
                   src={teaser.imageDesktop}
                   alt={`${teaser.title} Hintergrund`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  quality={55}
+                  sizes="(max-width: 639px) 0px, (max-width: 1024px) calc(100vw - 2rem), 50vw"
                   className="hidden object-cover object-center sm:block"
                 />
                 <div

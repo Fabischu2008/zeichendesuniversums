@@ -8,8 +8,10 @@ export function AccessBrandHeader() {
         <Image
           src="/images/logo-eye-inline.png"
           alt=""
-          width={80}
-          height={80}
+          width={56}
+          height={56}
+          sizes="56px"
+          quality={65}
           className="h-12 w-12 object-contain sm:h-14 sm:w-14"
           aria-hidden
         />

@@ -33,14 +33,17 @@ export function Hero({
               src={imageSrcMobile}
               alt={imageAlt}
               fill
-              sizes="100vw"
+              priority
+              quality={65}
+              sizes="(min-width: 640px) 0px, calc(100vw - 2rem)"
               className="object-cover object-center sm:hidden"
             />
             <Image
               src={imageSrc}
-              alt={imageAlt}
+              alt=""
               fill
-              sizes="(max-width: 1280px) 100vw, 1280px"
+              quality={65}
+              sizes="(max-width: 639px) 0px, (max-width: 1280px) calc(100vw - 2rem), 1216px"
               className="hidden object-cover object-[15%_50%] sm:block sm:object-[25%_50%]"
             />
           </>
@@ -50,7 +53,8 @@ export function Hero({
             alt={imageAlt}
             fill
             priority
-            sizes="(max-width: 1280px) 100vw, 1280px"
+            quality={65}
+            sizes="(max-width: 1280px) calc(100vw - 2rem), 1216px"
             className="object-cover object-[15%_50%] sm:object-[25%_50%]"
           />
         )}

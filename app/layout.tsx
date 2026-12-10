@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
@@ -24,11 +24,7 @@ const googleSiteVerification = googleSiteVerificationRaw
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -63,7 +59,7 @@ export const metadata: Metadata = {
       {
         url: `/favicon.jpg?${FAVICON_QUERY}`,
         type: "image/jpeg",
-        sizes: "1024x1024",
+        sizes: "512x512",
       },
     ],
     apple: [
@@ -106,7 +102,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" style={{ colorScheme: "light" }}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className={`${geistSans.variable} antialiased`}>
         <SeoJsonLd />
         <div className="min-h-dvh bg-background text-foreground">{children}</div>
         <SiteAnalytics />
