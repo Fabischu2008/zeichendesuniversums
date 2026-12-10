@@ -57,10 +57,6 @@ export const PRODUCT_ID_COMPAT_PAARANALYSE = "p_compat_full" as const;
 export const PRICE_COMPAT_PAARANALYSE = 7.77;
 export const PRODUCT_ID_READING_PROFILE_30 = "p_reading_profile_30" as const;
 export const PRICE_READING_PROFILE_30 = 55.55;
-export const PRODUCT_ID_READING_TAROT_60 = "p_reading_tarot_60" as const;
-export const PRICE_READING_TAROT_60 = 66.66;
-export const PRODUCT_ID_READING_RELATIONSHIP = "p_reading_relationship" as const;
-export const PRICE_READING_RELATIONSHIP = 44.44;
 export const PRODUCT_ID_COACHING_EINFLUSS = "p_coaching_einfluss" as const;
 export const PRICE_COACHING_EINFLUSS = 2500;
 export const PRODUCT_ID_BOOK_BALANCE = "p_book_balance" as const;
@@ -110,32 +106,6 @@ const products: Product[] = [
     category: "guide",
     content:
       "Wir gehen dein Geburtshoroskop durch und lesen die Energieflüsse: wo Kraft frei fließt, wo sie sich staut, und was du konkret damit machen kannst.",
-  },
-  {
-    id: PRODUCT_ID_READING_TAROT_60,
-    name: "Astro + Tarot-Reading",
-    slug: "reading-tarot-60",
-    price: PRICE_READING_TAROT_60,
-    description:
-      "60 Min Reading mit Horoskop-Analyse plus Tarot-Legung zu einem speziellen Thema.",
-    image: "/auge.jpg",
-    category: "guide",
-    content:
-      "60 Minuten Reading: Analyse deines Geburtsbilds und zusätzlich eine Tarot-Legung.",
-    unlisted: true,
-  },
-  {
-    id: PRODUCT_ID_READING_RELATIONSHIP,
-    name: "Beziehungs-Reading",
-    slug: "reading-beziehung",
-    price: PRICE_READING_RELATIONSHIP,
-    description:
-      "Beziehungsfokus mit Impulsen zu Verbindung, Kommunikation und Mustern.",
-    image: "/auge.jpg",
-    category: "compatibility",
-    content:
-      "Fokussiertes Reading für Beziehungsthemen.",
-    unlisted: true,
   },
   {
     id: PRODUCT_ID_COACHING_EINFLUSS,

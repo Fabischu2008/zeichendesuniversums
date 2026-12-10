@@ -7,9 +7,8 @@ import {
   PRODUCT_ID_COMPAT_PAARANALYSE,
   PRODUCT_ID_BOOK_BALANCE,
   PRODUCT_ID_BOOK_BALANCE_CALL,
-  PRODUCT_ID_READING_RELATIONSHIP,
-  PRODUCT_ID_READING_TAROT_60,
 } from "@/lib/cms";
+import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
 import {
   encodeAstroSuccessPack,
   type ProfileTokenBirthPayload,
@@ -182,6 +181,11 @@ export async function createCheckoutSessionForProduct(
     digitalWithdrawalConsent?: { at: string };
   },
 ): Promise<{ url: string } | CheckoutError> {
+  const withdrawn = discontinuedOfferMessage(productId);
+  if (withdrawn) {
+    return { error: withdrawn, kind: "input" };
+  }
+
   const product = resolveProduct(productId);
   if (!product) {
     return { error: "Unbekanntes Produkt.", kind: "input" };
@@ -199,17 +203,6 @@ export async function createCheckoutSessionForProduct(
     return {
       error:
         "Für den digitalen Inhalt fehlt die Zustimmung, vor Ablauf der Widerrufsfrist mit der Bereitstellung zu beginnen.",
-      kind: "input",
-    };
-  }
-
-  if (
-    product.id === PRODUCT_ID_READING_TAROT_60 ||
-    product.id === PRODUCT_ID_READING_RELATIONSHIP
-  ) {
-    return {
-      error:
-        "Dieses Reading wird aktuell nicht angeboten. Bitte buche das persönliche Reading zu Geburtshoroskop und Energieflüssen.",
       kind: "input",
     };
   }
