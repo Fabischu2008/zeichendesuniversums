@@ -17,8 +17,6 @@ import {
   PRODUCT_ID_BOOK_BALANCE,
   PRODUCT_ID_BOOK_BALANCE_CALL,
   PRODUCT_ID_READING_PROFILE_30,
-  PRODUCT_ID_READING_RELATIONSHIP,
-  PRODUCT_ID_READING_TAROT_60,
 } from "@/lib/cms";
 import {
   isValidProfileEmail,
@@ -124,10 +122,7 @@ export default async function SuccessPage({
 
   const isProfileProduct = productId === PRODUCT_ID_ASTRO_VOLLPROFIL;
   const isCompatProduct = productId === PRODUCT_ID_COMPAT_PAARANALYSE;
-  const isReadingProduct =
-    productId === PRODUCT_ID_READING_PROFILE_30 ||
-    productId === PRODUCT_ID_READING_TAROT_60 ||
-    productId === PRODUCT_ID_READING_RELATIONSHIP;
+  const isReadingProduct = productId === PRODUCT_ID_READING_PROFILE_30;
   const isBookCallProduct = productId === PRODUCT_ID_BOOK_BALANCE_CALL;
   const isBookOnlyProduct = productId === PRODUCT_ID_BOOK_BALANCE;
   const readingCalendlyUrl =

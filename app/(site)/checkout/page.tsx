@@ -6,6 +6,7 @@ import {
   productNeedsDigitalWithdrawalConsent,
 } from "@/lib/digital-withdrawal-consent";
 import { getProductById, PRODUCT_ID_BOOK_BALANCE_CALL, PRODUCT_ID_COACHING_EINFLUSS } from "@/lib/cms";
+import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
 import { startBookCheckout } from "@/lib/stripe/start-book-checkout";
 import { createCheckoutSessionForProduct } from "@/lib/stripe/create-checkout-session";
 import { btnPrimary } from "@/lib/ui";
@@ -50,15 +51,16 @@ export default async function CheckoutPage({
     );
   }
 
-  const product = getProductById(productId);
-  if (!product || product.id === PRODUCT_ID_COACHING_EINFLUSS) {
+  const withdrawn = discontinuedOfferMessage(productId);
+  const product = withdrawn ? undefined : getProductById(productId);
+  if (withdrawn || !product || product.id === PRODUCT_ID_COACHING_EINFLUSS) {
     return (
       <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-amber-500/25 bg-amber-500/10 p-8 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">
           Checkout nicht verfügbar
         </h1>
         <p className="text-sm text-black/80">
-          {product
+          {withdrawn || product
             ? "Dieses Angebot wird nicht mehr verkauft."
             : "Unbekanntes Produkt."}
         </p>

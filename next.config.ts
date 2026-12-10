@@ -44,6 +44,7 @@ const nextConfig: NextConfig = {
         destination: "/reading",
         permanent: true,
       },
+      // Frühere Reading-Varianten (Tarot, Beziehung) gibt es nicht mehr.
       {
         source: "/shop/reading-tarot-60",
         destination: "/reading",
