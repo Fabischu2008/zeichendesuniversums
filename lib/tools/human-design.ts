@@ -16,6 +16,12 @@ export type HumanDesignAuthority =
   | "Self-Projected"
   | "Lunar";
 
+export type HumanDesignActivation = {
+  name: string;
+  gate: number;
+  line: number;
+};
+
 export type HumanDesignResult = {
   type: HumanDesignType;
   strategy: string;
@@ -29,6 +35,14 @@ export type HumanDesignResult = {
   gatesHint: string[];
   channels: string[];
   gates: number[];
+  /** Tore der Persönlichkeit (Geburtszeit). Nur Anzeige, keine andere Berechnung. */
+  personalityGates: number[];
+  /** Tore des Designs (unbewusste Seite). Nur Anzeige, keine andere Berechnung. */
+  designGates: number[];
+  activations: {
+    personality: HumanDesignActivation[];
+    design: HumanDesignActivation[];
+  };
   openCenters: string[];
   definedCenters: string[];
   incarnationCross: string;
@@ -170,14 +184,22 @@ export function labelHumanDesign(value: string): string {
     "Manifesting Generator": "Manifestierender Generator",
     Projector: "Projektor",
     Reflector: "Reflektor",
-    Emotional: "Emotionale",
-    Sacral: "Sakrale",
+    Emotional: "Emotional (Solarplexus)",
+    Sacral: "Sakral",
     Splenic: "Milz",
-    "Self-Projected": "Selbstprojizierte",
+    Ego: "Ego (Herz)",
+    "Self-Projected": "Selbstprojiziert (G)",
     Lunar: "Mond",
     "Single Definition": "Einfache Definition",
     "Split Definition": "Geteilte Definition",
     Milz: "Milzzentrum",
+    Kopf: "Kopfzentrum",
+    Kehle: "Kehlzentrum",
+    G: "G-Zentrum",
+    Herzzentrum: "Herz",
+    "Solarplexus-Zentrum": "Solarplexus",
+    Sakralzentrum: "Sakralzentrum",
+    Wurzelzentrum: "Wurzelzentrum",
   };
   return labels[value] ?? value;
 }
@@ -330,6 +352,31 @@ function findDesignDateUtc(birthDateUtc: Date): Date {
   return bestDate;
 }
 
+const PLANET_LABELS = [
+  ["sun", "Sonne"],
+  ["earth", "Erde"],
+  ["moon", "Mond"],
+  ["mercury", "Merkur"],
+  ["venus", "Venus"],
+  ["mars", "Mars"],
+  ["jupiter", "Jupiter"],
+  ["saturn", "Saturn"],
+  ["uranus", "Uranus"],
+  ["neptune", "Neptun"],
+  ["pluto", "Pluto"],
+] as const;
+
+function planetActivations(longitudes: Record<string, number>): HumanDesignActivation[] {
+  return PLANET_LABELS.map(([key, name]) => {
+    const longitude = longitudes[key] ?? 0;
+    return {
+      name,
+      gate: gateFromLongitude(longitude),
+      line: lineFromLongitude(longitude),
+    };
+  });
+}
+
 function collectPlanetLongitudes(dateUtc: Date): Record<string, number> {
   const t = new Astronomy.AstroTime(dateUtc);
   const moonLon = Astronomy.Ecliptic(
@@ -397,6 +444,21 @@ export function buildHumanDesignResult(input: {
     activatedGates.add(gateFromLongitude(lon));
   }
   const gates = Array.from(activatedGates).sort((a, b) => a - b);
+
+  const personalityGateSet = new Set<number>();
+  for (const lon of Object.values(birthLongitudes)) {
+    personalityGateSet.add(gateFromLongitude(lon));
+  }
+  const designGateSet = new Set<number>();
+  for (const lon of Object.values(designLongitudes)) {
+    designGateSet.add(gateFromLongitude(lon));
+  }
+  const personalityGates = Array.from(personalityGateSet).sort((a, b) => a - b);
+  const designGates = Array.from(designGateSet).sort((a, b) => a - b);
+  const activations = {
+    personality: planetActivations(birthLongitudes),
+    design: planetActivations(designLongitudes),
+  };
 
   const definedChannelObjects = CHANNELS.filter(
     (c) => activatedGates.has(c.a) && activatedGates.has(c.b),
@@ -501,7 +563,7 @@ export function buildHumanDesignResult(input: {
   const digestionOptions = ["Konsekutiv", "Alternierend", "Heiß", "Kalt", "Hochsensibel", "Wechselnd"];
   const environmentOptions = ["Küsten", "Märkte", "Täler", "Berge", "Küchen", "Höhlen"];
   const motivationOptions = ["Unschuld", "Wunsch", "Schuld", "Hoffnung", "Bedürfnis", "Angst"];
-  const perspectiveOptions = ["Überblick", "Macht", "Möglichkeit", "Wahrscheinlichkeit", "Personal", "Kollektiv"];
+  const perspectiveOptions = ["Überblick", "Macht", "Möglichkeit", "Wahrscheinlichkeit", "Persönlich", "Kollektiv"];
   const cognitionOptions = ["Riechen", "Schmecken", "Sehen", "Fühlen", "Hören", "Inneres Wissen"];
   const designSenseOptions = ["Gefühl", "Berührung", "Rhythmus", "Klarheit", "Druck", "Wärme"];
   const digestion = digestionOptions[mod(designSunGate, digestionOptions.length)];
@@ -555,17 +617,20 @@ export function buildHumanDesignResult(input: {
     notSelfTheme: notSelfForType(type),
     definition,
     centersHint: [
-      `Conscious Sun aktiviert Gate ${consciousSunGate}`,
-      `Design Sun aktiviert Gate ${designSunGate}`,
-      `Aszendent aktiviert Gate ${ascGate}`,
+      `Persönliche Sonne in Tor ${consciousSunGate}`,
+      `Design-Sonne in Tor ${designSunGate}`,
+      `Aszendent in Tor ${ascGate}`,
     ],
     gatesHint: [
-      `Conscious Sun/Earth: ${consciousSunGate}/${consciousEarthGate}`,
-      `Design Sun/Earth: ${designSunGate}/${designEarthGate}`,
+      `Persönlichkeit Sonne/Erde: ${consciousSunGate}/${consciousEarthGate}`,
+      `Design Sonne/Erde: ${designSunGate}/${designEarthGate}`,
       `Profil: ${profile}`,
     ],
     channels,
     gates,
+    personalityGates,
+    designGates,
+    activations,
     openCenters,
     definedCenters,
     incarnationCross,
