@@ -122,12 +122,6 @@ const hubColumns = [
 
 const toolTeaser = [
   {
-    title: "Stone Finder",
-    body: "Fünf Fragen – persönliche Kristall-Empfehlung für deinen aktuellen Zustand.",
-    href: "/tools/stone-finder",
-    badge: "Neu",
-  },
-  {
     title: "Geburtshoroskop",
     body: "Sonne, Mond und Aszendent exakt berechnen und direkt einordnen.",
     href: "/tools/birth-chart",
@@ -395,7 +389,7 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {toolTeaser.map((tool) => (
             <article
               key={tool.href}
@@ -501,10 +495,10 @@ export default function HomePage() {
               Zu allen Profilen
             </Link>
             <Link
-              href="/tools/stone-finder"
+              href="/tools"
               className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
             >
-              Stone Finder starten
+              Zu den Tools
             </Link>
           </div>
         </div>

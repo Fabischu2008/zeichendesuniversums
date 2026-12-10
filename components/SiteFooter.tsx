@@ -16,7 +16,6 @@ const columns = [
     links: [
       { href: "/tools/birth-chart", label: "Geburtshoroskop" },
       { href: "/tools/compatibility", label: "Paaranalyse" },
-      { href: "/tools/stone-finder", label: "Stone Finder" },
       { href: "/tools/human-design", label: "Human Design" },
       { href: "/tools/astro-map", label: "Astro-Karte" },
       { href: "/tools/bewusstsein", label: "Bewusstsein" },

@@ -123,21 +123,6 @@ const tools: readonly ToolEntry[] = [
     ],
   },
   {
-    href: "/tools/stone-finder",
-    icon: "◇",
-    accent: "amber",
-    title: "Stone Finder",
-    subtitle: "Welcher Kristall passt jetzt?",
-    badge: "Neu",
-    points: [
-      "Fünf kurze Fragen zu Absicht, Stimmung und Energie",
-      "Persönliche Top-Empfehlung plus Alternativen",
-      "Sofort nutzbar – ohne Geburtsdaten",
-    ],
-    cta: "Zum Stone Finder",
-    related: [{ href: "/freebie-auswahl", label: "Kostenloser Guide" }],
-  },
-  {
     href: "/tools/human-design",
     icon: "⬡",
     accent: "fuchsia",
