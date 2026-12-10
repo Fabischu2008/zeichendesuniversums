@@ -18,6 +18,7 @@ import {
   CALL_PRICE,
 } from "@/lib/sales-book";
 import { absoluteUrl } from "@/lib/site";
+import { btnPrimary, btnSecondary, eyebrow } from "@/lib/ui";
 
 function eur(amount: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -220,35 +221,27 @@ export default function HomePage() {
         imageAlt="Kosmischer Hintergrund"
       />
 
-      <section className="overflow-hidden rounded-3xl border border-[#e8d5a3]/40 bg-[#0b0618] text-[#f6efe2]">
-        <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1.4fr_auto] lg:items-center">
+      <section className="rounded-3xl border border-violet-500/20 bg-violet-500/10 p-6 sm:p-8">
+        <div className="grid gap-6 lg:grid-cols-[1.4fr_auto] lg:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#e8d5a3]">
-              Das Buch
-            </p>
+            <p className={eyebrow}>Das Buch</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
               Dein Sternzeichen in Balance
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-[#f6efe2]/85 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-7 text-black/75 sm:text-base">
               Du hast um ein Zeichen gebeten. Hier ist es. 76 Seiten zu deinem
               Zeichen, dem Gegenpol und dem kosmischen Kalender 2027 – digital
               sofort lesbar, oder zusammen mit einem persönlichen Call.
             </p>
-            <p className="mt-4 text-sm text-[#e8d5a3]">
+            <p className="mt-4 text-sm font-medium text-violet-800">
               Digital {eur(BOOK_PRICE)} · mit Call {eur(CALL_PRICE)}
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <Link
-              href={BOOK_LANDING_PATH}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#f3e6c4] px-6 text-sm font-semibold text-[#0b0618] transition hover:bg-[#ffe9b0]"
-            >
+            <Link href={BOOK_LANDING_PATH} className={btnPrimary}>
               Zum Buch
             </Link>
-            <Link
-              href={BOOK_CHECKOUT_HREF}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-white/20 bg-white/5 px-6 text-sm font-medium text-[#f6efe2] transition hover:bg-white/10"
-            >
+            <Link href={BOOK_CHECKOUT_HREF} className={btnSecondary}>
               Buch sichern · {eur(BOOK_PRICE)}
             </Link>
           </div>

@@ -13,7 +13,6 @@ import { buildCompatibilityAccessLinks } from "@/lib/compatibility-access-links"
 import {
   getProductById,
   PRODUCT_ID_ASTRO_VOLLPROFIL,
-  PRODUCT_ID_COACHING_EINFLUSS,
   PRODUCT_ID_COMPAT_PAARANALYSE,
   PRODUCT_ID_BOOK_BALANCE,
   PRODUCT_ID_BOOK_BALANCE_CALL,
@@ -105,6 +104,7 @@ export default async function SuccessPage({
     ap?: string;
     apa?: string;
     apb?: string;
+    wd?: string;
   }>;
 }) {
   const sp = await searchParams;
@@ -130,11 +130,9 @@ export default async function SuccessPage({
     productId === PRODUCT_ID_READING_RELATIONSHIP;
   const isBookCallProduct = productId === PRODUCT_ID_BOOK_BALANCE_CALL;
   const isBookOnlyProduct = productId === PRODUCT_ID_BOOK_BALANCE;
-  const isCoachingProduct = productId === PRODUCT_ID_COACHING_EINFLUSS;
-  const unifiedCalendlyUrl =
+  const readingCalendlyUrl =
     "https://calendly.com/zeichendesuniversums-info/meeting";
-  const coachingCalendlyUrl = unifiedCalendlyUrl;
-  const readingCalendlyUrl = unifiedCalendlyUrl;
+  const withdrawalConsentStub = sp?.wd === "1" && !sessionId;
   const product = getProductById(productId);
   const adsSendToRaw =
     process.env.NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_SEND_TO?.trim() || "";
@@ -328,7 +326,12 @@ export default async function SuccessPage({
     const bookPaid =
       typeof sessionId === "string" && sessionId.trim() !== ""
         ? await getPaidBookCheckoutSessionInfo(sessionId)
-        : { ok: false, customerEmail: null, includeCall: false };
+        : {
+            ok: false,
+            customerEmail: null,
+            includeCall: false,
+            digitalWithdrawalConsent: false,
+          };
     const bookToken =
       bookPaid.ok && sessionId ? createBookAccessToken(sessionId) : null;
     const bookDownloadUrl =
@@ -390,6 +393,16 @@ export default async function SuccessPage({
                   </a>
                 ) : null}
               </div>
+              {bookPaid.digitalWithdrawalConsent || withdrawalConsentStub ? (
+                <p className="mt-4 text-sm leading-6 text-black/70">
+                  Du hast zugestimmt, dass wir den digitalen Inhalt sofort
+                  bereitstellen, und zur Kenntnis genommen, dass dein
+                  Widerrufsrecht für diesen digitalen Inhalt damit erlischt.
+                  {isBookCallProduct
+                    ? " Für den persönlichen Call gilt diese Zustimmung nicht als Erlöschen des Widerrufsrechts."
+                    : ""}
+                </p>
+              ) : null}
               {bookDownloadUrl && bookReady ? (
                 <p className="mt-4 text-xs text-black/50">
                   Falls der Download nicht startet, tippe mit gedrückter Taste
@@ -402,57 +415,6 @@ export default async function SuccessPage({
                   productId={productId}
                 />
               ) : null}
-              {canTrackAdsPurchase ? (
-                <AdsPurchaseConversionScript
-                  sendTo={adsSendTo!}
-                  value={conversionValue!}
-                  transactionId={sessionId!}
-                />
-              ) : null}
-            </section>
-          </div>
-        </main>
-      </>
-    );
-  }
-
-  if (isCoachingProduct) {
-    const coachingMailTo = `mailto:zeichendesuniversums.info@gmail.com?subject=${encodeURIComponent("Coaching Buchung - nächster Schritt")}&body=${encodeURIComponent(
-      "Hallo,\n\nich habe das Einfluss Coaching gebucht und möchte den nächsten Schritt abstimmen.\n\nName:\nThema:\n",
-    )}`;
-    return (
-      <>
-        <AccessBrandHeader />
-        <main className="mx-auto w-full max-w-4xl px-4 py-8">
-          <div className="mx-auto max-w-2xl space-y-6">
-            <section className="rounded-3xl border border-emerald-500/25 bg-emerald-500/[0.08] p-6 sm:p-8 dark:border-emerald-400/30 dark:bg-emerald-500/10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-300/35 dark:bg-emerald-400/15 dark:text-emerald-200">
-                <span aria-hidden="true">✓</span>
-                Bezahlt
-              </div>
-              <h1 className="mt-3 text-2xl font-semibold tracking-tight">Danke für deine Buchung</h1>
-              <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-                {product ? `${product.name} wurde erfolgreich bezahlt.` : "Dein Coaching wurde erfolgreich bezahlt."}
-              </p>
-              <p className="mt-3 text-sm text-black/70 dark:text-white/70">
-                Wir melden uns zeitnah mit den nächsten Schritten bei dir, damit dein Einfluss Coaching direkt starten kann.
-              </p>
-              <div className="mt-5 flex flex-col gap-2 sm:flex-row">
-                <a
-                  href={coachingCalendlyUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-11 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90"
-                >
-                  Termin in Calendly buchen
-                </a>
-                <a
-                  href={coachingMailTo}
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-black/12 bg-white px-5 text-sm font-semibold text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
-                >
-                  Optional per E-Mail senden
-                </a>
-              </div>
               {canTrackAdsPurchase ? (
                 <AdsPurchaseConversionScript
                   sendTo={adsSendTo!}

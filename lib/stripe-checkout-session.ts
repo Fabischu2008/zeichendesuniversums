@@ -218,13 +218,24 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
   ok: boolean;
   customerEmail: string | null;
   includeCall: boolean;
+  digitalWithdrawalConsent: boolean;
 }> {
   const session = await retrieveCheckoutSession(sessionId);
   if (!session) {
-    return { ok: false, customerEmail: null, includeCall: false };
+    return {
+      ok: false,
+      customerEmail: null,
+      includeCall: false,
+      digitalWithdrawalConsent: false,
+    };
   }
   if (!checkoutSessionPaymentOk(session)) {
-    return { ok: false, customerEmail: null, includeCall: false };
+    return {
+      ok: false,
+      customerEmail: null,
+      includeCall: false,
+      digitalWithdrawalConsent: false,
+    };
   }
 
   const meta = session.metadata ?? {};
@@ -232,7 +243,12 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
   const isBook =
     id === PRODUCT_ID_BOOK_BALANCE || id === PRODUCT_ID_BOOK_BALANCE_CALL;
   if (!isBook) {
-    return { ok: false, customerEmail: null, includeCall: false };
+    return {
+      ok: false,
+      customerEmail: null,
+      includeCall: false,
+      digitalWithdrawalConsent: false,
+    };
   }
 
   const raw =
@@ -246,6 +262,7 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
     ok: true,
     customerEmail: trimmed.length > 0 ? trimmed : null,
     includeCall: id === PRODUCT_ID_BOOK_BALANCE_CALL,
+    digitalWithdrawalConsent: meta.withdrawal_consent === "yes",
   };
 }
 

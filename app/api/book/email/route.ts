@@ -53,6 +53,7 @@ export async function POST(req: Request) {
     to: paid.customerEmail,
     downloadUrl: buildBookDownloadUrl(getSiteUrl(), token),
     includeCall: paid.includeCall,
+    digitalWithdrawalConsent: paid.digitalWithdrawalConsent,
   });
   if (!sent.ok) {
     return NextResponse.json({ ok: false, message: sent.message });

@@ -14,7 +14,8 @@ import {
   encodeAstroSuccessPack,
   type ProfileTokenBirthPayload,
 } from "@/lib/profile-access-token";
-import { getSiteUrl } from "@/lib/site";
+import { productNeedsDigitalWithdrawalConsent } from "@/lib/digital-withdrawal-consent";
+import { BOOK_LANDING_PATH, getSiteUrl } from "@/lib/site";
 
 /** Geburtsdaten für Stripe metadata + später signiertes Profil-Token (mobiler Link ohne localStorage). */
 export type CheckoutAstroPayload = {
@@ -178,6 +179,7 @@ export async function createCheckoutSessionForProduct(
   options?: {
     astro?: CheckoutAstroPayload;
     compat?: { a: CheckoutAstroPayload; b: CheckoutAstroPayload };
+    digitalWithdrawalConsent?: { at: string };
   },
 ): Promise<{ url: string } | CheckoutError> {
   const product = resolveProduct(productId);
@@ -185,12 +187,18 @@ export async function createCheckoutSessionForProduct(
     return { error: "Unbekanntes Produkt.", kind: "input" };
   }
 
-  // Das Coaching wird ausschließlich nach einem Erstgespräch vergeben – es darf
-  // über den Checkout nicht direkt kaufbar sein.
   if (product.id === PRODUCT_ID_COACHING_EINFLUSS) {
     return {
+      error: "Dieses Angebot wird nicht mehr verkauft.",
+      kind: "input",
+    };
+  }
+
+  const consentAt = options?.digitalWithdrawalConsent?.at;
+  if (productNeedsDigitalWithdrawalConsent(product.id) && !consentAt) {
+    return {
       error:
-        "Das Einfluss Coaching wird nur nach einem persönlichen Erstgespräch vergeben und kann nicht direkt gekauft werden.",
+        "Für den digitalen Inhalt fehlt die Zustimmung, vor Ablauf der Widerrufsfrist mit der Bereitstellung zu beginnen.",
       kind: "input",
     };
   }
@@ -279,6 +287,9 @@ export async function createCheckoutSessionForProduct(
         url += `&apa=${encodeURIComponent(apa)}&apb=${encodeURIComponent(apb)}`;
       }
     }
+    if (options?.digitalWithdrawalConsent?.at) {
+      url += "&wd=1";
+    }
     return { url };
   }
 
@@ -289,6 +300,15 @@ export async function createCheckoutSessionForProduct(
     cms_product_id: product.id,
     productId: product.id,
   };
+  if (consentAt && productNeedsDigitalWithdrawalConsent(product.id)) {
+    metadata.withdrawal_consent = "yes";
+    metadata.withdrawal_consent_basis = "356-5-bgb-digital";
+    metadata.withdrawal_consent_at = consentAt;
+    metadata.withdrawal_consent_scope =
+      product.id === PRODUCT_ID_BOOK_BALANCE_CALL
+        ? "digital-book-not-call"
+        : "digital-book";
+  }
   const astro = options?.astro;
   if (
     product.id === PRODUCT_ID_ASTRO_VOLLPROFIL &&
@@ -325,7 +345,7 @@ export async function createCheckoutSessionForProduct(
   const cancelUrl =
     product.id === PRODUCT_ID_BOOK_BALANCE ||
     product.id === PRODUCT_ID_BOOK_BALANCE_CALL
-      ? `${site}/#angebot`
+      ? `${site}${BOOK_LANDING_PATH}#angebot`
       : product.id === PRODUCT_ID_COMPAT_PAARANALYSE
         ? `${site}/tools/compatibility`
         : `${site}/shop`;
