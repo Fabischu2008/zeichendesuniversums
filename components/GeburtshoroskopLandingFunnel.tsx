@@ -196,7 +196,10 @@ export function GeburtshoroskopLandingFunnel() {
             <input
               id="landing-birthdate-input"
               value={birthdate}
-              onChange={(e) => setBirthdate(e.target.value)}
+              onChange={(e) => {
+                setBirthdate(e.target.value);
+                setBig3(null);
+              }}
               type="date"
               className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm [appearance:textfield] dark:border-white/15 dark:bg-black/20"
             />
@@ -206,7 +209,10 @@ export function GeburtshoroskopLandingFunnel() {
             <span className="text-sm font-medium">Geburtszeit</span>
             <input
               value={birthtime}
-              onChange={(e) => setBirthtime(e.target.value)}
+              onChange={(e) => {
+                setBirthtime(e.target.value);
+                setBig3(null);
+              }}
               type="time"
               className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm [appearance:textfield] dark:border-white/15 dark:bg-black/20"
             />
@@ -221,6 +227,7 @@ export function GeburtshoroskopLandingFunnel() {
               onChange={(e) => {
                 setQuery(e.target.value);
                 setPlace(null);
+                setBig3(null);
               }}
               placeholder="z. B. Tokyo, Nairobi oder Kaiserslautern"
               className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"

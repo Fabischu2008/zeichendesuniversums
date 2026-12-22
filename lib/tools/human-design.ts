@@ -1,4 +1,5 @@
 import * as Astronomy from "astronomy-engine";
+import { trueNorthNodeLongitude } from "@/lib/astro/lunar-points";
 import { signFromEclipticLongitude } from "@/lib/astro/signs";
 
 export type HumanDesignType =
@@ -14,7 +15,15 @@ export type HumanDesignAuthority =
   | "Splenic"
   | "Ego"
   | "Self-Projected"
+  | "Mental"
   | "Lunar";
+
+export type HumanDesignDefinition =
+  | "No Definition"
+  | "Single Definition"
+  | "Split Definition"
+  | "Triple Split Definition"
+  | "Quadruple Split Definition";
 
 export type HumanDesignActivation = {
   name: string;
@@ -30,14 +39,12 @@ export type HumanDesignResult = {
   incarnationTheme: string;
   signature: string;
   notSelfTheme: string;
-  definition: "Single Definition" | "Split Definition";
-  centersHint: string[];
-  gatesHint: string[];
+  definition: HumanDesignDefinition;
   channels: string[];
   gates: number[];
-  /** Tore der Persönlichkeit (Geburtszeit). Nur Anzeige, keine andere Berechnung. */
+  /** Tore der Persönlichkeit (Geburtszeit). */
   personalityGates: number[];
-  /** Tore des Designs (unbewusste Seite). Nur Anzeige, keine andere Berechnung. */
+  /** Tore des Designs (unbewusste Seite). */
   designGates: number[];
   activations: {
     personality: HumanDesignActivation[];
@@ -51,7 +58,6 @@ export type HumanDesignResult = {
   motivation: string;
   perspective: string;
   cognition: string;
-  designSense: string;
   profileData: HumanDesignProfileData;
 };
 
@@ -65,7 +71,7 @@ export type HumanDesignCore = {
 };
 
 export type HumanDesignMechanics = {
-  definition: "Single Definition" | "Split Definition";
+  definition: HumanDesignDefinition;
   definedCenters: string[];
   openCenters: string[];
   channels: string[];
@@ -80,7 +86,6 @@ export type HumanDesignAdvanced = {
   motivation: string;
   perspective: string;
   cognition: string;
-  designSense: string;
 };
 
 export type HumanDesignGuidance = {
@@ -102,7 +107,8 @@ function mod(n: number, m: number) {
 
 const GATE_SPAN = 360 / 64;
 const LINE_SPAN = GATE_SPAN / 6;
-const GATE_OFFSET_DEG = 304.5; // aligns tropical longitude to common HD wheel examples
+/** Das Rad beginnt mit Tor 41, Linie 1 bei 2°00'00" Wassermann. */
+const GATE_OFFSET_DEG = 302;
 const GATE_ORDER = [
   41, 19, 13, 49, 30, 55, 37, 63, 22, 36, 25, 17, 21, 51, 42, 3, 27, 24, 2,
   23, 8, 20, 16, 35, 45, 12, 15, 52, 39, 53, 62, 56, 31, 33, 7, 4, 29, 59, 40,
@@ -178,6 +184,59 @@ function lineFromLongitude(longitude: number): number {
   return Math.min(6, Math.floor(inGate / LINE_SPAN) + 1);
 }
 
+/**
+ * Farbe und Ton (je 1 bis 6) unterhalb der Linie.
+ * Daraus ergeben sich die vier Variablen.
+ */
+function substructureFromLongitude(longitude: number): { color: number; tone: number } {
+  const inLine = mod(longitude - GATE_OFFSET_DEG, 360) % LINE_SPAN;
+  const colorSpan = LINE_SPAN / 6;
+  const color = Math.min(5, Math.floor(inLine / colorSpan));
+  const tone = Math.min(5, Math.floor((inLine - color * colorSpan) / (colorSpan / 6)));
+  return { color: color + 1, tone: tone + 1 };
+}
+
+/** Ernährung: Farbe der Design-Sonne, Ton 1–3 links, 4–6 rechts. */
+const DIGESTION: ReadonlyArray<readonly [string, string]> = [
+  ["Konsekutiv", "Alternierend"],
+  ["Offen", "Geschlossen"],
+  ["Heiß", "Kalt"],
+  ["Ruhig", "Nervös"],
+  ["Hoch", "Tief"],
+  ["Direkt", "Indirekt"],
+];
+const ENVIRONMENT = ["Höhlen", "Märkte", "Küchen", "Berge", "Täler", "Küsten"];
+const MOTIVATION = ["Angst", "Hoffnung", "Verlangen", "Bedürfnis", "Schuld", "Unschuld"];
+const PERSPECTIVE = [
+  "Überleben",
+  "Möglichkeit",
+  "Macht",
+  "Wollen",
+  "Wahrscheinlichkeit",
+  "Persönlich",
+];
+const COGNITION = [
+  "Riechen",
+  "Schmecken",
+  "Äußeres Sehen",
+  "Inneres Sehen",
+  "Fühlen",
+  "Berührung",
+];
+
+function crossAngleLabel(profile: string): string {
+  if (profile === "4/1") return "Juxtapositions-Kreuz";
+  return /^[56]/.test(profile) ? "Linkswinkeliges Kreuz" : "Rechtwinkeliges Kreuz";
+}
+
+const DEFINITIONS: HumanDesignDefinition[] = [
+  "No Definition",
+  "Single Definition",
+  "Split Definition",
+  "Triple Split Definition",
+  "Quadruple Split Definition",
+];
+
 /** Anzeigenamen. Die internen Schlüssel bleiben für die Berechnung. */
 export function labelHumanDesign(value: string): string {
   const labels: Record<string, string> = {
@@ -189,9 +248,13 @@ export function labelHumanDesign(value: string): string {
     Splenic: "Milz",
     Ego: "Ego (Herz)",
     "Self-Projected": "Selbstprojiziert (G)",
+    Mental: "Mental (Umfeld)",
     Lunar: "Mond",
+    "No Definition": "Keine Definition",
     "Single Definition": "Einfache Definition",
     "Split Definition": "Geteilte Definition",
+    "Triple Split Definition": "Dreifach geteilte Definition",
+    "Quadruple Split Definition": "Vierfach geteilte Definition",
     Milz: "Milzzentrum",
     Kopf: "Kopfzentrum",
     Kehle: "Kehlzentrum",
@@ -326,6 +389,8 @@ function authorityTip(authority: HumanDesignAuthority) {
       return "Prüfen, ob du wirklich willst – nicht nur, ob du kannst.";
     case "Self-Projected":
       return "Entscheidungen laut aussprechen und auf innere Klarheit in der Stimme achten.";
+    case "Mental":
+      return "Mit vertrauten Menschen laut durchsprechen und prüfen, ob sich der Ort richtig anfühlt.";
     case "Lunar":
       return "Entscheidungen über Zeit und Spiegelung reifen lassen.";
   }
@@ -335,26 +400,20 @@ function sunLongitudeAt(dateUtc: Date): number {
   return Astronomy.SunPosition(new Astronomy.AstroTime(dateUtc)).elon;
 }
 
+/** Zeitpunkt, an dem die Sonne exakt 88° vor ihrem Geburtsstand war. */
 function findDesignDateUtc(birthDateUtc: Date): Date {
-  const birthSunLon = sunLongitudeAt(birthDateUtc);
-  const target = mod(birthSunLon - 88, 360);
-  let bestDate = new Date(birthDateUtc.getTime() - 88 * 86400000);
-  let bestDelta = Number.POSITIVE_INFINITY;
-  for (let h = 20 * 24; h <= 110 * 24; h += 6) {
-    const date = new Date(birthDateUtc.getTime() - h * 3600000);
-    const lon = sunLongitudeAt(date);
-    const delta = Math.min(mod(lon - target, 360), mod(target - lon, 360));
-    if (delta < bestDelta) {
-      bestDelta = delta;
-      bestDate = date;
-    }
-  }
-  return bestDate;
+  const target = mod(sunLongitudeAt(birthDateUtc) - 88, 360);
+  const start = new Date(birthDateUtc.getTime() - 100 * 86400000);
+  const found = Astronomy.SearchSunLongitude(target, start, 25);
+  if (!found) throw new Error("Design-Zeitpunkt nicht gefunden.");
+  return found.date;
 }
 
 const PLANET_LABELS = [
   ["sun", "Sonne"],
   ["earth", "Erde"],
+  ["north_node", "Nordknoten"],
+  ["south_node", "Südknoten"],
   ["moon", "Mond"],
   ["mercury", "Merkur"],
   ["venus", "Venus"],
@@ -382,7 +441,10 @@ function collectPlanetLongitudes(dateUtc: Date): Record<string, number> {
   const moonLon = Astronomy.Ecliptic(
     Astronomy.GeoVector(Astronomy.Body.Moon, dateUtc, true),
   ).elon;
+  const northNode = trueNorthNodeLongitude(dateUtc);
   return {
+    north_node: northNode,
+    south_node: mod(northNode + 180, 360),
     sun: Astronomy.SunPosition(t).elon,
     earth: mod(Astronomy.SunPosition(t).elon + 180, 360),
     moon: moonLon,
@@ -420,7 +482,6 @@ function hasPath(adjacency: Map<Center, Set<Center>>, from: Center, to: Center):
 
 export function buildHumanDesignResult(input: {
   dateUtc: Date;
-  ascendantLongitude: number;
 }): HumanDesignResult {
   const birthLongitudes = collectPlanetLongitudes(input.dateUtc);
   const designDateUtc = findDesignDateUtc(input.dateUtc);
@@ -430,13 +491,12 @@ export function buildHumanDesignResult(input: {
   const consciousEarthGate = gateFromLongitude(birthLongitudes.earth);
   const designSunGate = gateFromLongitude(designLongitudes.sun);
   const designEarthGate = gateFromLongitude(designLongitudes.earth);
-  const ascGate = gateFromLongitude(input.ascendantLongitude);
 
   const consciousSunLine = lineFromLongitude(birthLongitudes.sun);
   const designSunLine = lineFromLongitude(designLongitudes.sun);
   const profile = `${consciousSunLine}/${designSunLine}` as const;
 
-  const activatedGates = new Set<number>([ascGate]);
+  const activatedGates = new Set<number>();
   for (const lon of Object.values(birthLongitudes)) {
     activatedGates.add(gateFromLongitude(lon));
   }
@@ -530,11 +590,11 @@ export function buildHumanDesignResult(input: {
           ? "Sacral"
           : splenicDefined
             ? "Splenic"
-            : egoDefined && hasPath(adjacency, "Herzzentrum", "Kehle")
+            : egoDefined
               ? "Ego"
-              : gDefined && hasPath(adjacency, "G", "Kehle")
+              : gDefined
                 ? "Self-Projected"
-                : "Lunar";
+                : "Mental";
 
   const components = new Set<Center>();
   let componentCount = 0;
@@ -552,27 +612,22 @@ export function buildHumanDesignResult(input: {
     }
   }
 
-  const definition =
-    componentCount <= 1 ? "Single Definition" : "Split Definition";
+  const definition = DEFINITIONS[Math.min(componentCount, 4)] as HumanDesignDefinition;
 
   const incarnationTheme = `${signFromEclipticLongitude(
     birthLongitudes.sun,
   )} · Tor ${consciousSunGate}/${consciousEarthGate}`;
-  const incarnationCross = `Rechtwinkeliges Kreuz (${consciousSunGate}/${consciousEarthGate} | ${designSunGate}/${designEarthGate})`;
+  const incarnationCross = `${crossAngleLabel(profile)} (${consciousSunGate}/${consciousEarthGate} | ${designSunGate}/${designEarthGate})`;
 
-  const digestionOptions = ["Konsekutiv", "Alternierend", "Heiß", "Kalt", "Hochsensibel", "Wechselnd"];
-  const environmentOptions = ["Küsten", "Märkte", "Täler", "Berge", "Küchen", "Höhlen"];
-  const motivationOptions = ["Unschuld", "Wunsch", "Schuld", "Hoffnung", "Bedürfnis", "Angst"];
-  const perspectiveOptions = ["Überblick", "Macht", "Möglichkeit", "Wahrscheinlichkeit", "Persönlich", "Kollektiv"];
-  const cognitionOptions = ["Riechen", "Schmecken", "Sehen", "Fühlen", "Hören", "Inneres Wissen"];
-  const designSenseOptions = ["Gefühl", "Berührung", "Rhythmus", "Klarheit", "Druck", "Wärme"];
-  const digestion = digestionOptions[mod(designSunGate, digestionOptions.length)];
-  const environment = environmentOptions[mod(designEarthGate, environmentOptions.length)];
-  const motivation = motivationOptions[mod(consciousSunGate, motivationOptions.length)];
-  const perspective = perspectiveOptions[mod(ascGate, perspectiveOptions.length)];
-  const cognition = cognitionOptions[mod(consciousSunGate + designSunGate, cognitionOptions.length)];
-  const designSense =
-    designSenseOptions[mod(consciousEarthGate + ascGate, designSenseOptions.length)];
+  const designSun = substructureFromLongitude(designLongitudes.sun);
+  const designNode = substructureFromLongitude(designLongitudes.north_node);
+  const personalitySun = substructureFromLongitude(birthLongitudes.sun);
+  const personalityNode = substructureFromLongitude(birthLongitudes.north_node);
+  const digestion = DIGESTION[designSun.color - 1]![designSun.tone <= 3 ? 0 : 1];
+  const environment = ENVIRONMENT[designNode.color - 1]!;
+  const motivation = MOTIVATION[personalitySun.color - 1]!;
+  const perspective = PERSPECTIVE[personalityNode.color - 1]!;
+  const cognition = COGNITION[designSun.tone - 1]!;
   const baseGuidance = guidanceForType(type);
   const profileData: HumanDesignProfileData = {
     core: {
@@ -598,7 +653,6 @@ export function buildHumanDesignResult(input: {
       motivation,
       perspective,
       cognition,
-      designSense,
     },
     guidance: {
       today: [...baseGuidance.today, authorityTip(authority)],
@@ -616,16 +670,6 @@ export function buildHumanDesignResult(input: {
     signature: signatureForType(type),
     notSelfTheme: notSelfForType(type),
     definition,
-    centersHint: [
-      `Persönliche Sonne in Tor ${consciousSunGate}`,
-      `Design-Sonne in Tor ${designSunGate}`,
-      `Aszendent in Tor ${ascGate}`,
-    ],
-    gatesHint: [
-      `Persönlichkeit Sonne/Erde: ${consciousSunGate}/${consciousEarthGate}`,
-      `Design Sonne/Erde: ${designSunGate}/${designEarthGate}`,
-      `Profil: ${profile}`,
-    ],
     channels,
     gates,
     personalityGates,
@@ -639,7 +683,6 @@ export function buildHumanDesignResult(input: {
     motivation,
     perspective,
     cognition,
-    designSense,
     profileData,
   };
 }

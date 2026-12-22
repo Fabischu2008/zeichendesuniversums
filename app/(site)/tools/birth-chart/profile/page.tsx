@@ -8,6 +8,7 @@ import {
   type StoredAstroSessionV1,
 } from "@/lib/astro/profile-client-storage";
 import type { AstroProfileResult } from "@/lib/astro/profile";
+import { ASTRO_PROFILE_VERSION } from "@/lib/astro/profile-version";
 
 type Place = {
   id: string;
@@ -68,11 +69,10 @@ function sessionHasLegacyChartModel(s: StoredAstroSessionV1): boolean {
   return angularDistance(mc, approxMc) < 0.01;
 }
 
-/** Ältere gespeicherte Profile (vor Chiron-Engine) — einmal neu berechnen. */
-function sessionProfileMissingChiron(s: StoredAstroSessionV1): boolean {
-  const profile = s.profile as AstroProfileResult | null | undefined;
-  if (!profile?.specialPoints?.length) return true;
-  return !profile.specialPoints.some((p) => p.key === "chiron");
+/** Mit einem älteren Rechenstand gespeichert: einmal neu berechnen. */
+function sessionProfileOutdated(s: StoredAstroSessionV1): boolean {
+  const meta = s.profile?.meta as { version?: number } | undefined;
+  return meta?.version !== ASTRO_PROFILE_VERSION;
 }
 
 export default function BirthChartProfilePage() {
@@ -150,7 +150,7 @@ export default function BirthChartProfilePage() {
         s.profile &&
         sessionHasChart(s) &&
         !sessionHasLegacyChartModel(s) &&
-        !sessionProfileMissingChiron(s)
+        !sessionProfileOutdated(s)
       ) {
         setProfile(s.profile);
       }
@@ -180,7 +180,7 @@ export default function BirthChartProfilePage() {
       (!s.profile ||
         !sessionHasChart(s) ||
         sessionHasLegacyChartModel(s) ||
-        sessionProfileMissingChiron(s))
+        sessionProfileOutdated(s))
     ) {
       autoFetchDone.current = true;
       void fetchProfileFromSession(s);

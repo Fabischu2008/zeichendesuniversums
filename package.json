@@ -10,7 +10,8 @@
     "verify:profile": "npx tsx scripts/verify-profile-access.ts",
     "sanity:payment-pending": "npx tsx scripts/sanity-async-payment-pending.ts",
     "test:resend": "npx tsx scripts/test-resend.ts",
-    "test:astro-regression": "node scripts/test-astro-regression.js"
+    "test:astro-regression": "node scripts/test-astro-regression.js",
+    "test:astro-reference": "npx tsx scripts/test-astro-reference.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

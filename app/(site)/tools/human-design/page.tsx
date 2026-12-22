@@ -89,6 +89,7 @@ const AUTHORITY_COPY: Record<HumanDesignAuthority, string> = {
   Splenic: "Die Milz spricht leise und nur einmal. Achte auf das erste, spontane Gespür.",
   Ego: "Der Wille zeigt, was dir die Anstrengung wert ist. Versprich nur, was du wirklich tragen willst.",
   "Self-Projected": "Sprich es aus. In deiner eigenen Stimme hörst du, was sich richtig anfühlt.",
+  Mental: "Dein Körper gibt kein festes Signal. Sprich es mit Menschen durch, denen du vertraust, und achte auf den Ort.",
   Lunar: "Warte einen Mondzyklus. Die Umgebung spiegelt dir, was bleibt.",
 };
 
@@ -116,10 +117,16 @@ const NOT_SELF_COPY: Record<string, string> = {
 };
 
 const DEFINITION_COPY: Record<string, string> = {
+  "No Definition":
+    "Kein Zentrum ist fest definiert. Du nimmst auf, was um dich herum geschieht.",
   "Single Definition":
     "Deine definierten Zentren hängen zusammen. Du nimmst dich meist als ein Stück wahr.",
   "Split Definition":
     "Deine definierten Bereiche bilden zwei Gruppen. Begegnung mit anderen schließt die Lücke oft.",
+  "Triple Split Definition":
+    "Deine definierten Bereiche bilden drei Gruppen. Verschiedene Menschen und Orte helfen dir, alles zu verbinden.",
+  "Quadruple Split Definition":
+    "Deine definierten Bereiche bilden vier Gruppen. Du brauchst Zeit, bis alle Teile zusammenfinden.",
 };
 
 function profileCopy(profile: string): { title: string; text: string } {
@@ -328,7 +335,7 @@ function ResultView({
       <section className={sectionCard}>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Weitere Ebenen</h2>
         <p className="mt-1 text-sm leading-6 text-black/65">
-          Abgeleitet aus Sonne, Erde und Aszendent. Sie ergänzen Typ und Autorität.
+          Abgeleitet aus Sonne, Erde und Mondknoten. Dafür muss die Geburtszeit genau sein. Sie ergänzen Typ und Autorität.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <DetailItem
@@ -365,11 +372,6 @@ function ResultView({
             label="Wahrnehmung"
             value={result.profileData.advanced.cognition}
             text="Der Sinn, über den du am zuverlässigsten erkennst."
-          />
-          <DetailItem
-            label="Sinn"
-            value={result.profileData.advanced.designSense}
-            text="Woran dein Körper merkt, dass etwas stimmt."
           />
         </div>
       </section>
@@ -528,7 +530,10 @@ export default function HumanDesignToolPage() {
             <span className="text-sm font-medium">Geburtsdatum</span>
             <input
               value={birthdate}
-              onChange={(e) => setBirthdate(e.target.value)}
+              onChange={(e) => {
+                setBirthdate(e.target.value);
+                setResult(null);
+              }}
               type="date"
               className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
             />
@@ -537,7 +542,10 @@ export default function HumanDesignToolPage() {
             <span className="text-sm font-medium">Geburtszeit</span>
             <input
               value={birthtime}
-              onChange={(e) => setBirthtime(e.target.value)}
+              onChange={(e) => {
+                setBirthtime(e.target.value);
+                setResult(null);
+              }}
               type="time"
               className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
             />
@@ -552,6 +560,7 @@ export default function HumanDesignToolPage() {
               onChange={(e) => {
                 setQuery(e.target.value);
                 setPlace(null);
+                setResult(null);
               }}
               placeholder="z. B. Berlin"
               className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"

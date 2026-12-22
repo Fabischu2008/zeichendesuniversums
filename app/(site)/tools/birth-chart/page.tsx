@@ -214,7 +214,10 @@ export default function BirthChartToolPage() {
             <span className="text-sm font-medium">Geburtsdatum</span>
             <input
               value={birthdate}
-              onChange={(e) => setBirthdate(e.target.value)}
+              onChange={(e) => {
+                setBirthdate(e.target.value);
+                setBig3(null);
+              }}
               type="date"
               className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm box-border dark:border-white/15 dark:bg-black/20"
             />
@@ -224,7 +227,10 @@ export default function BirthChartToolPage() {
             <span className="text-sm font-medium">Geburtszeit</span>
             <input
               value={birthtime}
-              onChange={(e) => setBirthtime(e.target.value)}
+              onChange={(e) => {
+                setBirthtime(e.target.value);
+                setBig3(null);
+              }}
               type="time"
               className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm box-border dark:border-white/15 dark:bg-black/20"
             />
@@ -239,6 +245,7 @@ export default function BirthChartToolPage() {
               onChange={(e) => {
                 setQuery(e.target.value);
                 setPlace(null);
+                setBig3(null);
               }}
               placeholder="z. B. Tokyo, Nairobi oder Kaiserslautern"
               className="h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm box-border outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"

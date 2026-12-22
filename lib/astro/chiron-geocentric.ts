@@ -1,81 +1,59 @@
 /**
- * Geozentrische ekliptikale Länge von (2060) Chiron (Näherung).
- * Nutzt oszillierende Bahnelemente der NASA/JPL SBDB (Epoch JD 2461000.5, Stand 2026)
- * plus Erde aus astronomy-engine für eine einfache Geo-Korrektur.
+ * Geozentrische ekliptikale Länge von (2060) Chiron, Äquinoktium des Datums.
+ *
+ * Chirons Bahn wird von Saturn und Uranus stark gestört. Feste Bahnelemente
+ * liegen deshalb nach einigen Jahrzehnten um mehrere Grad daneben. Darum wird
+ * hier eine Positionstabelle interpoliert.
  */
 import * as Astronomy from "astronomy-engine";
+import { CHIRON_JD0, CHIRON_STEP_DAYS, CHIRON_XYZ } from "@/lib/astro/chiron-table";
+import { normalizeDegrees } from "@/lib/astro/signs";
 
-const DEG2RAD = Astronomy.DEG2RAD;
-const RAD2DEG = Astronomy.RAD2DEG;
+const J2000_JD = 2451545.0;
+const NODES = 6;
 
-/** Julianisches Datum (UT) aus JavaScript-Date. */
-function julianDayUt(dateUtc: Date): number {
-  return dateUtc.getTime() / 86400000 + 2440587.5;
-}
-
-function normalizeDegrees(deg: number): number {
-  let x = deg % 360;
-  if (x < 0) x += 360;
-  return x;
-}
-
-/** Kepler-Gleichung M = E - e sin(E), Newton-Iteration in Radiant. */
-function solveKepler(meanAnomalyRad: number, e: number): number {
-  let E = meanAnomalyRad;
-  for (let i = 0; i < 25; i += 1) {
-    const f = E - e * Math.sin(E) - meanAnomalyRad;
-    const fp = 1 - e * Math.cos(E);
-    const step = f / fp;
-    E -= step;
-    if (Math.abs(step) < 1e-12) break;
+/** Heliozentrischer Ort (AE, Ekliptik J2000), Lagrange-Interpolation. */
+function chironHelioEcliptic(jdTt: number): [number, number, number] {
+  const x = (jdTt - CHIRON_JD0) / CHIRON_STEP_DAYS;
+  const rows = CHIRON_XYZ.length / 3;
+  const start = Math.floor(x) - NODES / 2 + 1;
+  if (start < 0 || start + NODES > rows) {
+    throw new Error("Chiron: Datum außerhalb der Tabelle.");
   }
-  return E;
+  const out: [number, number, number] = [0, 0, 0];
+  for (let i = 0; i < NODES; i += 1) {
+    let weight = 1;
+    for (let j = 0; j < NODES; j += 1) {
+      if (j !== i) weight *= (x - start - j) / (i - j);
+    }
+    for (let k = 0; k < 3; k += 1) {
+      out[k] += (weight * CHIRON_XYZ[(start + i) * 3 + k]!) / 1e5;
+    }
+  }
+  return out;
 }
 
-/**
- * Chiron-Geolänge [0,360) in Grad (ekliptikal, konsistent zu astronomy-engine / GeoVector).
- */
 export function chironGeocentricLongitudeDegrees(dateUtc: Date): number {
-  // JPL SBDB API (2060 Chiron), Equinox J2000
-  const JD0 = 2461000.5;
-  const a = 13.7; // AU
-  const e = 0.379;
-  const i = 6.93 * DEG2RAD;
-  const om = 209 * DEG2RAD;
-  const w = 339 * DEG2RAD;
-  const nDegPerDay = 0.0195;
+  const time = Astronomy.MakeTime(dateUtc);
+  const toEquatorial = Astronomy.Rotation_ECL_EQJ();
 
-  const jd = julianDayUt(dateUtc);
-  const dt = jd - JD0;
-  const Mdeg = normalizeDegrees(213 + nDegPerDay * dt);
-  const Mrad = Mdeg * DEG2RAD;
-
-  const E = solveKepler(Mrad, e);
-  const sinE = Math.sin(E);
-  const cosE = Math.cos(E);
-  const sinNu = (Math.sqrt(1 - e * e) * sinE) / (1 - e * cosE);
-  const cosNu = (cosE - e) / (1 - e * cosE);
-  const nu = Math.atan2(sinNu, cosNu);
-  const r = a * (1 - e * cosE);
-
-  const u = w + nu;
-  const cosu = Math.cos(u);
-  const sinu = Math.sin(u);
-
-  const xh =
-    r * (Math.cos(om) * cosu - Math.sin(om) * sinu * Math.cos(i));
-  const yh =
-    r * (Math.sin(om) * cosu + Math.cos(om) * sinu * Math.cos(i));
-
-  const earthHelio = Astronomy.HelioVector(Astronomy.Body.Earth, dateUtc);
-  const earthEcl = Astronomy.Ecliptic(earthHelio);
-  const rEarth = earthHelio.Length();
-  const le = earthEcl.elon * DEG2RAD;
-  const be = earthEcl.elat * DEG2RAD;
-  const xe = rEarth * Math.cos(be) * Math.cos(le);
-  const ye = rEarth * Math.cos(be) * Math.sin(le);
-  const xg = xh - xe;
-  const yg = yh - ye;
-  const lon = RAD2DEG * Math.atan2(yg, xg);
-  return normalizeDegrees(lon);
+  // Lichtlaufzeit: gezeigt wird, wo Chiron stand, als das Licht losging.
+  let emitted = time;
+  let geo = new Astronomy.Vector(0, 0, 0, time);
+  for (let i = 0; i < 3; i += 1) {
+    const [x, y, z] = chironHelioEcliptic(emitted.tt + J2000_JD);
+    const helio = Astronomy.RotateVector(
+      toEquatorial,
+      new Astronomy.Vector(x, y, z, time),
+    );
+    const earth = Astronomy.HelioVector(Astronomy.Body.Earth, emitted);
+    geo = new Astronomy.Vector(
+      helio.x - earth.x,
+      helio.y - earth.y,
+      helio.z - earth.z,
+      time,
+    );
+    emitted = time.AddDays(-geo.Length() / Astronomy.C_AUDAY);
+  }
+  return normalizeDegrees(Astronomy.Ecliptic(geo).elon);
 }

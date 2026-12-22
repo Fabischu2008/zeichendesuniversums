@@ -1,91 +1,103 @@
 import type { AstroChartData } from "@/lib/astro/profile";
 import { publicZodiacSvgPath, signFromEclipticLongitude } from "@/lib/astro/signs";
 
-function polarToCartesian(cx: number, cy: number, r: number, angleDeg: number) {
-  const a = ((angleDeg - 90) * Math.PI) / 180;
-  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+const SIZE = 560;
+const CENTER = SIZE / 2;
+const R_OUTER = 235;
+const R_SIGNS_INNER = 194;
+/** Zwei Ringe, damit enge Gruppen nah an ihrer echten Position bleiben. */
+const R_POINTS = [175, 145] as const;
+const R_HOUSES_OUTER = 124;
+const R_HOUSES_INNER = 92;
+/** Mindestabstand benachbarter Symbole in Grad, auf demselben Ring das Doppelte. */
+const MIN_GAP = 4.7;
+
+/** Variantenselektor U+FE0E: Textzeichen statt buntem Emoji. */
+const POINT_GLYPHS: Record<string, string> = {
+  sun: "☉",
+  moon: "☽",
+  mercury: "☿",
+  venus: "♀",
+  mars: "♂",
+  jupiter: "♃",
+  saturn: "♄",
+  uranus: "♅",
+  neptune: "♆",
+  pluto: "♇",
+  north_node: "☊",
+  south_node: "☋",
+  chiron: "⚷",
+  lilith: "⚸",
+  part_of_fortune: "⊗",
+};
+
+/**
+ * Übliche Radix-Ausrichtung: Aszendent links (9 Uhr), der Tierkreis läuft
+ * gegen den Uhrzeigersinn, das MC liegt oben, der Deszendent rechts.
+ */
+function positionOnWheel(longitude: number, asc: number, radius: number) {
+  const a = ((180 + longitude - asc) * Math.PI) / 180;
+  return { x: CENTER + radius * Math.cos(a), y: CENTER - radius * Math.sin(a) };
 }
 
-function chartAngleFromLongitude(longitude: number, asc: number) {
-  return (longitude - asc + 180 + 360) % 360;
-}
-
-function pointCode(key: string): string {
-  const map: Record<string, string> = {
-    sun: "SU",
-    moon: "MO",
-    mercury: "ME",
-    venus: "VE",
-    mars: "MA",
-    jupiter: "JU",
-    saturn: "SA",
-    uranus: "UR",
-    neptune: "NE",
-    pluto: "PL",
-    north_node: "NN",
-    south_node: "SN",
-    chiron: "CH",
-    lilith: "LI",
-    part_of_fortune: "PF",
-  };
-  return map[key] ?? key.slice(0, 2).toUpperCase();
+/** Schiebt eng stehende Symbole auseinander, die Reihenfolge bleibt erhalten. */
+function layoutPoints(longitudes: number[]): Array<{ lon: number; radius: number }> {
+  const n = longitudes.length;
+  const order = longitudes.map((lon, i) => ({ i, lon })).sort((a, b) => a.lon - b.lon);
+  const shown = order.map((o) => o.lon);
+  for (let round = 0; round < 200; round += 1) {
+    let moved = false;
+    for (let k = 0; k < n; k += 1) {
+      const next = (k + 1) % n;
+      const gap = shown[next]! + (next === 0 ? 360 : 0) - shown[k]!;
+      if (n > 1 && gap < MIN_GAP - 0.01) {
+        const push = (MIN_GAP - gap) / 2;
+        shown[k]! -= push;
+        shown[next]! += push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const out = new Array<{ lon: number; radius: number }>(n);
+  let lane = 0;
+  order.forEach((o, k) => {
+    const crowded = k > 0 && shown[k]! - shown[k - 1]! < MIN_GAP * 2;
+    lane = crowded ? 1 - lane : 0;
+    out[o.i] = { lon: shown[k]!, radius: R_POINTS[lane]! };
+  });
+  return out;
 }
 
 export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
-  const size = 560;
-  const c = size / 2;
-  const rOuter = 235;
-  const rSignsInner = 190;
-  const rHousesInner = 120;
-  const rPoints = 160;
   const asc = chart.angles.asc;
-  const plottedPoints = (() => {
-    const angular = chart.points
-      .map((pt) => ({ pt, angle: chartAngleFromLongitude(pt.longitude, asc) }))
-      .sort((a, b) => a.angle - b.angle);
-    return angular.map(({ pt, angle }, idx) => {
-      const lane =
-        angular
-          .slice(0, idx)
-          .filter((prev) => Math.abs(angle - prev.angle) < 8).length % 4;
-      return {
-        pt,
-        angle,
-        radius: rPoints + lane * 12,
-      };
-    });
-  })();
+  const shown = layoutPoints(chart.points.map((p) => p.longitude));
+  const at = (lon: number, radius: number) => positionOnWheel(lon, asc, radius);
 
   return (
     <svg
-      viewBox={`0 0 ${size} ${size}`}
+      viewBox={`0 0 ${SIZE} ${SIZE}`}
       className="h-auto w-full max-w-[560px]"
       role="img"
-      aria-label="Radix Chart"
+      aria-label="Geburtshoroskop als Rad, Aszendent links"
     >
-      <circle cx={c} cy={c} r={rOuter} fill="none" stroke="currentColor" className="text-black/30 dark:text-white/35" />
-      <circle
-        cx={c}
-        cy={c}
-        r={rSignsInner}
-        fill="none"
-        stroke="currentColor"
-        className="text-black/20 dark:text-white/25"
-      />
-      <circle
-        cx={c}
-        cy={c}
-        r={rHousesInner}
-        fill="none"
-        stroke="currentColor"
-        className="text-black/15 dark:text-white/20"
-      />
+      {[R_OUTER, R_SIGNS_INNER, R_HOUSES_OUTER, R_HOUSES_INNER].map((r) => (
+        <circle
+          key={r}
+          cx={CENTER}
+          cy={CENTER}
+          r={r}
+          fill="none"
+          stroke="currentColor"
+          className="text-black/25 dark:text-white/30"
+        />
+      ))}
 
       {chart.houseCusps.map((cusp, idx) => {
-        const a = chartAngleFromLongitude(cusp, asc);
-        const p0 = polarToCartesian(c, c, rOuter, a);
-        const p1 = polarToCartesian(c, c, rHousesInner, a);
-        const labelP = polarToCartesian(c, c, (rHousesInner + rSignsInner) / 2, a + 15);
+        const p0 = at(cusp, R_OUTER);
+        const p1 = at(cusp, R_HOUSES_INNER);
+        const house = at(cusp + 15, (R_HOUSES_OUTER + R_HOUSES_INNER) / 2);
+        const icon = at(cusp + 15, (R_OUTER + R_SIGNS_INNER) / 2);
         return (
           <g key={`house-${idx + 1}`}>
             <line
@@ -97,11 +109,18 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
               className="text-black/20 dark:text-white/25"
               strokeWidth="1"
             />
+            <image
+              href={publicZodiacSvgPath(signFromEclipticLongitude(cusp + 15))}
+              x={icon.x - 13}
+              y={icon.y - 13}
+              width={26}
+              height={26}
+            />
             <text
-              x={labelP.x}
-              y={labelP.y}
+              x={house.x}
+              y={house.y}
               textAnchor="middle"
-              dominantBaseline="middle"
+              dominantBaseline="central"
               className="fill-black/60 text-[13px] dark:fill-white/65"
             >
               {idx + 1}
@@ -110,53 +129,17 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
         );
       })}
 
-      {Array.from({ length: 12 }).map((_, idx) => {
-        // Align zodiac sector icons to the actual whole-sign house cusps.
-        const sectorStartLon = chart.houseCusps[idx] ?? idx * 30;
-        const angle = chartAngleFromLongitude(sectorStartLon + 15, asc);
-        const p = polarToCartesian(c, c, (rOuter + rSignsInner) / 2, angle);
-        const sign = signFromEclipticLongitude(sectorStartLon + 15);
-        return (
-          <image
-            key={`sign-${idx}`}
-            href={publicZodiacSvgPath(sign)}
-            x={p.x - 11}
-            y={p.y - 11}
-            width={22}
-            height={22}
-            opacity={0.95}
-          />
-        );
-      })}
-
-      {plottedPoints.map(({ pt, angle, radius }) => {
-        const p = polarToCartesian(c, c, radius, angle);
-        return (
-          <g key={`pt-${pt.key}`} opacity={pt.isSpecial ? 0.82 : 1}>
-            <circle cx={p.x} cy={p.y} r={pt.isSpecial ? 8 : 9} fill="currentColor" className="text-violet-600/85 dark:text-violet-300/85" />
-            <text
-              x={p.x}
-              y={p.y}
-              textAnchor="middle"
-              dominantBaseline="central"
-              className="fill-white text-[8px] font-semibold dark:fill-black"
-            >
-              {pointCode(pt.key)}
-            </text>
-          </g>
-        );
-      })}
-
-      {([
-        ["ASC", chart.angles.asc],
-        ["DSC", chart.angles.dsc],
-        ["MC", chart.angles.mc],
-        ["IC", chart.angles.ic],
-      ] as const).map(([label, lon]) => {
-        const angle = chartAngleFromLongitude(lon, asc);
-        const p0 = polarToCartesian(c, c, rOuter + 2, angle);
-        const p1 = polarToCartesian(c, c, rHousesInner - 10, angle);
-        const pl = polarToCartesian(c, c, rOuter + 18, angle);
+      {(
+        [
+          ["AC", chart.angles.asc],
+          ["DC", chart.angles.dsc],
+          ["MC", chart.angles.mc],
+          ["IC", chart.angles.ic],
+        ] as const
+      ).map(([label, lon]) => {
+        const p0 = at(lon, R_OUTER + 4);
+        const p1 = at(lon, R_HOUSES_INNER);
+        const text = at(lon, R_OUTER + 20);
         return (
           <g key={`angle-${label}`}>
             <line
@@ -169,13 +152,48 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
               strokeWidth="1.8"
             />
             <text
-              x={pl.x}
-              y={pl.y}
+              x={text.x}
+              y={text.y}
               textAnchor="middle"
-              dominantBaseline="middle"
-              className="fill-black text-[10px] font-semibold dark:fill-white"
+              dominantBaseline="central"
+              className="fill-black text-[13px] font-semibold dark:fill-white"
             >
               {label}
+            </text>
+          </g>
+        );
+      })}
+
+      {chart.points.map((pt, i) => {
+        const p = at(shown[i]!.lon, shown[i]!.radius);
+        const tick = at(pt.longitude, R_SIGNS_INNER);
+        const tickEnd = at(pt.longitude, R_SIGNS_INNER - 6);
+        const near = at(shown[i]!.lon, shown[i]!.radius + 11);
+        return (
+          <g
+            key={`pt-${pt.key}`}
+            className={
+              pt.isSpecial
+                ? "text-violet-400 dark:text-violet-400"
+                : "text-violet-700 dark:text-violet-300"
+            }
+          >
+            <title>{`${pt.name}: ${pt.sign}, Haus ${pt.house}`}</title>
+            <polyline
+              points={`${tick.x},${tick.y} ${tickEnd.x},${tickEnd.y} ${near.x},${near.y}`}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+            />
+            <circle cx={p.x} cy={p.y} r={11} fill="currentColor" />
+            <text
+              x={p.x}
+              y={p.y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              className="fill-white text-[15px] dark:fill-black"
+            >
+              {`${POINT_GLYPHS[pt.key] ?? "•"}\uFE0E`}
             </text>
           </g>
         );

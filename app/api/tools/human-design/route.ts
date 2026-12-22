@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import tzLookup from "tz-lookup";
 import { DateTime } from "luxon";
-import { ascendantLongitudeDegrees } from "@/lib/astro/ascendant";
 import { buildHumanDesignResult } from "@/lib/tools/human-design";
 
 type LocationInput = {
@@ -63,15 +62,7 @@ export async function POST(req: Request) {
     }
     const dateUtc = new Date(utcIso);
 
-    const ascLon = ascendantLongitudeDegrees({
-      dateUtc,
-      latitudeDegrees: location.lat,
-      longitudeDegrees: location.lon,
-    });
-    const result = buildHumanDesignResult({
-      dateUtc,
-      ascendantLongitude: ascLon,
-    });
+    const result = buildHumanDesignResult({ dateUtc });
 
     return NextResponse.json({
       ok: true,

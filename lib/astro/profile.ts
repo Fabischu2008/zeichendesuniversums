@@ -2,6 +2,11 @@ import * as Astronomy from "astronomy-engine";
 import { chironGeocentricLongitudeDegrees } from "@/lib/astro/chiron-geocentric";
 import { buildElementAnalysis } from "@/lib/astro/element-analysis";
 import {
+  meanLilithLongitude,
+  meanNorthNodeLongitude,
+} from "@/lib/astro/lunar-points";
+import { ASTRO_PROFILE_VERSION } from "@/lib/astro/profile-version";
+import {
   signFromEclipticLongitude,
   symbolFromSign,
   ZODIAC_SIGNS,
@@ -140,30 +145,6 @@ function wholeSignHouseFromAsc(ascLon: number, planetLon: number) {
   return ((planetSignIndex - ascSignIndex + 12) % 12) + 1;
 }
 
-function julianDay(dateUtc: Date) {
-  return dateUtc.getTime() / 86400000 + 2440587.5;
-}
-
-/** Mittlerer aufsteigender Mondknoten (ekliptikal, Näherung). */
-function meanNorthNodeLongitude(dateUtc: Date) {
-  const T = (julianDay(dateUtc) - 2451545.0) / 36525;
-  return (
-    125.04452 - 1934.136261 * T + 0.0020708 * T * T + (T * T * T) / 450000
-  );
-}
-
-/** Mittleres Mondapogäum („Black Moon Lilith“, astronomische Näherung). */
-function meanLilithLongitude(dateUtc: Date) {
-  const T = (julianDay(dateUtc) - 2451545.0) / 36525;
-  return (
-    83.3532465 +
-    4069.0137287 * T -
-    0.010324 * T * T -
-    (T * T * T) / 80053 +
-    (T * T * T * T) / 153990000
-  );
-}
-
 function elementNarrative(e: Element) {
   switch (e) {
     case "Feuer":
@@ -300,14 +281,13 @@ function partOfFortuneLongitude(input: {
   ascendantLongitude: number;
   sunLongitude: number;
   moonLongitude: number;
-  sunHouse: number;
+  dayChart: boolean;
 }) {
-  const dayChart = input.sunHouse >= 7 && input.sunHouse <= 12;
   const asc = normalizeDegrees(input.ascendantLongitude);
   const sun = normalizeDegrees(input.sunLongitude);
   const moon = normalizeDegrees(input.moonLongitude);
   return normalizeDegrees(
-    dayChart ? asc + moon - sun : asc + sun - moon,
+    input.dayChart ? asc + moon - sun : asc + sun - moon,
   );
 }
 
@@ -348,11 +328,15 @@ export function calculateAstroProfile(input: {
   const northNodeSign = signFromEclipticLongitude(northNodeLon);
   const southNodeSign = signFromEclipticLongitude(southNodeLon);
 
+  // Tageshoroskop: Sonne über dem Horizont, also zwischen Deszendent und
+  // Aszendent. Das Haus reicht dafür nicht, der Aszendent liegt mitten im 1. Haus.
+  const dayChart =
+    normalizeDegrees(sun.longitude - input.ascendantLongitude) > 180;
   const fortuneLon = partOfFortuneLongitude({
     ascendantLongitude: input.ascendantLongitude,
     sunLongitude: sun.longitude,
     moonLongitude: moon.longitude,
-    sunHouse: sun.house,
+    dayChart,
   });
   const fortuneSign = signFromEclipticLongitude(fortuneLon);
 
@@ -407,7 +391,7 @@ export function calculateAstroProfile(input: {
       element: ELEMENT_BY_SIGN[fortuneSign],
       house: wholeSignHouseFromAsc(input.ascendantLongitude, fortuneLon),
       note:
-        sun.house >= 7 && sun.house <= 12
+        dayChart
           ? "Flow-Punkt im Tageshoroskop: Wo Einsatz oft leichter belohnt wird."
           : "Flow-Punkt im Nachthoroskop: Wo sich stimmige Entscheidungen besonders lohnen.",
     },
@@ -531,7 +515,8 @@ export function calculateAstroProfile(input: {
 
   return {
     meta: {
-      model: `Ganzzeichen-Häuser. Mondknoten mittel, Chiron genähert, Lilith mittel, Glückspunkt klassisch.${chironPoint ? "" : " Chiron konnte nicht berechnet werden."}`,
+      version: ASTRO_PROFILE_VERSION,
+      model: `Ganzzeichen-Häuser. Mondknoten mittel, Lilith mittel, Glückspunkt klassisch.${chironPoint ? "" : " Chiron konnte nicht berechnet werden."}`,
     },
     planets,
     specialPoints,

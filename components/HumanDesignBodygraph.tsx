@@ -350,6 +350,8 @@ function gateSide(
 const PLANET_GLYPH: Record<string, string> = {
   Sonne: "☉",
   Erde: "⊕",
+  Nordknoten: "☊",
+  Südknoten: "☋",
   Mond: "☽",
   Merkur: "☿",
   Venus: "♀",
