@@ -24,8 +24,8 @@ export function ToolFooterCta({
         <Link href="/freebie-auswahl" className={`${btnSecondary} h-11 px-4`}>
           Kostenloser Guide
         </Link>
-        <Link href="/reading" className={`${btnSecondary} h-11 px-4`}>
-          Persönliches Reading
+        <Link href="/buch" className={`${btnSecondary} h-11 px-4`}>
+          Das Buch für 2027
         </Link>
         <Link href="/tools" className={`${btnPrimary} h-11 px-4`}>
           Weitere Tools

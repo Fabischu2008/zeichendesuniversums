@@ -107,6 +107,7 @@ const products: Product[] = [
     category: "guide",
     content:
       "Wir gehen dein Geburtshoroskop durch und lesen die Energieflüsse: wo Kraft frei fließt, wo sie sich staut, und was du konkret damit machen kannst.",
+    unlisted: true,
   },
   {
     id: PRODUCT_ID_COACHING_EINFLUSS,

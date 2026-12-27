@@ -40,7 +40,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
     },
-    { url: absoluteUrl("/shop"), lastModified: now, changeFrequency: "weekly" },
     { url: absoluteUrl("/blog"), lastModified: now, changeFrequency: "weekly" },
     {
       url: absoluteUrl("/aszendent-berechnen"),
@@ -118,7 +117,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly",
     },
-    { url: absoluteUrl("/reading"), lastModified: now, changeFrequency: "monthly" },
     { url: absoluteUrl("/impressum"), lastModified: now, changeFrequency: "yearly" },
     { url: absoluteUrl("/datenschutz"), lastModified: now, changeFrequency: "yearly" },
     { url: absoluteUrl("/agb"), lastModified: now, changeFrequency: "yearly" },

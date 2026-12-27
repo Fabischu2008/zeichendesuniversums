@@ -11,7 +11,6 @@ const nav = [
   { href: BOOK_LANDING_PATH, label: "Buch" },
   { href: "/beziehung", label: "Beziehung" },
   { href: "/blog", label: "Blog" },
-  { href: "/reading", label: "Reading" },
 ];
 
 // Im Mobile-Menü fehlt der Header-CTA, deshalb kommen Startseite und Guides dort dazu.

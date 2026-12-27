@@ -341,7 +341,7 @@ export async function createCheckoutSessionForProduct(
       ? `${site}${BOOK_LANDING_PATH}#angebot`
       : product.id === PRODUCT_ID_COMPAT_PAARANALYSE
         ? `${site}/tools/compatibility`
-        : `${site}/shop`;
+        : `${site}${BOOK_LANDING_PATH}`;
 
   try {
     const session = await stripe.checkout.sessions.create({

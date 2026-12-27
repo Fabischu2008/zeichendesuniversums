@@ -40,8 +40,6 @@ const columns = [
       { href: BOOK_LANDING_PATH, label: "Sternzeichen in Balance" },
       { href: "/freebie-auswahl", label: "Kostenlose Guides" },
       { href: "/beziehung", label: "Beziehung & Paaranalyse" },
-      { href: "/reading", label: "Persönliches Reading" },
-      { href: "/shop", label: "Shop" },
     ],
   },
 ] as const;
@@ -107,7 +105,7 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-black/60 dark:text-white/60">
-              Praktische Astrologie: Guides, Tools und Readings – klar formuliert,
+              Praktische Astrologie: Guides, Tools und Bücher – klar formuliert,
               ohne Esoterik-Blabla.
             </p>
           </div>
