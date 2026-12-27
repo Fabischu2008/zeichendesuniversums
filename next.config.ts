@@ -39,27 +39,15 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Readings und Shop-Liste gibt es zurzeit nicht, das Buch ist das einzige Angebot.
+      // Bewusst nicht permanent, falls sie zurückkommen.
+      { source: "/reading/:path*", destination: "/buch", permanent: false },
       {
-        source: "/reading/beziehung",
-        destination: "/reading",
+        source: "/shop/coaching-einfluss",
+        destination: "/",
         permanent: true,
       },
-      // Frühere Reading-Varianten (Tarot, Beziehung) gibt es nicht mehr.
-      {
-        source: "/shop/reading-tarot-60",
-        destination: "/reading",
-        permanent: true,
-      },
-      {
-        source: "/shop/reading-beziehung",
-        destination: "/reading",
-        permanent: true,
-      },
-      {
-        source: "/shop/reading-profil-30",
-        destination: "/reading",
-        permanent: true,
-      },
+      { source: "/shop/:path*", destination: "/buch", permanent: false },
       {
         source: "/tools/stone-finder",
         destination: "/tools",
@@ -67,11 +55,6 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/coaching",
-        destination: "/",
-        permanent: true,
-      },
-      {
-        source: "/shop/coaching-einfluss",
         destination: "/",
         permanent: true,
       },

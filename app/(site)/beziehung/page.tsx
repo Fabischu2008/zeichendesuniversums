@@ -74,9 +74,9 @@ const relationshipFaqs = [
       "Als nächsten Schritt kannst du direkt in die Paaranalyse wechseln und eure Konstellation tiefer einordnen.",
   },
   {
-    question: "Gibt es danach auch ein Reading?",
+    question: "Wie kann ich danach tiefer einsteigen?",
     answer:
-      "Ja. Wenn du persönlich tiefer gehen willst, ist der nächste Schritt das Reading zu Geburtshoroskop und Energieflüssen.",
+      "Mit der Paaranalyse siehst du eure Dynamik. Im Buch „Dein Sternzeichen in Balance“ liest du, wie dein Zeichen und dein Gegenpol zusammenwirken.",
   },
 ] as const;
 

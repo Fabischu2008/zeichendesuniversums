@@ -52,7 +52,7 @@ const freebieFaqs = [
   {
     question: "Was kann ich danach als nächsten Schritt machen?",
     answer:
-      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder ein persönliches Reading buchen.",
+      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch „Dein Sternzeichen in Balance“ tiefer einsteigen.",
   },
 ] as const;
 

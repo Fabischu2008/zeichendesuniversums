@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export const VOLLREPORT_CTA_READING_HREF = "/reading";
+export const VOLLREPORT_CTA_BOOK_HREF = "/buch";
 
 export function VollreportCoachingCta({
   context = "astro",
@@ -11,8 +11,8 @@ export function VollreportCoachingCta({
     context === "relationship" ? "Nach der Paaranalyse" : "Nach dem Horoskop";
   const body =
     context === "relationship"
-      ? "Wenn du die Dynamik persönlich durchgehen willst: das Reading zu Geburtshoroskop und Energieflüssen, mit einem konkreten nächsten Schritt."
-      : "Die Chart-Ansicht ist der Startpunkt. Im Reading gehen wir Geburtshoroskop und Energieflüsse durch und du nimmst einen konkreten nächsten Schritt mit.";
+      ? "Jedes Zeichen hat einen Gegenpol, der ihm zeigt, was fehlt. Im Buch „Dein Sternzeichen in Balance“ findest du deinen und den deines Gegenübers, dazu alle Mondtermine 2027."
+      : "Dein Horoskop ist der Startpunkt. Im Buch „Dein Sternzeichen in Balance“ geht es weiter: dein Zeichen, dein Gegenpol, Übungen für den Alltag und alle Mondtermine 2027.";
 
   return (
     <section
@@ -28,7 +28,7 @@ export function VollreportCoachingCta({
           id="vollreport-coaching-cta-heading"
           className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl"
         >
-          Persönlich vertiefen
+          Mit dem Buch weitergehen
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/75 dark:text-white/75">
           {body}
@@ -36,10 +36,10 @@ export function VollreportCoachingCta({
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
-            href={VOLLREPORT_CTA_READING_HREF}
+            href={VOLLREPORT_CTA_BOOK_HREF}
             className="inline-flex h-12 w-full items-center justify-center rounded-full bg-black px-6 text-sm font-semibold text-white transition hover:bg-black/90 sm:w-auto dark:bg-white dark:text-black dark:hover:bg-white/90"
           >
-            Reading buchen
+            Buch ansehen
           </Link>
         </div>
       </div>

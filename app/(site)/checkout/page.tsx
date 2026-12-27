@@ -44,8 +44,8 @@ export default async function CheckoutPage({
       <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-black/5 bg-white/60 p-8 text-center">
         <h1 className="text-2xl font-semibold tracking-tight">Checkout</h1>
         <p className="text-sm text-black/70">Kein Produkt angegeben.</p>
-        <Link href="/shop" className={btnPrimary}>
-          Zum Shop
+        <Link href="/buch" className={btnPrimary}>
+          Zum Buch
         </Link>
       </div>
     );
@@ -152,10 +152,10 @@ export default async function CheckoutPage({
         </h1>
         <p className="text-sm text-black/80">{result.error}</p>
         <Link
-          href="/shop"
+          href="/buch"
           className="inline-flex h-12 items-center justify-center rounded-full border border-black/15 bg-white px-6 text-sm font-medium hover:bg-black/5"
         >
-          Zum Shop
+          Zum Buch
         </Link>
       </div>
     );

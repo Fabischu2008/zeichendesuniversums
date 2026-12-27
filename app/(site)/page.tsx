@@ -88,10 +88,10 @@ const entryCards = [
     cta: "Zum Astrologie-Blog",
   },
   {
-    title: "Persönliches Reading",
-    body: "30 Minuten zu Geburtshoroskop und Energieflüssen – mit einem klaren nächsten Schritt.",
-    href: "/reading",
-    cta: "Zum Reading",
+    title: "Das Buch",
+    body: "Dein Sternzeichen in Balance: dein Zeichen, dein Gegenpol und alle Mondtermine 2027.",
+    href: BOOK_LANDING_PATH,
+    cta: "Zum Buch",
   },
 ] as const;
 
@@ -183,9 +183,9 @@ const homeFaqs = [
       "Die Tools liefern dir sofort tieferen Kontext, z. B. zu Big Three, Paaranalyse oder Bewusstsein. So bekommst du schneller Klarheit für deinen Alltag.",
   },
   {
-    question: "Wann macht ein Reading Sinn?",
+    question: "Für wen ist das Buch?",
     answer:
-      "Wenn du nach Guide und Tools tiefer gehen willst: 30 Minuten zu deinem Geburtshoroskop und den Energieflüssen, mit einem konkreten nächsten Schritt.",
+      "Für dich, wenn du nach Guide und Tools tiefer gehen willst: 76 Seiten zu deinem Zeichen und deinem Gegenpol, mit Übungen für den Alltag und allen Neu- und Vollmonden 2027.",
   },
 ] as const;
 
@@ -359,7 +359,7 @@ export default function HomePage() {
           Übersicht
         </h2>
         <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-          Vier klare Bereiche: Guides, Tools, Blog-Artikel und persönliche Begleitung.
+          Vier klare Bereiche: Guides, Tools, Blog-Artikel und das Buch.
         </p>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {entryCards.map((card) => (
