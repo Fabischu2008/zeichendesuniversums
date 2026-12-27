@@ -16,12 +16,12 @@ export function VollreportCoachingCta({
 
   return (
     <section
-      className="relative overflow-hidden rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.12] via-white to-violet-500/10 p-6 shadow-sm dark:from-violet-500/15 dark:via-white/[0.04] dark:to-violet-500/10 sm:p-8"
+      className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8"
       aria-labelledby="vollreport-coaching-cta-heading"
     >
-      <div className="pointer-events-none absolute -bottom-16 -left-12 h-36 w-36 rounded-full bg-violet-400/15 blur-3xl dark:bg-violet-500/15" />
+      <div className="pointer-events-none absolute -bottom-16 -left-12 h-36 w-36 rounded-full bg-violet-400/15 blur-3xl" />
       <div className="relative">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
           {eyebrow}
         </p>
         <h2
@@ -30,7 +30,7 @@ export function VollreportCoachingCta({
         >
           Mit dem Buch weitergehen
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-black/75 dark:text-white/75">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
           {body}
         </p>
 

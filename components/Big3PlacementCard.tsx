@@ -10,7 +10,7 @@ export function Big3PlacementCard({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl bg-black/5 p-4 text-sm dark:bg-white/10">
+    <div className="rounded-2xl bg-gold/10 p-4 text-sm dark:bg-white/10">
       <p className="text-xs text-black/60 dark:text-white/60">{label}</p>
       <div className="mt-3 flex gap-4">
         <ZodiacSignIcon sign={sign} sizeClassName="h-[4.5rem] w-[4.5rem]" />

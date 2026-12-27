@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PageIntro } from "@/components/PageIntro";
 import { HumanDesignBodygraph } from "@/components/HumanDesignBodygraph";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import {
@@ -11,7 +11,7 @@ import {
   type HumanDesignResult,
   type HumanDesignType,
 } from "@/lib/tools/human-design";
-import { backLink, btnPrimary, card, eyebrow, sectionCard } from "@/lib/ui";
+import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight } from "@/lib/ui";
 
 type Place = {
   id: string;
@@ -214,11 +214,11 @@ function ResultView({
 
   return (
     <div className="space-y-8">
-      <section className="rounded-3xl border border-violet-200 bg-gradient-to-br from-violet-50 via-white to-white p-6 sm:p-8">
-        <p className={eyebrow}>Dein Typ</p>
+      <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
+        <p className={eyebrowOnNight}>Dein Typ</p>
         <h2 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{typeLabel}</h2>
-        <p className="mt-3 max-w-2xl text-base leading-7 text-black/75">{TYPE_COPY[type].hero}</p>
-        <p className="mt-4 text-sm text-black/65">
+        <p className="mt-3 max-w-2xl text-base leading-7 text-white/85">{TYPE_COPY[type].hero}</p>
+        <p className="mt-4 text-sm text-lilac">
           {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr Ortszeit · {placeLabel}
         </p>
       </section>
@@ -505,20 +505,16 @@ export default function HumanDesignToolPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      <Link href="/tools" className={backLink}>
-        ← Zur Themenwahl
-      </Link>
-
-      <header className="space-y-4">
-        <p className={eyebrow}>Tool · Human Design</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Dein Human Design Profil
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
+      <PageIntro
+        back={{ href: "/tools", label: "Zur Themenwahl" }}
+        eyebrow="Tool · Human Design"
+        title="Dein Human Design Profil"
+      >
+        <p>
           Typ, Autorität, Profil und Zentren – berechnet aus Datum, Uhrzeit und
           Geburtsort. Ergänzt dein Geburtshoroskop um eine zweite Perspektive.
         </p>
-      </header>
+      </PageIntro>
 
       <section className={sectionCard}>
         <h2 className="text-lg font-semibold tracking-tight">

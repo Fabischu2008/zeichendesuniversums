@@ -44,15 +44,15 @@ export default function MobileNav({ nav }: { nav: NavItem[] }) {
             onClick={() => setOpen(false)}
           />
 
-          <div className="absolute right-3 top-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl border border-black/10 bg-background p-4 text-foreground shadow-lg dark:border-white/15">
+          <div className="absolute right-3 top-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl border border-gold/45 bg-night p-4 text-white shadow-lg">
             <div className="flex items-center justify-between">
-              <p id={titleId} className="text-sm font-semibold tracking-tight">
-                Navigation
+              <p id={titleId} className="px-3 text-sm font-semibold text-gold">
+                Menü
               </p>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-9 items-center justify-center rounded-full border border-black/10 bg-white px-3 text-sm font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+                className="inline-flex h-11 items-center justify-center rounded-full border border-white/35 px-4 text-sm font-medium text-white hover:bg-white/10"
               >
                 Schließen
               </button>
@@ -64,7 +64,7 @@ export default function MobileNav({ nav }: { nav: NavItem[] }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="rounded-2xl px-3 py-3 text-sm font-medium text-black hover:bg-black/5 dark:text-white dark:hover:bg-white/10"
+                  className="rounded-2xl px-3 py-3 text-base font-medium text-white hover:bg-white/10 hover:text-gold"
                 >
                   {item.label}
                 </Link>

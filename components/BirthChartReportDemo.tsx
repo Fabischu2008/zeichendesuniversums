@@ -89,7 +89,7 @@ export function BirthChartReportDemo({
           <p className="mt-1 text-xs text-black/65 dark:text-white/50">
             Im Vollreport siehst du dein persönliches Radix mit Häusern und Planetenpositionen.
           </p>
-          <div className="mt-3 flex items-center justify-center rounded-xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.08] via-amber-500/[0.06] to-amber-500/[0.08] p-3 dark:border-violet-300/20 dark:from-violet-500/10 dark:via-amber-500/10 dark:to-amber-500/10">
+          <div className="mt-3 flex items-center justify-center rounded-xl border border-gold-ink/20 bg-gold/10 p-3 dark:border-violet-300/20">
             <svg
               viewBox="0 0 240 240"
               className="h-auto w-full max-w-[280px] text-black/75 dark:text-white/75"
@@ -232,7 +232,7 @@ export function BirthChartReportDemo({
             ].map((x) => (
               <div
                 key={x.h}
-                className="rounded-xl border border-black/10 bg-black/[0.02] p-3 text-sm dark:border-white/15 dark:bg-white/5"
+                className="rounded-xl border border-gold-ink/20 bg-gold/[0.07] p-3 text-sm dark:border-white/15 dark:bg-white/5"
               >
                 <p className="text-xs text-black/65 dark:text-white/50">Haus {x.h}</p>
                 <p className="mt-1 font-medium text-black/40 dark:text-white/40">{x.t}</p>
@@ -248,7 +248,7 @@ export function BirthChartReportDemo({
             {["☉", "☽", "☿", "♀", "♂", "♃"].map((g, i) => (
               <div
                 key={i}
-                className="flex h-16 items-center justify-center rounded-xl border border-black/10 bg-black/[0.03] text-xl text-black/25 dark:border-white/15 dark:bg-white/5 dark:text-white/25"
+                className="flex h-16 items-center justify-center rounded-xl border border-gold-ink/20 bg-gold/[0.07] text-xl text-black/25 dark:border-white/15 dark:bg-white/5 dark:text-white/25"
               >
                 {g}
               </div>

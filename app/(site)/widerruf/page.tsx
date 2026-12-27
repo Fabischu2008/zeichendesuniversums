@@ -73,7 +73,7 @@ export default function WiderrufPage() {
         (Wenn du den Vertrag widerrufen willst, fülle dieses Formular aus und
         sende es zurück.)
       </p>
-      <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-5 text-sm dark:border-white/10 dark:bg-white/[0.03]">
+      <div className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-5 text-sm dark:border-white/10 dark:bg-white/[0.03]">
         <p>
           An
           <br />

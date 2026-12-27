@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/PageIntro";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -42,43 +43,9 @@ export const metadata: Metadata = {
   },
 };
 
-type ToolAccent = "violet" | "rose" | "emerald" | "sky" | "amber" | "fuchsia";
-
-const ACCENT_CARD: Record<ToolAccent, string> = {
-  violet:
-    "border-violet-500/20 from-violet-500/[0.12] via-white/80 to-amber-500/10 hover:border-violet-500/35 dark:from-violet-500/20 dark:via-white/5 dark:to-amber-500/10 dark:hover:border-violet-400/40",
-  rose: "border-rose-500/20 from-rose-500/[0.1] via-white/80 to-amber-500/10 hover:border-rose-500/35 dark:from-rose-500/[0.15] dark:via-white/5 dark:to-amber-500/10 dark:hover:border-rose-400/40",
-  emerald:
-    "border-violet-500/20 from-violet-500/[0.1] via-white/80 to-violet-500/10 hover:border-violet-500/35 dark:from-violet-500/[0.12] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-violet-400/40",
-  sky: "border-amber-500/20 from-amber-500/[0.1] via-white/80 to-violet-500/10 hover:border-amber-500/35 dark:from-amber-500/[0.15] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-amber-400/40",
-  amber:
-    "border-amber-500/20 from-amber-500/[0.12] via-white/80 to-violet-500/10 hover:border-amber-500/35 dark:from-amber-500/[0.14] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-amber-400/40",
-  fuchsia:
-    "border-violet-500/20 from-violet-500/[0.1] via-white/80 to-amber-500/10 hover:border-violet-500/35 dark:from-violet-500/[0.15] dark:via-white/5 dark:to-amber-500/10 dark:hover:border-violet-400/40",
-};
-
-const ACCENT_TEXT: Record<ToolAccent, string> = {
-  violet: "text-violet-800 dark:text-violet-200",
-  rose: "text-rose-800 dark:text-rose-200",
-  emerald: "text-violet-800 dark:text-violet-200",
-  sky: "text-gold-ink dark:text-sky-200",
-  amber: "text-gold-ink dark:text-amber-200",
-  fuchsia: "text-violet-800 dark:text-violet-200",
-};
-
-const ACCENT_CHECK: Record<ToolAccent, string> = {
-  violet: "text-violet-600 dark:text-violet-400",
-  rose: "text-rose-600 dark:text-rose-400",
-  emerald: "text-violet-600 dark:text-violet-400",
-  sky: "text-gold-ink dark:text-sky-400",
-  amber: "text-gold-ink dark:text-amber-300",
-  fuchsia: "text-violet-600 dark:text-violet-400",
-};
-
 type ToolEntry = {
   href: string;
   icon: string;
-  accent: ToolAccent;
   title: string;
   subtitle: string;
   badge?: string;
@@ -91,7 +58,6 @@ const tools: readonly ToolEntry[] = [
   {
     href: "/tools/birth-chart",
     icon: "✶",
-    accent: "violet",
     title: "Mehr über dich",
     subtitle: "Persönlichkeit & vollständiges Horoskop",
     points: [
@@ -108,7 +74,6 @@ const tools: readonly ToolEntry[] = [
   {
     href: "/tools/compatibility",
     icon: "♥",
-    accent: "rose",
     title: "Mehr über Beziehungen",
     subtitle: "Vollständige Paaranalyse (Synastrie)",
     points: [
@@ -125,7 +90,6 @@ const tools: readonly ToolEntry[] = [
   {
     href: "/tools/human-design",
     icon: "⬡",
-    accent: "fuchsia",
     title: "Human Design",
     subtitle: "Typ, Autorität & Bodygraph",
     points: [
@@ -139,7 +103,6 @@ const tools: readonly ToolEntry[] = [
   {
     href: "/tools/astro-map",
     icon: "◎",
-    accent: "sky",
     title: "Astro-Karte",
     subtitle: "Orte & ihre Wirkung",
     points: [
@@ -153,7 +116,6 @@ const tools: readonly ToolEntry[] = [
   {
     href: "/tools/bewusstsein",
     icon: "◉",
-    accent: "emerald",
     title: "Bewusstsein & Entwicklung",
     subtitle: "Stufen der Bewusstheit",
     points: [
@@ -174,50 +136,46 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
     <div className="flex min-h-full flex-col gap-3">
       <Link
         href={tool.href}
-        className={`group relative flex flex-1 flex-col overflow-hidden rounded-[1.75rem] border bg-gradient-to-br p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:p-10 ${ACCENT_CARD[tool.accent]}`}
+        className="group flex flex-1 flex-col rounded-3xl border border-gold/35 bg-night p-6 text-white outline-none transition hover:-translate-y-1 hover:border-gold hover:shadow-lg focus-visible:ring-2 focus-visible:ring-gold sm:p-8"
       >
-        <span
-          className="absolute right-6 top-6 flex h-11 w-11 items-center justify-center rounded-2xl bg-white/90 text-lg shadow-sm dark:bg-white/10"
-          aria-hidden
-        >
-          {tool.icon}
+        <span className="flex items-start gap-4">
+          <span
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-gold/50 bg-night-soft text-xl text-gold"
+            aria-hidden
+          >
+            {tool.icon}
+            {"\uFE0E"}
+          </span>
+          <span className="block pt-1 text-xs font-semibold uppercase leading-5 tracking-wider text-gold">
+            {tool.badge ? `${tool.badge} · ` : ""}
+            {tool.subtitle}
+          </span>
         </span>
-        <span
-          className={`block pr-14 text-xs font-semibold uppercase tracking-wider ${ACCENT_TEXT[tool.accent]}`}
-        >
-          {tool.badge ? `${tool.badge} · ` : ""}
-          {tool.subtitle}
-        </span>
-        <h2 className="mt-3 pr-14 text-2xl font-semibold tracking-tight sm:text-[1.65rem]">
+        <h2 className="mt-5 text-2xl font-semibold tracking-tight sm:text-[1.65rem]">
           {tool.title}
         </h2>
-        <ul className="mt-6 flex flex-1 flex-col gap-3 text-sm leading-relaxed text-black/75 dark:text-white/75">
+        <ul className="mt-5 flex flex-1 flex-col gap-3 text-base leading-relaxed text-white/85">
           {tool.points.map((line) => (
             <li key={line} className="flex gap-2.5">
-              <span
-                className={`mt-0.5 shrink-0 ${ACCENT_CHECK[tool.accent]}`}
-                aria-hidden
-              >
+              <span aria-hidden className="text-gold">
                 ✓
               </span>
               <span>{line}</span>
             </li>
           ))}
         </ul>
-        <span
-          className={`mt-8 inline-flex items-center gap-2 text-sm font-semibold group-hover:gap-3 ${ACCENT_TEXT[tool.accent]}`}
-        >
+        <span className="mt-7 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition group-hover:bg-gold-bright">
           {tool.cta}
-          <span aria-hidden className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
         </span>
       </Link>
-      <p className="text-center text-xs leading-relaxed text-black/60 dark:text-white/55">
+      <p className="text-center text-sm leading-relaxed text-black/65">
         {tool.related.map((item, i) => (
           <span key={item.href}>
             {i > 0 ? " · " : ""}
-            <Link href={item.href} className="underline-offset-2 hover:underline">
+            <Link
+              href={item.href}
+              className="underline decoration-black/25 underline-offset-4 hover:text-black"
+            >
               {item.label}
             </Link>
           </span>
@@ -281,45 +239,20 @@ const landingPages = [
 export default function ToolsPage() {
   return (
     <div className="space-y-12 sm:space-y-16">
-      <header className="mx-auto max-w-2xl space-y-4 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
-          Schritt 1 · Wähle dein Thema
+      <PageIntro
+        align="center"
+        eyebrow="Kostenlos, ohne Anmeldung"
+        title="Was willst du gerade klären?"
+      >
+        <p>
+          Fünf Rechner für dich, deine Beziehung und dein Bewusstsein. Lieber
+          erst lesen? Dann starte mit dem{" "}
+          <Link href="/geburtshoroskop-erstellen">Geburtshoroskop</Link> oder
+          der <Link href="/beziehung">Paaranalyse</Link>.
         </p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
-          Was willst du gerade klären?
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
-          Sechs Einstiege: dich{" "}
-          <strong className="font-medium text-black dark:text-white">
-            verstehen
-          </strong>
-          , deine{" "}
-          <strong className="font-medium text-black dark:text-white">
-            Beziehung
-          </strong>{" "}
-          einordnen oder dein{" "}
-          <strong className="font-medium text-black dark:text-white">
-            Bewusstsein
-          </strong>{" "}
-          entwickeln – alle kostenlos. Kontext zuerst:{" "}
-          <Link
-            href="/geburtshoroskop-erstellen"
-            className="font-medium text-violet-800 underline-offset-4 hover:underline dark:text-violet-200"
-          >
-            Geburtshoroskop erstellen
-          </Link>
-          {" · "}
-          <Link
-            href="/beziehung"
-            className="font-medium text-rose-800 underline-offset-4 hover:underline dark:text-rose-200"
-          >
-            Beziehung &amp; Paaranalyse
-          </Link>
-          .
-        </p>
-      </header>
+      </PageIntro>
 
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 lg:gap-8">
+      <div className="grid gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-6 xl:[&>*:nth-child(n+4)]:col-span-3 xl:[&>*]:col-span-2">
         {tools.map((tool) => (
           <ToolCard key={tool.href} tool={tool} />
         ))}
@@ -366,7 +299,11 @@ export default function ToolsPage() {
                 />
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/10 transition group-hover:from-black/85"
+                  className="absolute inset-0 bg-[#43306b] mix-blend-color"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/10"
                 />
                 <div className="relative z-10 flex min-h-[170px] flex-col justify-end p-4">
                   <p className="text-sm font-semibold leading-snug text-white">
@@ -382,15 +319,15 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.14] via-white to-amber-500/[0.14] p-6 shadow-sm sm:p-8 dark:border-violet-400/25 dark:from-violet-500/20 dark:via-white/[0.04] dark:to-amber-500/15">
+      <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
             Weiter geht&rsquo;s
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Was möchtest du als Nächstes machen?
           </h2>
-          <p className="mt-2 text-sm leading-6 text-black/70 dark:text-white/70">
+          <p className="mt-2 text-sm leading-6 text-white/85">
             Wenn du noch Orientierung willst, starte mit einem kostenlosen Guide.
             Wenn du dir erst einen Überblick über alles holen möchtest, geh zurück
             zur Startseite.
@@ -407,7 +344,7 @@ export default function ToolsPage() {
             </Link>
             <Link
               href="/"
-              className="group inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-5 text-sm font-medium text-black transition hover:-translate-y-0.5 hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="group inline-flex h-12 items-center justify-center rounded-full border border-white/35 px-5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
               Zur Startseite
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">

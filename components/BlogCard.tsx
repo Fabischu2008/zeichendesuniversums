@@ -1,22 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Post, PostAccent } from "@/lib/cms";
+import type { Post } from "@/lib/cms";
 import { formatPostDate } from "@/lib/format-date";
 
-const CARD_ACCENT: Record<PostAccent, string> = {
-  violet:
-    "border-t-violet-500/70 group-hover:border-violet-400 dark:border-t-violet-400/60",
-  rose: "border-t-rose-500/70 group-hover:border-rose-400 dark:border-t-rose-400/60",
-  amber:
-    "border-t-amber-500/75 group-hover:border-amber-400 dark:border-t-amber-400/60",
-};
-
 export function BlogCard({ post }: { post: Post }) {
-  const accent = post.accent ?? "violet";
-
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border border-black/5 border-t-4 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-white/10 dark:bg-white/5 ${CARD_ACCENT[accent]}`}
+      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-gold-ink/20 bg-white transition hover:-translate-y-0.5 hover:border-gold hover:shadow-md"
     >
       {post.coverImage ? (
         <Link
@@ -31,7 +21,11 @@ export function BlogCard({ post }: { post: Post }) {
             sizes="(max-width: 640px) 100vw, 50vw"
           />
           <div
-            className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-60 transition group-hover:opacity-80"
+            className="absolute inset-0 bg-[#43306b] mix-blend-color"
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-night/60 to-transparent opacity-60 transition group-hover:opacity-80"
             aria-hidden
           />
         </Link>

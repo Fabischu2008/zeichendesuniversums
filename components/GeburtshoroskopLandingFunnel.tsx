@@ -241,7 +241,7 @@ export function GeburtshoroskopLandingFunnel() {
             <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
           ) : null}
           {place ? (
-            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
+            <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}
@@ -300,7 +300,7 @@ export function GeburtshoroskopLandingFunnel() {
               ).map(([label, value]) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 dark:border-white/15 dark:bg-white/5"
+                  className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] px-4 py-3 dark:border-white/15 dark:bg-white/5"
                 >
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/65 dark:text-white/50">
                     {label}

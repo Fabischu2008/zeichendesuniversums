@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { ReferenceTable, type ReferenceRow } from "@/components/ReferenceTable";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
@@ -69,22 +69,17 @@ export const metadata: Metadata = {
 export default function Big3BedeutungPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10">
-        <div className="relative min-h-[300px] sm:min-h-[360px]">
-          <Image src="/images/landing/lp-big3-bedeutung-v2.jpg" alt="Big 3 Astrologie" fill priority quality={60} sizes="(max-width: 896px) calc(100vw - 2rem), 864px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Big 3 Bedeutung: Sonne, Mond, Aszendent verstehen
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+      <PageIntro
+        eyebrow="Einfach erklärt"
+        title="Big 3 Bedeutung: Sonne, Mond, Aszendent verstehen"
+        image={{ src: "/images/landing/lp-big3-bedeutung-v2.jpg", alt: "Big 3 Astrologie" }}
+      >
+        <p>
               Wenn du deine Muster nicht kennst, wiederholst du sie. Die Big 3 geben dir
               in wenigen Minuten Klarheit über Identität, Gefühle und Wirkung - die Basis
               für bessere Entscheidungen im Alltag und in Beziehungen.
             </p>
-          </div>
-        </div>
-      </section>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum du das jetzt kennen solltest</h2>

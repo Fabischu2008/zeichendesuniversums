@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { ReferenceTable, type ReferenceRow } from "@/components/ReferenceTable";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
@@ -90,22 +90,17 @@ const elementRows: ReferenceRow[] = [
 export default function VenusMarsKompatibilitaetPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10">
-        <div className="relative min-h-[300px] sm:min-h-[360px]">
-          <Image src="/images/landing/lp-venus-mars-kompatibilitaet-v2.jpg" alt="Venus und Mars Deutung" fill priority quality={60} sizes="(max-width: 896px) calc(100vw - 2rem), 864px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Venus und Mars in der Beziehung: Kompatibilität erklärt
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+      <PageIntro
+        eyebrow="Einfach erklärt"
+        title="Venus und Mars in der Beziehung: Kompatibilität erklärt"
+        image={{ src: "/images/landing/lp-venus-mars-kompatibilitaet-v2.jpg", alt: "Venus und Mars Deutung" }}
+      >
+        <p>
               Viele Beziehungen scheitern nicht an Gefühlen, sondern an unklarer
               Dynamik zwischen Nähe und Begehren. Venus und Mars zeigen dir genau,
               warum Anziehung kippt - und wie ihr sie bewusst stabilisiert.
             </p>
-          </div>
-        </div>
-      </section>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum diese Achse so entscheidend ist</h2>

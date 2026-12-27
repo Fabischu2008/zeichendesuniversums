@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { isZodiacSign } from "@/lib/astro/signs";
-import { backLink, btnPrimary, eyebrow } from "@/lib/ui";
+import { btnPrimary } from "@/lib/ui";
 import { year2027Href } from "@/lib/year-2027";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -188,21 +189,17 @@ export default function BirthChartToolPage() {
   }
 
   return (
-    <div className="w-full max-w-none space-y-8 px-2 sm:px-4 lg:mx-auto lg:max-w-3xl lg:px-0">
-      <Link href="/tools" className={backLink}>
-        ← Zur Themenwahl
-      </Link>
-
-      <header className="space-y-4">
-        <p className={eyebrow}>Tool · Geburtshoroskop</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Dein Geburtshoroskop – direkt zum vollen Profil
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
+    <div className="mx-auto w-full max-w-3xl space-y-8">
+      <PageIntro
+        back={{ href: "/tools", label: "Zur Themenwahl" }}
+        eyebrow="Tool · Geburtshoroskop"
+        title="Dein Geburtshoroskop – direkt zum vollen Profil"
+      >
+        <p>
           Gib deine Geburtsdaten ein und berechne dein kostenloses Gesamtprofil
           – ohne Vorschau-Schritt.
         </p>
-      </header>
+      </PageIntro>
 
       <section className="rounded-2xl border border-black/5 bg-white/60 p-4 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-lg font-semibold tracking-tight">
@@ -267,7 +264,7 @@ export default function BirthChartToolPage() {
           ) : null}
 
           {place ? (
-            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
+            <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}
@@ -367,7 +364,7 @@ export default function BirthChartToolPage() {
                   : ""}
               </p>
             ) : null}
-            <div className="mt-5 rounded-2xl border border-violet-500/25 bg-violet-500/[0.08] p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
+            <div className="mt-5 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
               <p className="text-sm text-black/75 dark:text-white/75">
                 Öffne jetzt dein vollständiges Profil – kostenlos.
               </p>
@@ -379,7 +376,7 @@ export default function BirthChartToolPage() {
               </Link>
             </div>
             {isZodiacSign(big3.sun) ? (
-              <div className="mt-3 rounded-2xl border border-violet-500/25 bg-violet-500/10 p-4">
+              <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4">
                 <p className="text-sm text-black/75">
                   Deine Sonne steht in {big3.sun}. Was bringt dir 2027?
                 </p>

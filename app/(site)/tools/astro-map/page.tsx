@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { btnPrimary, backLink, eyebrow } from "@/lib/ui";
+import { btnPrimary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -174,7 +174,7 @@ function AstroMapSvg({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="h-auto w-full rounded-2xl border border-black/10 bg-gradient-to-b from-sky-200 via-sky-100 to-blue-100 dark:border-white/15 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950"
+      className="h-auto w-full rounded-2xl border border-black/10 bg-gradient-to-b from-violet-200 via-violet-100 to-violet-50 dark:border-white/15 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950"
       role="img"
       aria-label="Astro-Landkarte mit planetaren Linien"
     >
@@ -477,119 +477,115 @@ export default function AstroMapToolPage() {
       const data = (parsed && typeof parsed === "object" ? parsed : {}) as MapResponse;
       if (!res.ok) {
         throw new Error(data.message || `Berechnung fehlgeschlagen (HTTP ${res.status}).`);
-      }
-      setResult(data);
-      setFocusedLineId(null);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Unbekannter Fehler");
-    } finally {
-      setLoading(false);
-    }
-  }
+ }
+ setResult(data);
+ setFocusedLineId(null);
+ } catch (e) {
+ setError(e instanceof Error ? e.message :"Unbekannter Fehler");
+ } finally {
+ setLoading(false);
+ }
+ }
 
-  return (
-    <div className="mx-auto max-w-5xl space-y-12">
-      <Link href="/tools" className={backLink}>
-        ← Zur Themenwahl
-      </Link>
+ return (
+ <div className="mx-auto max-w-5xl space-y-12">
+ <PageIntro
+ back={{ href:"/tools", label:"Zur Themenwahl" }}
+ eyebrow="Tool · Astro-Landkarte"
+ title="Deine planetaren Linien auf der Weltkarte"
+ >
+ <p>
+ Auf dieser Karte siehst du, wo deine Themen weltweit besonders aktiviert
+ werden. MC/IC zeigen Orte für Karriere und Wurzeln, AC/DC zeigen
+ persönliche Wirkung und Beziehungsdynamik.
+ </p>
+ </PageIntro>
 
-      <header className="space-y-4">
-        <p className={eyebrow}>Tool · Astro-Landkarte</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Deine planetaren Linien auf der Weltkarte
-        </h1>
-        <p className="max-w-3xl text-base leading-relaxed text-black/70 dark:text-white/70">
-          Auf dieser Karte siehst du, wo deine Themen weltweit besonders aktiviert
-          werden. MC/IC zeigen Orte für Karriere und Wurzeln, AC/DC zeigen
-          persönliche Wirkung und Beziehungsdynamik.
-        </p>
-      </header>
+ <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
+ <h2 className="text-lg font-semibold tracking-tight">
+ Schritt 2 · Geburtsdaten eingeben
+ </h2>
+ <div className="mt-6 grid gap-6 md:grid-cols-2">
+ <label className="space-y-2">
+ <span className="text-sm font-medium">Geburtsdatum</span>
+ <input
+ value={birthdate}
+ onChange={(e) => {
+ setBirthdate(e.target.value);
+ setResult(null);
+ }}
+ type="date"
+ className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
+ />
+ </label>
 
-      <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-        <h2 className="text-lg font-semibold tracking-tight">
-          Schritt 2 · Geburtsdaten eingeben
-        </h2>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsdatum</span>
-            <input
-              value={birthdate}
-              onChange={(e) => {
-                setBirthdate(e.target.value);
-                setResult(null);
-              }}
-              type="date"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
+ <label className="space-y-2">
+ <span className="text-sm font-medium">Geburtszeit</span>
+ <input
+ value={birthtime}
+ onChange={(e) => {
+ setBirthtime(e.target.value);
+ setResult(null);
+ }}
+ type="time"
+ className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
+ />
+ </label>
+ </div>
 
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtszeit</span>
-            <input
-              value={birthtime}
-              onChange={(e) => {
-                setBirthtime(e.target.value);
-                setResult(null);
-              }}
-              type="time"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-        </div>
+ <div className="mt-6">
+ <label className="space-y-2">
+ <span className="text-sm font-medium">Geburtsort (DACH)</span>
+ <input
+ value={query}
+ onChange={(e) => {
+ setQuery(e.target.value);
+ setPlace(null);
+ setResult(null);
+ }}
+ placeholder="z. B. Berlin"
+ className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
+ />
+ </label>
 
-        <div className="mt-6">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsort (DACH)</span>
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPlace(null);
-                setResult(null);
-              }}
-              placeholder="z. B. Berlin"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
-            />
-          </label>
+ {placesError ? (
+ <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{placesError}</p>
+ ) : null}
+ {placesLoading ? (
+ <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
+ ) : null}
 
-          {placesError ? (
-            <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">{placesError}</p>
-          ) : null}
-          {placesLoading ? (
-            <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
-          ) : null}
+ {place ? (
+ <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 text-sm text-violet-900 dark:text-violet-200">
+ Ausgewählt: <span className="font-medium">{place.label}</span>
+ </div>
+ ) : null}
 
-          {place ? (
-            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
-              Ausgewählt: <span className="font-medium">{place.label}</span>
-            </div>
-          ) : null}
+ {!place && places.length > 0 ? (
+ <div className="mt-3 grid gap-2">
+ {places.map((p) => (
+ <button
+ key={p.id}
+ type="button"
+ onClick={() => {
+ setPlace(p);
+ setQuery(p.label);
+ setPlaces([]);
+ }}
+ className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
+ >
+ {p.label}
+ </button>
+ ))}
+ </div>
+ ) : null}
+ </div>
 
-          {!place && places.length > 0 ? (
-            <div className="mt-3 grid gap-2">
-              {places.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setPlace(p);
-                    setQuery(p.label);
-                    setPlaces([]);
-                  }}
-                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-
-        <button
-          type="button"
-          disabled={!canCalculate || loading}
-          onClick={() => void calculateMap()}
-          className={`${btnPrimary} mt-8 w-full`}
+ <button
+ type="button"
+ disabled={!canCalculate || loading}
+ onClick={() => void calculateMap()}
+ className={`${btnPrimary} mt-8 w-full`}
         >
           {loading ? "Berechne Landkarte…" : "Astro-Landkarte erstellen"}
         </button>
@@ -615,7 +611,7 @@ export default function AstroMapToolPage() {
                   onClick={() => toggleAngle(angle)}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     activeAngles[angle]
-                      ? "border-black/20 bg-black/10 text-black dark:border-white/30 dark:bg-white/20 dark:text-white"
+                      ? "border-night bg-night text-white dark:border-white/30 dark:bg-white/20 dark:text-white"
                       : "border-black/10 bg-transparent text-black/65 dark:border-white/15 dark:text-white/55"
                   }`}
                 >
@@ -667,7 +663,7 @@ export default function AstroMapToolPage() {
               {highlights.map((line) => (
                 <article
                   key={line.id}
-                  className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.03]"
+                  className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 dark:border-white/10 dark:bg-white/[0.03]"
                 >
                   <p className="text-sm font-semibold">
                     {line.glyph} {line.planetName} · {line.angle}
@@ -760,7 +756,7 @@ export default function AstroMapToolPage() {
                   {result.analyses.map((planet) => (
                     <article
                       key={planet.planetKey}
-                      className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.03]"
+                      className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 dark:border-white/10 dark:bg-white/[0.03]"
                     >
                       <div className="flex items-center gap-2">
                         <span

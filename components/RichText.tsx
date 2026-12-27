@@ -3,25 +3,21 @@ import { Fragment, type ReactNode } from "react";
 import type { PostAccent } from "@/lib/cms";
 
 const ACCENT_H2: Record<PostAccent, string> = {
-  violet:
-    "border-violet-500/80 text-foreground dark:border-violet-400/70 dark:text-violet-50",
-  rose: "border-rose-400/90 text-foreground dark:border-rose-400/60 dark:text-rose-50",
-  amber:
-    "border-amber-500/85 text-foreground dark:border-amber-400/65 dark:text-amber-50",
+  violet: "border-gold text-foreground",
+  rose: "border-gold text-foreground",
+  amber: "border-gold text-foreground",
 };
 
 const ACCENT_H3: Record<PostAccent, string> = {
-  violet: "text-violet-900/95 dark:text-violet-100/95",
-  rose: "text-rose-900/95 dark:text-rose-100/95",
-  amber: "text-amber-900/95 dark:text-amber-100/95",
+  violet: "text-violet-900",
+  rose: "text-violet-900",
+  amber: "text-violet-900",
 };
 
 const ACCENT_LIST_WRAP: Record<PostAccent, string> = {
-  violet:
-    "border-violet-500/15 bg-violet-500/[0.06] dark:border-violet-400/20 dark:bg-violet-500/10",
-  rose: "border-rose-400/20 bg-rose-500/[0.06] dark:border-rose-400/15 dark:bg-rose-500/10",
-  amber:
-    "border-amber-500/15 bg-amber-500/[0.06] dark:border-amber-400/20 dark:bg-amber-500/10",
+  violet: "border-gold-ink/20 bg-gold/10",
+  rose: "border-gold-ink/20 bg-gold/10",
+  amber: "border-gold-ink/20 bg-gold/10",
 };
 
 type RichTextProps = {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { ReferenceTable, type ReferenceRow } from "@/components/ReferenceTable";
-import Image from "next/image";
 import Link from "next/link";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site";
@@ -93,30 +93,17 @@ const aspectRows: ReferenceRow[] = [
 export default function SynastrieEinfachErklaertPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10">
-        <div className="relative min-h-[300px] sm:min-h-[360px]">
-          <Image
-            src="/images/landing/lp-synastrie-einfach-erklaert-v2.jpg"
-            alt="Synastrie Paaranalyse"
-            fill
-            priority
-            quality={60}
-            sizes="(max-width: 896px) calc(100vw - 2rem), 864px"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Synastrie einfach erklärt: So funktioniert Paaranalyse
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+      <PageIntro
+        eyebrow="Einfach erklärt"
+        title="Synastrie einfach erklärt: So funktioniert Paaranalyse"
+        image={{ src: "/images/landing/lp-synastrie-einfach-erklaert-v2.jpg", alt: "Synastrie Paaranalyse" }}
+      >
+        <p>
               Ohne klare Analyse bleibt Beziehung oft ein Rätsel aus Wiederholung,
               Hoffnung und Frust. Synastrie zeigt dir schwarz auf weiß, wo ihr euch
               stärkt, wo ihr euch triggert und was ihr konkret ändern müsst.
             </p>
-          </div>
-        </div>
-      </section>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum das für eure Zukunft entscheidend ist</h2>

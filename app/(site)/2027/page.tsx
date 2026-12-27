@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/PageIntro";
 import { SignPicker2027 } from "@/components/SignPicker2027";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site";
-import { eyebrow, sectionCard } from "@/lib/ui";
+import { sectionCard } from "@/lib/ui";
 import { YEAR_2027_PATH } from "@/lib/year-2027";
 
 const description =
@@ -29,16 +30,20 @@ export const metadata: Metadata = {
 
 export default function Year2027Page() {
   return (
-    <div className="mx-auto max-w-4xl">
-      <section className={sectionCard}>
-        <p className={eyebrow}>Kostenlos, ohne Anmeldung</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Dein 2027 hat ein Wort. Welches ist deins?
-        </h1>
-        <p className="mb-6 mt-4 max-w-2xl text-base leading-7 text-black/75">
+    <div className="mx-auto max-w-4xl space-y-8">
+      <PageIntro
+        eyebrow="Kostenlos, ohne Anmeldung"
+        title="Dein 2027 hat ein Wort. Welches ist deins?"
+      >
+        <p>
           Tippe auf dein Sternzeichen. Du siehst sofort dein Wort für das Jahr,
           was dahintersteckt und welche Tage du dir merken solltest.
         </p>
+      </PageIntro>
+      <section className={sectionCard}>
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight">
+          Wähle dein Sternzeichen
+        </h2>
         <SignPicker2027 />
       </section>
     </div>

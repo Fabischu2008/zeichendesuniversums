@@ -408,7 +408,7 @@ export function AstroProfileDisplay({
   return (
     <div id="vollreport" className="scroll-mt-24 space-y-6">
       <section
-        className={`rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-500/16 via-violet-500/10 to-violet-500/10 ${pad} dark:border-violet-400/30 dark:from-violet-500/25 dark:via-violet-500/18 dark:to-violet-500/16`}
+        className={`rounded-3xl border border-gold-ink/20 bg-gold/10 ${pad} dark:border-violet-400/30 `}
       >
         <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
           Astro-Archetyp
@@ -561,7 +561,7 @@ export function AstroProfileDisplay({
                   return (
                     <article
                       key={`extra-${row.key}`}
-                      className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 text-sm dark:border-white/15 dark:bg-white/5"
+                      className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 text-sm dark:border-white/15 dark:bg-white/5"
                     >
                       <div className="flex items-center gap-3">
                         <span className="shrink-0 text-xl font-semibold" aria-hidden>
@@ -653,7 +653,7 @@ export function AstroProfileDisplay({
           {profile.houseFocus.map((h) => (
             <div
               key={h.house}
-              className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 text-sm dark:border-white/15 dark:bg-white/5"
+              className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 text-sm dark:border-white/15 dark:bg-white/5"
             >
               <p className="text-xs text-black/60 dark:text-white/60">
                 Haus {h.house}

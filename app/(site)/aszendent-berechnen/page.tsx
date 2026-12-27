@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site";
@@ -55,34 +55,18 @@ export default function AszendentBerechnenPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
 
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10">
-        <div className="relative min-h-[300px] sm:min-h-[360px]">
-          <Image
-            src="/images/landing/lp-aszendent-berechnen-v2.jpg"
-            alt="Astrologischer Hintergrund"
-            fill
-            priority
-            quality={60}
-            sizes="(max-width: 896px) calc(100vw - 2rem), 864px"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
-              Astrologie Grundlagen
-            </p>
-            <h1 className="mt-2 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Aszendent berechnen: Bedeutung und kostenloses Tool
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+      <PageIntro
+        eyebrow="Astrologie Grundlagen"
+        title="Aszendent berechnen: Bedeutung und kostenloses Tool"
+        image={{ src: "/images/landing/lp-aszendent-berechnen-v2.jpg", alt: "Astrologischer Hintergrund" }}
+      >
+        <p>
               Wenn du immer wieder in denselben Situationen festhängst, fehlt oft
               nicht Wille, sondern Klarheit über dein Auftreten. Der Aszendent zeigt,
               wie du wirkst, startest und Entscheidungen einleitest - und genau dort
               entsteht der Unterschied zwischen Stillstand und nächstem Schritt.
             </p>
-          </div>
-        </div>
-      </section>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum es sich jetzt lohnt</h2>
@@ -107,7 +91,7 @@ export default function AszendentBerechnenPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/25 bg-violet-500/10 p-6">
+      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6">
         <h2 className="text-xl font-semibold tracking-tight">
           Und was bringt dir 2027?
         </h2>

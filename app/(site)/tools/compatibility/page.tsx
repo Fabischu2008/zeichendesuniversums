@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { Dispatch, SetStateAction } from "react";
 import { useMemo, useState } from "react";
@@ -12,9 +11,10 @@ import type {
   SynastryReport,
 } from "@/lib/astro/synastry";
 import { useGeoPlaces, type GeoPlace } from "@/hooks/useGeoPlaces";
+import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
-import { backLink, btnPrimary, eyebrow } from "@/lib/ui";
+import { btnPrimary } from "@/lib/ui";
 
 function safeJsonParse(raw: string): unknown {
   if (!raw) return {};
@@ -684,21 +684,18 @@ export default function CompatibilityToolPage() {
   }
 
   return (
-    <div className="w-full max-w-none space-y-8 px-2 sm:px-4 lg:mx-auto lg:max-w-[1200px] lg:px-8">
-      <Link href="/tools" className={backLink}>
-        ← Zur Themenwahl
-      </Link>
-      <header className="space-y-4">
-        <p className={eyebrow}>Tool · Paaranalyse</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Eure vollständige Synastrie
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
+    <div className="mx-auto w-full max-w-[1200px] space-y-8">
+      <PageIntro
+        back={{ href: "/tools", label: "Zur Themenwahl" }}
+        eyebrow="Tool · Paaranalyse"
+        title="Eure vollständige Synastrie"
+      >
+        <p>
           Für Partnerschaft, Dating oder enge Freundschaft: gib beide
           Geburtsprofile ein und berechne eure komplette Paaranalyse – kostenlos,
           ohne Vorschau- oder Bezahl-Schritt.
         </p>
-      </header>
+      </PageIntro>
 
 
       {stage === "exact" ? (
@@ -810,7 +807,7 @@ export default function CompatibilityToolPage() {
                         </div>
                       </div>
                     </div>
-                    <article className="mt-3 rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-white p-4 dark:border-amber-300/20 dark:from-amber-500/15 dark:to-white/5">
+                    <article className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:border-amber-300/20">
                       <p className="text-sm font-semibold">☉☽ ↗ Analyse zu Sonne, Mond, Aszendent</p>
                       <p className="mt-2 text-sm text-black/75 dark:text-white/75">
                         {big3Same === 3
@@ -839,7 +836,7 @@ export default function CompatibilityToolPage() {
                         </div>
                         <div className="mt-3 grid gap-2 sm:grid-cols-2">
                           {housesA.map((h) => (
-                            <div key={`a-house-${h.house}`} className="rounded-xl border border-black/10 bg-black/[0.02] px-3 py-2 text-xs dark:border-white/10 dark:bg-white/10">
+                            <div key={`a-house-${h.house}`} className="rounded-xl border border-gold-ink/20 bg-gold/[0.07] px-3 py-2 text-xs dark:border-white/10 dark:bg-white/10">
                               <p className="font-semibold">Haus {h.house}</p>
                               <p className="mt-0.5 text-black/65 dark:text-white/65">{h.theme}</p>
                             </div>
@@ -854,162 +851,162 @@ export default function CompatibilityToolPage() {
                         </div>
                         <div className="mt-3 grid gap-2 sm:grid-cols-2">
                           {housesB.map((h) => (
-                            <div key={`b-house-${h.house}`} className="rounded-xl border border-black/10 bg-black/[0.02] px-3 py-2 text-xs dark:border-white/10 dark:bg-white/10">
-                              <p className="font-semibold">Haus {h.house}</p>
-                              <p className="mt-0.5 text-black/65 dark:text-white/65">{h.theme}</p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                    <article className="mt-3 rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 to-white p-4 dark:border-violet-300/20 dark:from-violet-500/15 dark:to-white/5">
-                      <p className="text-sm font-semibold">♀ ♂ Analyse zu Venus & Mars</p>
-                      <p className="mt-2 text-sm text-black/75 dark:text-white/75">
-                        Venus beschreibt Bindungsstil, Werte und Außenwirkung in Beziehung. Mars beschreibt Initiative, Führung, Begehren und Sexualimpuls.
-                      </p>
-                      <p className="mt-2 text-xs text-black/60 dark:text-white/60">
-                        {vmAspects.length > 0
-                          ? `Direkte Venus-Mars-Achse aktiv (${vmAspects.map((a) => a.aspectLabelDe).join(", ")}).`
-                          : "Keine direkte Venus-Mars-Hauptachse im klassischen Orb; die Dynamik läuft stärker indirekt über andere Aspekte."}
-                      </p>
-                      <p className="mt-2 text-xs text-black/60 dark:text-white/60">
-                        <span className="font-semibold">Praxis:</span> Trennt bewusst „Was gibt Sicherheit und Nähe?“ (Venus) von „Wie wird Wunsch/Führung/Sexualität ausgedrückt?“ (Mars), damit beides gleichwertig Raum bekommt.
-                      </p>
-                    </article>
-                    <div className="mt-4 grid gap-4 lg:grid-cols-2">
-                      <ElementCircle title="Elemente · Person A" profile={report.a.profile} />
-                      <ElementCircle title="Elemente · Person B" profile={report.b.profile} />
-                    </div>
-                    <article className="mt-4 rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-white p-4 dark:border-amber-300/20 dark:from-amber-500/15 dark:to-white/5">
-                      <p className="text-sm font-semibold">◌ Analyse zu den Elementen</p>
-                      <p className="mt-2 text-sm text-black/75 dark:text-white/75">
-                        Dominant: A {domA} · B {domB}
-                      </p>
-                      <p className="mt-2 text-xs text-black/60 dark:text-white/60">
-                        {domA === domB
-                          ? "Gleiches Element fördert natürlichen Flow und ähnliches Beziehungstempo."
-                          : "Unterschiedliche Elemente bringen Ergänzung und verlangen klare Abstimmung bei Nähe, Rückzug und Entscheidungen."}
-                      </p>
-                      <p className="mt-2 text-xs text-black/60 dark:text-white/60">
-                        <span className="font-semibold">Praxis:</span> Nutzt euer dominantes Element als Stärke und plant gezielt Ausgleich über das Gegen-Element (z. B. bei viel Feuer bewusst Struktur durch Erde).
-                      </p>
-                    </article>
-                  </div>
-                </div>
-              );
-            })()}
-          </section>
+                            <div key={`b-house-${h.house}`} className="rounded-xl border border-gold-ink/20 bg-gold/[0.07] px-3 py-2 text-xs dark:border-white/10 dark:bg-white/10">
+ <p className="font-semibold">Haus {h.house}</p>
+ <p className="mt-0.5 text-black/65 dark:text-white/65">{h.theme}</p>
+ </div>
+ ))}
+ </div>
+ </div>
+ </div>
+ <article className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:border-violet-300/20">
+ <p className="text-sm font-semibold">♀ ♂ Analyse zu Venus & Mars</p>
+ <p className="mt-2 text-sm text-black/75 dark:text-white/75">
+ Venus beschreibt Bindungsstil, Werte und Außenwirkung in Beziehung. Mars beschreibt Initiative, Führung, Begehren und Sexualimpuls.
+ </p>
+ <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+ {vmAspects.length > 0
+ ? `Direkte Venus-Mars-Achse aktiv (${vmAspects.map((a) => a.aspectLabelDe).join(", ")}).`
+ :"Keine direkte Venus-Mars-Hauptachse im klassischen Orb; die Dynamik läuft stärker indirekt über andere Aspekte."}
+ </p>
+ <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+ <span className="font-semibold">Praxis:</span> Trennt bewusst „Was gibt Sicherheit und Nähe?“ (Venus) von „Wie wird Wunsch/Führung/Sexualität ausgedrückt?“ (Mars), damit beides gleichwertig Raum bekommt.
+ </p>
+ </article>
+ <div className="mt-4 grid gap-4 lg:grid-cols-2">
+ <ElementCircle title="Elemente · Person A" profile={report.a.profile} />
+ <ElementCircle title="Elemente · Person B" profile={report.b.profile} />
+ </div>
+ <article className="mt-4 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:border-amber-300/20">
+ <p className="text-sm font-semibold">◌ Analyse zu den Elementen</p>
+ <p className="mt-2 text-sm text-black/75 dark:text-white/75">
+ Dominant: A {domA} · B {domB}
+ </p>
+ <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+ {domA === domB
+ ?"Gleiches Element fördert natürlichen Flow und ähnliches Beziehungstempo."
+ :"Unterschiedliche Elemente bringen Ergänzung und verlangen klare Abstimmung bei Nähe, Rückzug und Entscheidungen."}
+ </p>
+ <p className="mt-2 text-xs text-black/60 dark:text-white/60">
+ <span className="font-semibold">Praxis:</span> Nutzt euer dominantes Element als Stärke und plant gezielt Ausgleich über das Gegen-Element (z. B. bei viel Feuer bewusst Struktur durch Erde).
+ </p>
+ </article>
+ </div>
+ </div>
+ );
+ })()}
+ </section>
 
-          <section className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-violet-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-violet-400/20">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
-              Große Analyse · Vergleich
-            </p>
-            <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <h2 className="text-2xl font-semibold tracking-tight">
-                  {report.deepComparison.headline}
-                </h2>
-                <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-                  Matrix aus Profilkern (Archetyp, Elemente, Hausfokus) + Synastry
-                  Aspektnetz.
-                </p>
-              </div>
-            </div>
-            <div className="mt-6">
-              <CompatibilityOctagon
-                dimensions={report.deepComparison.dimensions}
-              />
-            </div>
-            <ul className="mt-5 grid gap-2 sm:grid-cols-3">
-              {report.deepComparison.focusAxis.map((x) => (
-                <li
-                  key={x}
-                  className="rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-xs dark:border-white/15 dark:bg-black/20"
-                >
-                  {x}
-                </li>
-              ))}
-            </ul>
-          </section>
+ <section className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-violet-400/20">
+ <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+ Große Analyse · Vergleich
+ </p>
+ <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+ <div>
+ <h2 className="text-2xl font-semibold tracking-tight">
+ {report.deepComparison.headline}
+ </h2>
+ <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+ Matrix aus Profilkern (Archetyp, Elemente, Hausfokus) + Synastry
+ Aspektnetz.
+ </p>
+ </div>
+ </div>
+ <div className="mt-6">
+ <CompatibilityOctagon
+ dimensions={report.deepComparison.dimensions}
+ />
+ </div>
+ <ul className="mt-5 grid gap-2 sm:grid-cols-3">
+ {report.deepComparison.focusAxis.map((x) => (
+ <li
+ key={x}
+ className="rounded-xl border border-gold-ink/20 bg-white/70 px-3 py-2 text-xs dark:border-white/15 dark:bg-black/20"
+ >
+ {x}
+ </li>
+ ))}
+ </ul>
+ </section>
 
-          <section className="rounded-2xl border border-black/5 bg-white/80 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-white/10 dark:bg-white/5">
-            <h3 className="text-xl font-semibold tracking-tight">
-              Analyse je Dimension
-            </h3>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              {report.deepComparison.dimensions.map((d) => {
-                const a = dimensionAnalysisText(d.key, d.score);
-                return (
-                  <article
-                    key={`dim-${d.key}`}
-                    className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.03]"
-                  >
-                    <p className="text-sm font-semibold">{a.headline}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-white/75">
-                      {a.text}
-                    </p>
-                  </article>
-                );
-              })}
-            </div>
-          </section>
+ <section className="rounded-2xl border border-gold-ink/20 bg-white/80 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-white/10 dark:bg-white/5">
+ <h3 className="text-xl font-semibold tracking-tight">
+ Analyse je Dimension
+ </h3>
+ <div className="mt-5 grid gap-3 sm:grid-cols-2">
+ {report.deepComparison.dimensions.map((d) => {
+ const a = dimensionAnalysisText(d.key, d.score);
+ return (
+ <article
+ key={`dim-${d.key}`}
+ className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 dark:border-white/10 dark:bg-white/[0.03]"
+ >
+ <p className="text-sm font-semibold">{a.headline}</p>
+ <p className="mt-2 text-sm leading-relaxed text-black/75 dark:text-white/75">
+ {a.text}
+ </p>
+ </article>
+ );
+ })}
+ </div>
+ </section>
 
-          <section className="rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 to-amber-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:from-violet-500/15 dark:to-amber-500/10">
-            {(() => {
-              const harmonic = report.synastry.aspects.filter((a) => a.tone === "harmonisch").length;
-              const challenging = report.synastry.aspects.filter(
-                (a) => a.tone === "herausfordernd",
-              ).length;
-              const mixed = report.synastry.aspects.filter((a) => a.tone === "gemischt").length;
-              const sunA = report.a.big3.sun as ZodiacSign;
-              const sunB = report.b.big3.sun as ZodiacSign;
-              const hintA = SIGN_RELATION_HINTS[sunA];
-              const hintB = SIGN_RELATION_HINTS[sunB];
-              const leftRaw = harmonic + mixed * 0.5;
-              const rightRaw = challenging + mixed * 0.5;
-              const total = Math.max(1, leftRaw + rightRaw);
-              const flowPercent = Math.round((leftRaw / total) * 100);
-              const growthPercent = 100 - flowPercent;
-              return (
-                <>
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                    <div>
-                      <h2 className="text-2xl font-semibold tracking-tight">
-                        Harmonie-Dynamik
-                      </h2>
-                      <p className="mt-1 text-sm text-black/65 dark:text-white/65">
-                        Zwei Pole statt Bewertung: Wie viel wirkt gerade eher fließend, wie
-                        viel als Entwicklungs-Reibung.
-                      </p>
-                    </div>
-                  </div>
-                  <div className="mt-6 rounded-2xl border border-black/10 bg-white/70 p-4 dark:border-white/15 dark:bg-black/20">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-black/70 dark:text-white/70">
-                      Polarität
-                    </p>
-                    <div className="mt-3">
-                      <div className="mb-2 flex items-end justify-between text-[11px]">
-                        <div>
-                          <p className="font-medium text-black/80 dark:text-white/80">
-                            Leichtigkeit &amp; Flow
-                          </p>
-                          <p className="tabular-nums text-black/65 dark:text-white/55">
-                            {flowPercent}%
-                          </p>
-                        </div>
-                        <div className="text-right">
-                          <p className="font-medium text-black/80 dark:text-white/80">
-                            Reibung &amp; Wachstum
-                          </p>
-                          <p className="tabular-nums text-black/65 dark:text-white/55">
-                            {growthPercent}%
-                          </p>
-                        </div>
-                      </div>
-                      <div className="relative h-3 rounded-full bg-violet-500/45">
-                        <div
-                          className="absolute top-0 h-full w-px bg-white/70 dark:bg-black/55"
-                          style={{ left: `${flowPercent}%` }}
+ <section className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8">
+ {(() => {
+ const harmonic = report.synastry.aspects.filter((a) => a.tone ==="harmonisch").length;
+ const challenging = report.synastry.aspects.filter(
+ (a) => a.tone ==="herausfordernd",
+ ).length;
+ const mixed = report.synastry.aspects.filter((a) => a.tone ==="gemischt").length;
+ const sunA = report.a.big3.sun as ZodiacSign;
+ const sunB = report.b.big3.sun as ZodiacSign;
+ const hintA = SIGN_RELATION_HINTS[sunA];
+ const hintB = SIGN_RELATION_HINTS[sunB];
+ const leftRaw = harmonic + mixed * 0.5;
+ const rightRaw = challenging + mixed * 0.5;
+ const total = Math.max(1, leftRaw + rightRaw);
+ const flowPercent = Math.round((leftRaw / total) * 100);
+ const growthPercent = 100 - flowPercent;
+ return (
+ <>
+ <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+ <div>
+ <h2 className="text-2xl font-semibold tracking-tight">
+ Harmonie-Dynamik
+ </h2>
+ <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+ Zwei Pole statt Bewertung: Wie viel wirkt gerade eher fließend, wie
+ viel als Entwicklungs-Reibung.
+ </p>
+ </div>
+ </div>
+ <div className="mt-6 rounded-2xl border border-gold-ink/20 bg-white/70 p-4 dark:border-white/15 dark:bg-black/20">
+ <p className="text-xs font-semibold uppercase tracking-[0.08em] text-black/70 dark:text-white/70">
+ Polarität
+ </p>
+ <div className="mt-3">
+ <div className="mb-2 flex items-end justify-between text-[11px]">
+ <div>
+ <p className="font-medium text-black/80 dark:text-white/80">
+ Leichtigkeit &amp; Flow
+ </p>
+ <p className="tabular-nums text-black/65 dark:text-white/55">
+ {flowPercent}%
+ </p>
+ </div>
+ <div className="text-right">
+ <p className="font-medium text-black/80 dark:text-white/80">
+ Reibung &amp; Wachstum
+ </p>
+ <p className="tabular-nums text-black/65 dark:text-white/55">
+ {growthPercent}%
+ </p>
+ </div>
+ </div>
+ <div className="relative h-3 rounded-full bg-violet-500/45">
+ <div
+ className="absolute top-0 h-full w-px bg-white/70 dark:bg-black/55"
+ style={{ left: `${flowPercent}%` }}
                         />
                         <div
                           className="absolute top-1/2 h-5 w-5 -translate-y-1/2 rounded-full border-2 border-violet-700 bg-violet-500 shadow-sm dark:border-violet-300 dark:bg-violet-400"

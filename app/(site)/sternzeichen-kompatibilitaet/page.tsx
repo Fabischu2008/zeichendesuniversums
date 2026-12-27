@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { absoluteUrl } from "@/lib/site";
@@ -41,22 +41,17 @@ export const metadata: Metadata = {
 export default function SternzeichenKompatibilitaetPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10">
-        <div className="relative min-h-[300px] sm:min-h-[360px]">
-          <Image src="/images/landing/lp-sternzeichen-kompatibilitaet-v2.jpg" alt="Kompatibilität in Beziehungen" fill priority quality={60} sizes="(max-width: 896px) calc(100vw - 2rem), 864px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8">
-            <h1 className="max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Sternzeichen Kompatibilität: Was sie wirklich zeigt
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+      <PageIntro
+        eyebrow="Einfach erklärt"
+        title="Sternzeichen Kompatibilität: Was sie wirklich zeigt"
+        image={{ src: "/images/landing/lp-sternzeichen-kompatibilitaet-v2.jpg", alt: "Kompatibilität in Beziehungen" }}
+      >
+        <p>
               Wenn du Entscheidungen in der Liebe nur nach Gefühl triffst, übersiehst
               oft die wichtigsten Muster. Kompatibilität richtig gelesen zeigt dir,
               ob ihr auf Dauer tragfähig zusammenpasst - und woran ihr arbeiten müsst.
             </p>
-          </div>
-        </div>
-      </section>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum ein schneller Check allein nicht reicht</h2>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { EmailForm } from "@/components/EmailForm";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -83,22 +84,19 @@ export default function FreebieBeziehungPage() {
   return (
     <div className="space-y-6">
       <JsonLd id="jsonld-freebie-beziehung-faq" data={freebieBeziehungFaqJsonLd} />
-      <Link
-        href="/beziehung"
-        className="inline-block text-sm text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
+      <PageIntro
+        back={{ href: "/beziehung", label: "Zur Übersicht Beziehung" }}
+        eyebrow="Kostenlos"
+        title="Kostenloses PDF: Partnerschaft & Beziehung"
       >
-        ← Zur Beziehungs‑Landingpage
-      </Link>
-      <div className="grid gap-8 lg:gap-10 md:grid-cols-2 md:items-start">
-        <div className="space-y-4">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Kostenloses PDF: Partnerschaft &amp; Beziehung
-          </h1>
-          <p className="text-black/70 dark:text-white/70">
+        <p>
             Für alle, die ihre Verbindung bewusster gestalten wollen – ob du
             gerade datetest, in einer Partnerschaft steckst oder Freundschaften
             vertiefen willst. Kompakt, ohne esoterisches Geschwurbel.
           </p>
+      </PageIntro>
+      <div className="grid gap-8 lg:gap-10 md:grid-cols-2 md:items-start">
+        <div className="space-y-4">
           <div className="rounded-3xl border border-black/5 bg-white/60 p-5 text-sm sm:p-6 dark:border-white/10 dark:bg-white/5">
             <p className="text-sm font-semibold tracking-tight">Was du bekommst</p>
             <p className="mt-1 text-xs text-black/60 dark:text-white/60">
@@ -117,7 +115,7 @@ export default function FreebieBeziehungPage() {
             <p className="mt-2 text-sm text-black/70 dark:text-white/70">
               Beispiel‑Ausschnitt:
             </p>
-            <div className="mt-4 space-y-3 rounded-2xl bg-black/5 p-4 text-sm text-black/80 dark:bg-white/10 dark:text-white/80">
+            <div className="mt-4 space-y-3 rounded-2xl bg-gold/10 p-4 text-sm text-black/80 dark:bg-white/10 dark:text-white/80">
               <p className="font-medium">Wenn Gespräche im Kreis laufen …</p>
               <p className="text-black/70 dark:text-white/70">
                 Oft stecken unterschiedliche Bedürfnisse dahinter – z. B. Sicherheit
@@ -177,7 +175,7 @@ export default function FreebieBeziehungPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-amber-500/10">
+      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-5 sm:p-6 dark:border-white/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-black/70 dark:text-white/70">
             Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.

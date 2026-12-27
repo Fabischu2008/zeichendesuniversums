@@ -44,7 +44,7 @@ export function LandingHeroCtas() {
           Jetzt kostenloses Profil starten
         </a>
       </div>
-      <p className="mt-3 text-xs text-black/65 dark:text-white/55">
+      <p className="mt-3 text-xs text-lilac">
         Kostenlos & ohne E-Mail · Direkt zum vollständigen Profil
       </p>
     </>
