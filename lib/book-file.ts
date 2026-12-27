@@ -2,7 +2,8 @@ import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { BlobNotFoundError, get, head, list } from "@vercel/blob";
-import { signBookById } from "@/lib/sign-books";
+import { PDFDocument } from "pdf-lib";
+import { SIGN_BOOK_PAGES, signBookById } from "@/lib/sign-books";
 
 /**
  * Bezahlte Bücher liegen in einem privaten Vercel-Blob-Speicher (lokal unter
@@ -93,9 +94,41 @@ export async function bookFileExists(productId: string): Promise<boolean> {
   return (await findInBlob(file)) !== null;
 }
 
-export async function readBookPdf(
-  productId: string,
-): Promise<{ ok: true; buffer: Buffer } | { ok: false; message: string }> {
+type BookPdf = { ok: true; buffer: Buffer } | { ok: false; message: string };
+
+export async function readBookPdf(productId: string): Promise<BookPdf> {
+  const book = await readStoredPdf(productId);
+  const signBook = signBookById(productId);
+  if (!book.ok || !signBook) return book;
+  return { ok: true, buffer: await withClosingPage(book.buffer, signBook.file) };
+}
+
+/**
+ * Tauscht die letzte Seite gegen die aktuelle Fassung aus lib/book-closing. So
+ * lässt sich der Schlusshinweis ändern, ohne die Bücher neu hochzuladen. Geht
+ * dabei etwas schief, bekommt der Käufer das Buch unverändert.
+ */
+async function withClosingPage(buffer: Buffer, file: string): Promise<Buffer> {
+  try {
+    const [book, closing] = await Promise.all([
+      PDFDocument.load(buffer, { updateMetadata: false }),
+      readFile(path.join(process.cwd(), "lib/book-closing", file)).then((b) =>
+        PDFDocument.load(b),
+      ),
+    ]);
+    const last = book.getPageCount() - 1;
+    if (last !== SIGN_BOOK_PAGES - 1) return buffer;
+    const [page] = await book.copyPages(closing, [0]);
+    book.removePage(last);
+    book.addPage(page);
+    return Buffer.from(await book.save());
+  } catch (e) {
+    console.error("[book-file] Schlussseite", file, e);
+    return buffer;
+  }
+}
+
+async function readStoredPdf(productId: string): Promise<BookPdf> {
   const { file, fallbackUrl } = bookFileFor(productId);
 
   if (existsSync(localPath(file))) {
