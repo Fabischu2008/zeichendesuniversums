@@ -353,12 +353,21 @@ export default async function SuccessPage({
                   ? "Bei SEPA oder ähnlichen Methoden bestätigt Stripe die Zahlung oft erst kurz nach der Rückkehr. Danach kannst du das PDF hier laden."
                   : isBookCallProduct
                     ? "Buch + Perspektivenwechsel ist bezahlt. Speichere das PDF jetzt – den Call buchst du direkt darunter."
-                    : "Danke. Du kannst das Buch jetzt direkt als PDF speichern."}
+                    : bookReady
+                      ? "Danke. Du kannst das Buch jetzt direkt als PDF speichern."
+                      : "Danke für deinen Kauf."}
               </p>
               {!bookReady && !pollAsync ? (
                 <p className="mt-4 text-sm text-black/60">
-                  Die Datei wird gerade hinterlegt. Bitte die Seite in einem
-                  Moment neu laden.
+                  Deine Zahlung ist da, das Buch lässt sich gerade aber nicht
+                  laden. Schreib uns kurz an{" "}
+                  <a
+                    href="mailto:zeichendesuniversums.info@gmail.com"
+                    className="underline underline-offset-4"
+                  >
+                    zeichendesuniversums.info@gmail.com
+                  </a>
+                  , dann schicken wir es dir direkt.
                 </p>
               ) : null}
               <div className="mt-6 flex flex-col gap-3">

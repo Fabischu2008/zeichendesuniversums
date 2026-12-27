@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { bookBalanceFileExists } from "@/lib/book-file";
 import {
   getProductById,
   PRICE_ASTRO_VOLLPROFIL,
@@ -189,6 +190,12 @@ export async function createCheckoutSessionForProduct(
   const product = resolveProduct(productId);
   if (!product) {
     return { error: "Unbekanntes Produkt.", kind: "input" };
+  }
+
+  // Niemand soll für ein Buch bezahlen, das gerade nicht ausgeliefert werden kann.
+  if (productNeedsDigitalWithdrawalConsent(product.id) && !bookBalanceFileExists()) {
+    console.error("[checkout] Buchdatei fehlt, Verkauf pausiert (BOOK_PDF_URL).");
+    return { error: "Das Buch ist gerade nicht bestellbar.", kind: "server" };
   }
 
   if (product.id === PRODUCT_ID_COACHING_EINFLUSS) {
