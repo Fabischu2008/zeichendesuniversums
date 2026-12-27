@@ -6,18 +6,15 @@ import { btnPrimary } from "@/lib/ui";
 import { YEAR_2027_PATH } from "@/lib/year-2027";
 
 const nav = [
-  { href: YEAR_2027_PATH, label: "Dein 2027" },
-  { href: "/tools", label: "Tools" },
-  { href: BOOK_LANDING_PATH, label: "Buch" },
-  { href: "/beziehung", label: "Beziehung" },
+  { href: YEAR_2027_PATH, label: "Dein 2027 (kostenlos)" },
+  { href: BOOK_LANDING_PATH, label: "Dein Buch" },
+  { href: "/tools", label: "Rechner" },
   { href: "/blog", label: "Blog" },
 ];
 
-// Im Mobile-Menü fehlt der Header-CTA, deshalb kommen Startseite und Guides dort dazu.
 const mobileNav = [
   { href: "/", label: "Startseite" },
   ...nav,
-  { href: "/freebie-auswahl", label: "Kostenlose Guides" },
 ];
 
 export function SiteHeader() {
@@ -57,8 +54,8 @@ export function SiteHeader() {
           {/* Wrapper statt `hidden` am Button: btnPrimary bringt `inline-flex`
               mit, beide Display-Utilities würden sich sonst überschreiben. */}
           <div className="hidden md:block">
-            <Link href={YEAR_2027_PATH} className={btnPrimary}>
-              Mein Wort für 2027
+            <Link href={BOOK_LANDING_PATH} className={btnPrimary}>
+              Mein Buch finden
             </Link>
           </div>
           <MobileNav nav={mobileNav} />

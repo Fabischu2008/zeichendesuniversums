@@ -10,7 +10,7 @@ import { getPaidBookCheckoutSessionInfo } from "@/lib/stripe-checkout-session";
 export const runtime = "nodejs";
 
 /**
- * Mail nur auf Wunsch: Empfänger kommt aus der bezahlten Stripe-Session,
+ * Erneuter Versand auf Wunsch (die erste Mail kommt automatisch): Empfänger kommt aus der bezahlten Stripe-Session,
  * nicht aus dem Request.
  */
 export async function POST(req: Request) {

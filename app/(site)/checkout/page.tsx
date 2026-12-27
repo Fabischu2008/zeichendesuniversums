@@ -1,11 +1,18 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   DIGITAL_WITHDRAWAL_CONSENT_TEXT,
   productNeedsDigitalWithdrawalConsent,
 } from "@/lib/digital-withdrawal-consent";
-import { getProductById, PRODUCT_ID_BOOK_BALANCE_CALL, PRODUCT_ID_COACHING_EINFLUSS } from "@/lib/cms";
+import {
+  getProductById,
+  PRODUCT_ID_BOOK_BALANCE,
+  PRODUCT_ID_BOOK_BALANCE_CALL,
+  PRODUCT_ID_COACHING_EINFLUSS,
+} from "@/lib/cms";
+import { signBookById } from "@/lib/sign-books";
 import { bookFileExists } from "@/lib/book-file";
 import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
 import { startBookCheckout } from "@/lib/stripe/start-book-checkout";
@@ -39,6 +46,14 @@ export default async function CheckoutPage({
   const productId =
     sp?.productId && typeof sp.productId === "string" ? sp.productId : "";
   const fehler = sp?.fehler === "zustimmung" || sp?.fehler === "checkout" ? sp.fehler : "";
+
+  // Das große Buch gibt es nicht mehr, alte Links führen zur Auswahl.
+  if (
+    productId === PRODUCT_ID_BOOK_BALANCE ||
+    productId === PRODUCT_ID_BOOK_BALANCE_CALL
+  ) {
+    redirect("/buch");
+  }
 
   if (!productId) {
     return (
@@ -92,29 +107,39 @@ export default async function CheckoutPage({
         </div>
       );
     }
-    const isCall = product.id === PRODUCT_ID_BOOK_BALANCE_CALL;
+    const signBook = signBookById(product.id);
     return (
       <div className="mx-auto max-w-xl">
         <form
           action={startBookCheckout}
           className="space-y-6 rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8"
         >
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
-              Checkout
-            </p>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-              {product.name}
-            </h1>
-            <p className="mt-3 text-sm leading-6 text-black/70">{product.description}</p>
-            <p className="mt-4 text-2xl font-semibold text-violet-800">
-              {formatEUR(product.price)}
-            </p>
-            <p className="mt-1 text-xs text-black/60">
-              Endpreis. Als Kleinunternehmer im Sinne von § 19 UStG wird keine
-              Umsatzsteuer ausgewiesen.
-            </p>
+          <div className="flex items-center gap-5">
+            {signBook ? (
+              <Image
+                src={signBook.cover}
+                alt=""
+                width={638}
+                height={906}
+                priority
+                sizes="112px"
+                className="w-24 shrink-0 rounded-lg shadow-lg sm:w-28"
+              />
+            ) : null}
+            <div>
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {signBook ? `Dein ${signBook.sign}-Buch für 2027` : product.name}
+              </h1>
+              <p className="mt-3 text-3xl font-semibold">{formatEUR(product.price)}</p>
+              <p className="mt-1 text-sm text-black/65">Einmal zahlen, kein Abo.</p>
+            </div>
           </div>
+
+          <ul className="space-y-2 text-base leading-6 text-black/80">
+            <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Sofort nach der Zahlung herunterladen</span></li>
+            <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Kommt zusätzlich per E-Mail</span></li>
+            <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Digital zum Lesen, kein gedrucktes Buch</span></li>
+          </ul>
 
           <label className="flex items-start gap-3 rounded-2xl border border-black/10 bg-white p-4 text-sm leading-6 text-black/80">
             <input
@@ -126,12 +151,6 @@ export default async function CheckoutPage({
             />
             <span>{DIGITAL_WITHDRAWAL_CONSENT_TEXT}</span>
           </label>
-          {isCall ? (
-            <p className="text-sm leading-6 text-black/70">
-              Diese Zustimmung gilt für das digitale Buch. Für den persönlichen
-              Call behauptet sie kein Erlöschen des Widerrufsrechts.
-            </p>
-          ) : null}
           {fehler === "zustimmung" ? (
             <p className="text-sm text-red-700">
               Bitte die Zustimmung ankreuzen, bevor die Zahlung startet.
@@ -148,7 +167,8 @@ export default async function CheckoutPage({
             Weiter zur Zahlung
           </button>
           <p className="text-xs leading-5 text-black/65">
-            Es gelten die <Link href="/agb" className="underline underline-offset-4">AGB</Link>.
+            Endpreis. Als Kleinunternehmer im Sinne von § 19 UStG wird keine
+            Umsatzsteuer ausgewiesen. Es gelten die <Link href="/agb" className="underline underline-offset-4">AGB</Link>.
             Einzelheiten zum Widerruf stehen in der{" "}
             <Link href="/widerruf" className="underline underline-offset-4">
               Widerrufsbelehrung

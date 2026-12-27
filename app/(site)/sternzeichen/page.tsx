@@ -75,7 +75,7 @@ const sternzeichenFaqs = [
   {
     question: "Was kann ich danach als nächsten Schritt machen?",
     answer:
-      "Nach dem Guide kannst du direkt in die Astrologie-Tools gehen oder mit dem Buch „Dein Sternzeichen in Balance“ tiefer einsteigen.",
+      "Nach dem Guide kannst du direkt in die Astrologie-Tools gehen oder mit dem Buch für dein Sternzeichen tiefer einsteigen.",
   },
 ] as const;
 

@@ -62,10 +62,10 @@ export default function LinksPage() {
 
           <div className="mt-6 flex flex-col gap-3">
             <Link href={YEAR_2027_PATH} className={btnPrimary}>
-              Mein Wort für 2027 ansehen
+              Mein Sternzeichen 2027 lesen
             </Link>
             <Link href={BOOK_LANDING_PATH} className={btnOnNight}>
-              Dein Buch für 2027
+              Mein Sternzeichen-Buch
             </Link>
             <Link href="/tools/birth-chart" className={btnOnNight}>
               Aszendent kostenlos berechnen

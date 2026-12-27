@@ -1,6 +1,6 @@
 import { CANONICAL_SITE_ORIGIN } from "@/lib/brand";
 
-/** Verkaufsseite „Dein Sternzeichen in Balance“. Die Startseite bleibt die Website. */
+/** Auswahl der Bücher je Sternzeichen. Die Startseite bleibt die Website. */
 export const BOOK_LANDING_PATH = "/buch";
 
 /**

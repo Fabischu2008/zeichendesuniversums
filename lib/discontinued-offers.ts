@@ -5,6 +5,7 @@
 const DISCONTINUED_PRODUCT_IDS = new Set([
   "p_reading_tarot_60",
   "p_reading_relationship",
+  "p_book_balance",
   "p_book_balance_call",
   "p_reading_profile_30",
 ]);

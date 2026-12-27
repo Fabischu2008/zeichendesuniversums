@@ -11,8 +11,8 @@ export function VollreportCoachingCta({
     context === "relationship" ? "Nach der Paaranalyse" : "Nach dem Horoskop";
   const body =
     context === "relationship"
-      ? "Jedes Zeichen hat einen Gegenpol, der ihm zeigt, was fehlt. Im Buch „Dein Sternzeichen in Balance“ findest du deinen und den deines Gegenübers, dazu alle Mondtermine 2027."
-      : "Dein Horoskop ist der Startpunkt. Im Buch „Dein Sternzeichen in Balance“ geht es weiter: dein Zeichen, dein Gegenpol, Übungen für den Alltag und alle Mondtermine 2027.";
+      ? "Im Buch für dein Sternzeichen liest du, was dir in der Liebe hilft und was 2027 auf dich zukommt."
+      : "Im Buch für dein Sternzeichen liest du, warum du so bist, was dir hilft und was 2027 auf dich zukommt.";
 
   return (
     <section
@@ -28,7 +28,7 @@ export function VollreportCoachingCta({
           id="vollreport-coaching-cta-heading"
           className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl"
         >
-          Mit dem Buch weitergehen
+          Es gibt ein Buch nur für dein Zeichen
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/85">
           {body}
@@ -39,7 +39,7 @@ export function VollreportCoachingCta({
             href={VOLLREPORT_CTA_BOOK_HREF}
             className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright sm:w-auto"
           >
-            Buch ansehen
+            Mein Buch finden
           </Link>
         </div>
       </div>
