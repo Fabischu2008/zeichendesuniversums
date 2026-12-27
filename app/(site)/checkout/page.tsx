@@ -6,6 +6,7 @@ import {
   productNeedsDigitalWithdrawalConsent,
 } from "@/lib/digital-withdrawal-consent";
 import { getProductById, PRODUCT_ID_BOOK_BALANCE_CALL, PRODUCT_ID_COACHING_EINFLUSS } from "@/lib/cms";
+import { bookBalanceFileExists } from "@/lib/book-file";
 import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
 import { startBookCheckout } from "@/lib/stripe/start-book-checkout";
 import { createCheckoutSessionForProduct } from "@/lib/stripe/create-checkout-session";
@@ -75,6 +76,22 @@ export default async function CheckoutPage({
   }
 
   if (productNeedsDigitalWithdrawalConsent(product.id)) {
+    if (!bookBalanceFileExists()) {
+      return (
+        <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-gold-ink/20 bg-gold/10 p-8 text-center">
+          <h1 className="text-2xl font-semibold tracking-tight">
+            Das Buch ist gleich wieder da
+          </h1>
+          <p className="text-sm leading-6 text-black/80">
+            Gerade kannst du es nicht bestellen. Schau bitte später noch einmal
+            vorbei. Dein Wort für 2027 bekommst du schon jetzt kostenlos.
+          </p>
+          <Link href="/2027" className={btnPrimary}>
+            Mein Wort für 2027 ansehen
+          </Link>
+        </div>
+      );
+    }
     const isCall = product.id === PRODUCT_ID_BOOK_BALANCE_CALL;
     return (
       <div className="mx-auto max-w-xl">
