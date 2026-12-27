@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { backLink, btnPrimary, btnSecondary, eyebrow } from "@/lib/ui";
+import { btnPrimary, btnSecondary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ZodiacSignIcon } from "@/components/ZodiacSignIcon";
 import { ZODIAC_SIGNS, type ZodiacSign } from "@/lib/astro/signs";
@@ -84,31 +85,26 @@ export function BewusstseinTool() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-12">
-      <Link href="/tools" className={backLink}>
-        ← Zur Themenwahl
-      </Link>
-
-      <header className="space-y-4">
-        <p className={eyebrow}>Tool · Bewusstsein</p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Stufen der Bewusstheit
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
+      <PageIntro
+        back={{ href: "/tools", label: "Zur Themenwahl" }}
+        eyebrow="Tool · Bewusstsein"
+        title="Stufen der Bewusstheit"
+      >
+        <p>
           Zuerst wählst du dein <strong className="font-medium">Sonnenzeichen</strong>
-          . Dann beantwortest du <strong className="font-medium">vier Situationen</strong>
+          . Dann beantwortest du <strong className="font-medium">vier Situationen</strong>{" "}
           – wie du typischerweise denkst oder reagierst. Daraus leiten wir eine{" "}
           <strong className="font-medium">Stufe (1–8)</strong> ab und zeigen passende
           Texte sowie Entwicklungsimpulse. Das ist eine Selbsteinschätzung, keine
           Diagnose. Alle Stufen kannst du auch{" "}
           <Link
             href="/tools/bewusstsein/stufen"
-            className="font-medium text-violet-700 underline-offset-2 hover:underline dark:text-violet-300"
           >
             ohne Fragebogen nachlesen
           </Link>
           .
         </p>
-      </header>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -192,7 +188,7 @@ export function BewusstseinTool() {
         <section
           ref={resultRef}
           aria-live="polite"
-          className="scroll-mt-24 space-y-6 rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/10 p-6 sm:p-8 dark:border-white/10 dark:from-violet-500/15 dark:via-white/5 dark:to-amber-500/10"
+          className="scroll-mt-24 space-y-6 rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8 dark:border-white/10"
         >
           <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
             Schritt 4 · Deine Auswertung
@@ -218,7 +214,7 @@ export function BewusstseinTool() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-violet-500/25 bg-violet-500/[0.08] p-4 dark:bg-violet-500/10">
+          <div className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:bg-violet-500/10">
             <p className="text-xs font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">
               {naechster.ueberschrift}
             </p>

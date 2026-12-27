@@ -14,6 +14,8 @@ type HeroProps = {
   imageSrc?: string;
   /** Optional portrait-optimized asset; shown below `sm`, `imageSrc` from `sm` up. */
   imageSrcMobile?: string;
+  /** Legt den violetten Grundton der Marke über das Bild. */
+  tint?: boolean;
   imageAlt?: string;
 };
 
@@ -26,6 +28,7 @@ export function Hero({
   note,
   imageSrc,
   imageSrcMobile,
+  tint = false,
   imageAlt = "",
 }: HeroProps) {
   if (imageSrc) {
@@ -65,6 +68,12 @@ export function Hero({
               className="object-cover object-[92%_50%] sm:object-[25%_50%]"
             />
           )}
+          {tint ? (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[#43306b] opacity-80 mix-blend-color"
+            />
+          ) : null}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent via-60% to-night sm:bg-gradient-to-r sm:from-night/80 sm:via-night/40 sm:via-50% sm:to-transparent"

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AccessBrandHeader } from "@/components/AccessBrandHeader";
 import { BOOK_LANDING_PATH } from "@/lib/site";
-import { btnPrimary, btnSecondary } from "@/lib/ui";
+import { btnPrimary, btnOnNight } from "@/lib/ui";
 import { YEAR_2027_PATH } from "@/lib/year-2027";
 
 export const metadata: Metadata = {
@@ -47,15 +47,15 @@ export default function LinksPage() {
     <div className="min-h-screen bg-background">
       <AccessBrandHeader />
       <div className="mx-auto w-full max-w-md px-4 py-12 sm:px-6 sm:py-16">
-        <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
+        <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
           <div className="text-center">
-            <p className="text-sm font-medium text-black/70 dark:text-white/70">
+            <p className="text-sm font-medium text-gold">
               Zeichen des Universums
             </p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight">
               Was bringt 2027 deinem Sternzeichen?
             </h1>
-            <p className="mt-2 text-sm leading-6 text-black/70 dark:text-white/70">
+            <p className="mt-2 text-sm leading-6 text-white/85">
               Kostenlos, ohne Anmeldung, in einer Minute gelesen.
             </p>
           </div>
@@ -64,15 +64,15 @@ export default function LinksPage() {
             <Link href={YEAR_2027_PATH} className={btnPrimary}>
               Mein Wort für 2027 ansehen
             </Link>
-            <Link href={BOOK_LANDING_PATH} className={btnSecondary}>
+            <Link href={BOOK_LANDING_PATH} className={btnOnNight}>
               Das Buch für 2027
             </Link>
-            <Link href="/tools/birth-chart" className={btnSecondary}>
+            <Link href="/tools/birth-chart" className={btnOnNight}>
               Aszendent kostenlos berechnen
             </Link>
           </div>
 
-          <h2 className="mt-9 text-center text-sm font-semibold text-black/70">
+          <h2 className="mt-9 text-center text-sm font-semibold text-lilac">
             Folge uns
           </h2>
 
@@ -88,7 +88,7 @@ export default function LinksPage() {
                       ? "bg-black"
                     : l.key === "facebook"
                       ? "bg-[#1877F2]"
-                      : "bg-night";
+                      : "border border-white/35 bg-transparent";
               return (
                 <Link
                   key={l.href}

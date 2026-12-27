@@ -278,7 +278,7 @@ export default async function SuccessPage({
         <AccessBrandHeader />
         <main className="mx-auto w-full max-w-4xl px-4 py-8">
           <div className="mx-auto max-w-2xl space-y-6">
-            <section className="rounded-3xl border border-violet-500/25 bg-violet-500/[0.08] p-6 sm:p-8 dark:border-violet-400/30 dark:bg-violet-500/10">
+            <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8 dark:border-violet-400/30 dark:bg-violet-500/10">
               <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/15 px-3 py-1 text-sm font-medium text-violet-800 dark:border-violet-300/35 dark:bg-violet-400/15 dark:text-violet-200">
                 <span aria-hidden="true">✓</span>
                 Bezahlt
@@ -340,7 +340,7 @@ export default async function SuccessPage({
         <AccessBrandHeader />
         <main className="mx-auto w-full max-w-4xl px-4 py-8">
           <div className="mx-auto max-w-xl space-y-6">
-            <section className="rounded-3xl border border-violet-500/25 bg-violet-500/[0.08] p-6 sm:p-8">
+            <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8">
               <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/15 px-3 py-1 text-sm font-medium text-violet-800">
                 <span aria-hidden="true">✓</span>
                 {pollAsync ? "Zahlung wird bestätigt …" : "Bezahlt"}

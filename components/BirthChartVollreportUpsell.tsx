@@ -121,7 +121,7 @@ export function BirthChartVollreportUpsell({
   return (
     <section
       id="vollreport-freischalten"
-      className="relative overflow-hidden rounded-[1.75rem] border border-violet-500/25 bg-gradient-to-br from-violet-500/[0.14] via-white to-amber-500/10 p-6 shadow-sm dark:from-violet-500/20 dark:via-white/[0.06] dark:to-amber-500/10 sm:p-8"
+      className="relative overflow-hidden rounded-[1.75rem] border border-gold-ink/20 bg-gold/10 p-6 shadow-sm sm:p-8"
       aria-labelledby="vollreport-funnel-heading"
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20" />
@@ -164,7 +164,7 @@ export function BirthChartVollreportUpsell({
               </li>
             </ul>
           </div>
-          <div className="rounded-2xl border border-violet-500/30 bg-violet-500/[0.08] p-5 dark:border-violet-400/25 dark:bg-violet-500/10">
+          <div className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-5 dark:border-violet-400/25 dark:bg-violet-500/10">
             <p className="text-xs font-semibold uppercase tracking-wider text-violet-900 dark:text-violet-100">
               {title}
             </p>

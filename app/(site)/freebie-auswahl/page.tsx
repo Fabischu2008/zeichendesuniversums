@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/PageIntro";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -60,18 +61,12 @@ const freebies = [
 export default function FreebieAuswahlPage() {
   return (
     <div className="space-y-8 sm:space-y-10">
-      <div className="max-w-2xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
-          Kostenlos starten
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Wähle den Freebie-Start, der zu dir passt
-        </h1>
-        <p className="text-black/70 dark:text-white/70">
+      <PageIntro eyebrow="Kostenlos starten" title="Welcher Guide passt zu dir?">
+        <p>
           Beide Guides sind kostenlos und sofort verfügbar. Wähle deinen Fokus
           und starte direkt.
         </p>
-      </div>
+      </PageIntro>
 
       <div className="grid gap-4 md:grid-cols-2">
         {freebies.map((freebie) => (
@@ -99,7 +94,11 @@ export default function FreebieAuswahlPage() {
               />
               <div
                 aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 transition group-hover:from-black/80"
+                className="absolute inset-0 bg-[#43306b] opacity-80 mix-blend-color"
+              />
+              <div
+                aria-hidden
+                className="absolute inset-0 bg-gradient-to-t from-night via-night/45 to-night/10"
               />
               <div className="relative z-10 flex min-h-[340px] flex-col justify-end p-5 sm:p-6">
                 <h2 className="text-2xl font-semibold tracking-tight text-white">
@@ -117,9 +116,9 @@ export default function FreebieAuswahlPage() {
         ))}
       </div>
 
-      <div className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.1] via-white to-amber-500/10 p-6 text-center dark:border-violet-400/25 dark:from-violet-500/15 dark:via-white/[0.04] dark:to-amber-500/10 sm:p-8">
+      <div className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 text-center dark:border-violet-400/25 sm:p-8">
         <p className="text-sm text-black/70 dark:text-white/70">
-          Du willst direkt die volle Experience?
+          Du willst gleich rechnen statt lesen?
         </p>
         <p className="mt-1 text-sm text-black/70 dark:text-white/70">
           Über die Tools bekommst du sofort tieferen Kontext zu Profil, Beziehung

@@ -169,7 +169,7 @@ export default function SternzeichenLandingPage() {
               key={s.step}
               className="relative rounded-2xl border border-black/5 bg-white p-5 text-left dark:border-white/10 dark:bg-white/5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-700 text-sm font-semibold text-white dark:bg-white dark:text-black">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-night text-sm font-semibold text-gold dark:bg-white dark:text-black">
                 {s.step}
               </span>
               <p className="mt-3 font-medium text-black dark:text-white">{s.title}</p>
@@ -211,7 +211,7 @@ export default function SternzeichenLandingPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-amber-500/10">
+      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-5 sm:p-6 dark:border-white/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-black/70 dark:text-white/70">
             Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.

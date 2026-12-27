@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { EmailForm } from "@/components/EmailForm";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -74,15 +75,18 @@ export default function FreebiePage() {
     <div className="flex flex-col gap-8 lg:gap-10">
       <JsonLd id="jsonld-freebie-faq" data={freebieFaqJsonLd} />
 
-      <div className="grid gap-8 md:grid-cols-2 md:items-start">
-        <div className="space-y-4">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Kostenloser Sternzeichen‑Guide
-          </h1>
-          <p className="text-black/70 dark:text-white/70">
+      <PageIntro
+        eyebrow="Kostenlos"
+        title="Kostenloser Sternzeichen-Guide"
+      >
+        <p>
             In wenigen Minuten bekommst du Klarheit über Persönlichkeit, Stärken
             und Beziehungsmuster – kompakt, umsetzbar, ohne Buzzwords.
           </p>
+      </PageIntro>
+
+      <div className="grid gap-8 md:grid-cols-2 md:items-start">
+        <div className="space-y-4">
           <div className="rounded-3xl border border-black/5 bg-white/60 p-5 text-sm sm:p-6 dark:border-white/10 dark:bg-white/5">
             <p className="text-sm font-semibold tracking-tight">Was du bekommst</p>
             <p className="mt-1 text-xs text-black/60 dark:text-white/60">
@@ -103,7 +107,7 @@ export default function FreebiePage() {
             <p className="mt-2 text-sm text-black/70 dark:text-white/70">
               Ein Ausschnitt aus dem Kapitel zu Beziehungsmustern:
             </p>
-            <div className="mt-4 space-y-3 rounded-2xl bg-black/5 p-4 text-sm text-black/80 dark:bg-white/10 dark:text-white/80">
+            <div className="mt-4 space-y-3 rounded-2xl bg-gold/10 p-4 text-sm text-black/80 dark:bg-white/10 dark:text-white/80">
               <p className="font-medium">Wenn du dich oft „zu viel“ fühlst…</p>
               <p className="text-black/70 dark:text-white/70">
                 Das ist häufig kein Charakterfehler, sondern ein Muster: Bedürfnis
@@ -163,7 +167,7 @@ export default function FreebiePage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-amber-500/10">
+      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-5 sm:p-6 dark:border-white/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-black/70 dark:text-white/70">
             Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.

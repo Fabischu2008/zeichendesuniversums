@@ -59,7 +59,7 @@ export function ProfileAccessLinkCard({
     sendMsg?.includes("unterwegs") || sendMsg?.includes("Spam");
 
   return (
-    <section className="rounded-3xl border border-violet-500/25 bg-violet-500/[0.06] p-6 sm:p-8 dark:border-violet-400/20 dark:bg-violet-500/10">
+    <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8 dark:border-violet-400/20 dark:bg-violet-500/10">
       <h2 className="text-lg font-semibold tracking-tight text-black dark:text-white">
         Dein persönlicher Zugang zum Vollprofil
       </h2>

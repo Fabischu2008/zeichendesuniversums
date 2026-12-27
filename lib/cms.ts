@@ -210,7 +210,7 @@ const posts: Post[] = [
       "Kommunikation Partnerschaft",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-beziehungsanalyse-astrologie-v2.jpg",
     coverAlt: "Beziehungsdynamik und Kompatibilität",
     content: [
       "## Warum es trotz Liebe immer wieder knallt",
@@ -252,7 +252,7 @@ const posts: Post[] = [
       "Astrologie Tool",
     ],
     accent: "violet",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-big3-bedeutung-v2.jpg",
     coverAlt: "Sternenhimmel – Geburtshoroskop & Big Three",
     content: [
       "## Was „Big Three“ überhaupt meint",
@@ -290,7 +290,7 @@ const posts: Post[] = [
       "Beziehung Horoskop",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-synastrie-einfach-erklaert-v2.jpg",
     coverAlt: "Zwei Horoskope – Paaranalyse & Synastry",
     content: [
       "## Zwei Sternzeichen reichen nicht",
@@ -329,7 +329,7 @@ const posts: Post[] = [
       "Astrologie erklärt",
     ],
     accent: "violet",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/freebie_hintergrund.jpg",
     coverAlt: "Geburtshoroskop und Häuser",
     content: [
       "## Kurz gesagt: Häuser sind Schauplätze, keine mystischen „Energien“",
@@ -363,7 +363,7 @@ const posts: Post[] = [
       "Big 3",
     ],
     accent: "violet",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-aszendent-berechnen-v2.jpg",
     coverAlt: "Aszendent und Sternzeichen",
     content: [
       "## Sternzeichen = fast immer die Sonne",
@@ -429,7 +429,7 @@ const posts: Post[] = [
       "Selbstreflexion Astrologie",
     ],
     accent: "violet",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-astrologie-beziehungstipps-v2.jpg",
     coverAlt: "Big Three im Alltag",
     content: [
       "## Sonne: langfristiger Kompass",
@@ -463,7 +463,7 @@ const posts: Post[] = [
       "Kompatibilität",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/beziehung_hintergrund.jpg",
     coverAlt: "Synastrie und Grenzen",
     content: [
       "## Kein Gut/Schlecht-Urteil",
@@ -497,7 +497,7 @@ const posts: Post[] = [
       "Paaranalyse",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-mondzeichen-beziehung-v2.jpg",
     coverAlt: "Mond in der Synastrie",
     content: [
       "## Der Mond ist kein „Nebenbei“",
@@ -529,7 +529,7 @@ const posts: Post[] = [
       "Beziehung Astrologie",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-venus-mars-kompatibilitaet-v2.jpg",
     coverAlt: "Venus in Astrologie",
     content: [
       "## Venus im Zeichen: „Wie“ du liebst und was dir gefällt",
@@ -559,7 +559,7 @@ const posts: Post[] = [
       "Partnerhoroskop",
     ],
     accent: "rose",
-    coverImage: "/images/hero-cosmic-eye.png",
+    coverImage: "/images/landing/lp-sternzeichen-kompatibilitaet-v2.jpg",
     coverAlt: "Kompatibilität und Chart",
     content: [
       "## Der Sun-Sign-Check ist der Trailer",

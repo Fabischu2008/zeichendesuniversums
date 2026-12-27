@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { PageIntro } from "@/components/PageIntro";
 import { ZodiacSignIcon } from "@/components/ZodiacSignIcon";
 import { ZODIAC_SIGNS, type ZodiacSign } from "@/lib/astro/signs";
 import { getBewusstseinProfil } from "@/lib/tools/bewusstsein-data";
@@ -12,26 +13,17 @@ export function BewusstseinStufenInfo() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-10">
-      <Link
-        href="/tools/bewusstsein"
-        className="inline-block text-sm text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
+      <PageIntro
+        back={{ href: "/tools/bewusstsein", label: "Zum Bewusstsein-Tool" }}
+        eyebrow="Infoseite"
+        title="Stufen nach Sternzeichen"
       >
-        ← Zum Bewusstsein-Tool
-      </Link>
-
-      <header className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
-          Infoseite
-        </p>
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Stufen nach Sternzeichen
-        </h1>
-        <p className="text-base leading-relaxed text-black/70 dark:text-white/70">
+        <p>
           Wähle ein Sonnenzeichen und lies die <strong className="font-medium">acht Stufen</strong>{" "}
           dieser Lebensbühne – unabhängig vom Fragebogen. Die Texte sind dieselben wie in der
           Auswertung des Tools.
         </p>
-      </header>
+      </PageIntro>
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-lg font-semibold tracking-tight">Sonnenzeichen wählen</h2>
@@ -57,7 +49,7 @@ export function BewusstseinStufenInfo() {
         </div>
       </section>
 
-      <section className="space-y-6 rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.06] via-white to-amber-500/10 p-6 sm:p-8 dark:border-white/10 dark:from-violet-500/12 dark:via-white/5 dark:to-amber-500/10">
+      <section className="space-y-6 rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8 dark:border-white/10">
         <div className="flex flex-wrap items-start gap-4">
           <ZodiacSignIcon sign={sign} sizeClassName="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
           <div>

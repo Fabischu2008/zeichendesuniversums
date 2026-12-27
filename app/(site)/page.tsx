@@ -296,9 +296,10 @@ export default function HomePage() {
                   sizes="(max-width: 639px) 0px, (max-width: 1024px) calc(100vw - 2rem), 50vw"
                   className="hidden object-cover object-center sm:block"
                 />
+                <div aria-hidden className="absolute inset-0 bg-[#43306b] opacity-80 mix-blend-color" />
                 <div
                   aria-hidden
-                  className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/10 transition group-hover:from-black/80"
+                  className="absolute inset-0 bg-gradient-to-t from-night via-night/45 to-night/10"
                 />
                 <div className="relative z-10 flex min-h-[280px] flex-col justify-end p-5 sm:p-6">
                   <h3 className="text-xl font-semibold tracking-tight text-white">
@@ -460,7 +461,7 @@ export default function HomePage() {
 
       <section
         id="newsletter"
-        className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-amber-500/10 p-6 sm:p-8 dark:border-white/10"
+        className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8 dark:border-white/10"
       >
         <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-center">
           <div className="space-y-3">
@@ -497,7 +498,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.08] via-white to-violet-500/10 p-5 sm:p-6 dark:border-violet-500/25 dark:from-violet-500/10 dark:via-white/[0.04] dark:to-violet-500/10">
+      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-5 sm:p-6 dark:border-violet-500/25">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium text-black/80 dark:text-white/80">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageIntro } from "@/components/PageIntro";
 import { FaqSection, type FaqItem } from "@/components/FaqSection";
 import { GeburtshoroskopLandingFunnel } from "@/components/GeburtshoroskopLandingFunnel";
 import { LandingHeroCtas } from "@/components/LandingHeroCtas";
@@ -64,29 +65,17 @@ export default function GeburtshoroskopLandingPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
 
-      <section className="relative isolate overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-b from-violet-500/10 via-white to-white p-6 sm:p-8 dark:from-violet-400/15 dark:via-black dark:to-black">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute left-1/2 top-[-55px] h-[360px] w-[360px] -translate-x-1/2 rounded-full border border-violet-200/15 dark:border-violet-300/10 animate-[spin_90s_linear_infinite]"
-        />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
-          Persönliches Geburtshoroskop
-        </p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Sonne, Mond &amp;{" "}
-          <em className="italic text-violet-700 dark:text-violet-300">
-            Aszendent
-          </em>{" "}
-          kostenlos berechnen
-        </h1>
-        <p className="mt-4 text-base leading-relaxed text-black/75 dark:text-white/75">
+      <PageIntro
+        eyebrow="Persönliches Geburtshoroskop"
+        title="Sonne, Mond & Aszendent kostenlos berechnen"
+      >
+        <p>
           Gib Datum, Uhrzeit und Geburtsort ein und starte direkt dein
-          vollständiges Geburtshoroskop - ohne E-Mail, ohne Anmeldung, ohne
+          vollständiges Geburtshoroskop. Ohne E-Mail, ohne Anmeldung, ohne
           Zahlung.
         </p>
-
         <LandingHeroCtas />
-      </section>
+      </PageIntro>
 
       <GeburtshoroskopLandingFunnel />
       <FaqSection id="geburtshoroskop" items={faqs} />

@@ -111,23 +111,23 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
                   {item.window}
                 </p>
                 <p className={`mt-1 text-xs ${active ? "text-white" : "text-violet-800"}`}>
-                  ↔ {item.opposite}
-                  {isOpp && !active ? " · Gegenpol" : ""}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-        {sign ? (
-          <div className="mt-6 rounded-2xl border border-violet-500/25 bg-violet-500/10 p-5">
-            <p className="text-lg font-semibold">Das steckt für dich drin, {sign}</p>
-            <ul className="mt-3 space-y-2 text-base leading-7 text-black/75">
-              <li>• dein Profil mit Stärken und Schattenseiten</li>
-              <li>• dein Gegenpol {opposite} und was er dir zeigt</li>
-              <li>• dein Mantra und dein Alltagsexperiment</li>
-              <li>• deine Mondtermine 2027 mit Uhrzeit</li>
-            </ul>
-            <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-5`}>
+ ↔ {item.opposite}
+ {isOpp && !active ?" · Gegenpol" :""}
+ </p>
+ </button>
+ );
+ })}
+ </div>
+ {sign ? (
+ <div className="mt-6 rounded-2xl border border-gold-ink/20 bg-gold/10 p-5">
+ <p className="text-lg font-semibold">Das steckt für dich drin, {sign}</p>
+ <ul className="mt-3 space-y-2 text-base leading-7 text-black/75">
+ <li>• dein Profil mit Stärken und Schattenseiten</li>
+ <li>• dein Gegenpol {opposite} und was er dir zeigt</li>
+ <li>• dein Mantra und dein Alltagsexperiment</li>
+ <li>• deine Mondtermine 2027 mit Uhrzeit</li>
+ </ul>
+ <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-5`}>
               {bookCta} · {eur(BOOK_PRICE)}
             </Link>
           </div>
