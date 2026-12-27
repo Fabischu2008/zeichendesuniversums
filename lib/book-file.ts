@@ -47,15 +47,18 @@ async function findInBlob(file: string): Promise<string | null> {
   if (!blobConfigured()) return null;
   const known = knownPathnames.get(file);
   if (known) return known;
-  // Üblicher Name zuerst: `head` zählt bei Vercel als günstige Abfrage, `list` nicht.
-  try {
-    const found = await head(file, { abortSignal: AbortSignal.timeout(8000) });
-    if (found.size > 0) {
-      knownPathnames.set(file, found.pathname);
-      return found.pathname;
+  // Neue Fassung (-v2) zuerst, sonst der übliche Name. `head` zählt bei Vercel
+  // als günstige Abfrage, `list` nicht.
+  for (const name of [file.replace(/\.pdf$/, "-v2.pdf"), file]) {
+    try {
+      const found = await head(name, { abortSignal: AbortSignal.timeout(8000) });
+      if (found.size > 0) {
+        knownPathnames.set(file, found.pathname);
+        return found.pathname;
+      }
+    } catch (e) {
+      if (!(e instanceof BlobNotFoundError)) console.error("[book-file] blob head", e);
     }
-  } catch (e) {
-    if (!(e instanceof BlobNotFoundError)) console.error("[book-file] blob head", e);
   }
   try {
     const { blobs } = await list({

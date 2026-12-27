@@ -3,6 +3,8 @@ import {
   PRODUCT_ID_ASTRO_VOLLPROFIL,
   PRODUCT_ID_COMPAT_PAARANALYSE,
 } from "@/lib/cms";
+import { buildBookDownloadUrl, createBookAccessToken } from "@/lib/book-access-token";
+import { sendBookAccessEmail } from "@/lib/email-book-access";
 import { buildCompatibilityAccessLinks } from "@/lib/compatibility-access-links";
 import {
   sendCompatibilityAccessEmail,
@@ -124,11 +126,28 @@ export async function fulfillCheckoutSession(
   const book =
     profile.ok || compat?.ok ? null : await getPaidBookCheckoutSessionInfo(sid);
 
-  if (book?.ok) {
-    return {
-      status: "skipped",
-      reason: "Buch: Download auf der Success-Seite, Mail nur auf Wunsch.",
-    };
+  if (book?.ok && book.productId) {
+    if (!book.customerEmail) {
+      return { status: "skipped", reason: "Keine Kunden-E-Mail in der Session." };
+    }
+    const bookToken = createBookAccessToken(sid);
+    if (!bookToken) {
+      return { status: "failed", reason: "Download-Link nicht erzeugbar." };
+    }
+    const claim = await claimAccessMailSend(sid);
+    if (!claim.claimed) {
+      return { status: "skipped", reason: claim.reason ?? "Bereits versendet." };
+    }
+    return finish(
+      sid,
+      await sendBookAccessEmail({
+        to: book.customerEmail,
+        productId: book.productId,
+        downloadUrl: buildBookDownloadUrl(getSiteUrl(), bookToken),
+        includeCall: book.includeCall,
+        digitalWithdrawalConsent: book.digitalWithdrawalConsent,
+      }),
+    );
   }
 
   const info = profile.ok ? profile : compat;

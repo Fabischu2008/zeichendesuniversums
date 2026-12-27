@@ -63,7 +63,7 @@ const freebieBeziehungFaqs = [
   {
     question: "Was ist ein sinnvoller nächster Schritt danach?",
     answer:
-      "Nach dem Freebie kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch „Dein Sternzeichen in Balance“ tiefer einsteigen.",
+      "Nach dem Freebie kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch für dein Sternzeichen tiefer einsteigen.",
   },
 ] as const;
 

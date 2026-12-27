@@ -51,7 +51,7 @@ export function BookEmailButton({
           ? "Wird gesendet …"
           : state === "sent"
             ? "Gesendet an deine Checkout-E-Mail"
-            : "Per E-Mail an mich schicken"}
+            : "E-Mail noch einmal schicken"}
       </button>
       {state === "error" && message ? (
         <p className="mt-2 text-xs text-black/65">{message}</p>

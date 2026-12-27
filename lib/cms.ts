@@ -61,6 +61,7 @@ export const PRODUCT_ID_READING_PROFILE_30 = "p_reading_profile_30" as const;
 export const PRICE_READING_PROFILE_30 = 55.55;
 export const PRODUCT_ID_COACHING_EINFLUSS = "p_coaching_einfluss" as const;
 export const PRICE_COACHING_EINFLUSS = 2500;
+/** Wird nicht mehr verkauft, es gibt nur noch die Bücher je Sternzeichen. Bleibt für frühere Käufe. */
 export const PRODUCT_ID_BOOK_BALANCE = "p_book_balance" as const;
 export const PRICE_BOOK_BALANCE = 11.11;
 /** Wird nicht mehr verkauft (siehe discontinued-offers). Bleibt für Käufe von früher. */

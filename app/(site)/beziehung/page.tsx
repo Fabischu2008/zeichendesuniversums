@@ -76,7 +76,7 @@ const relationshipFaqs = [
   {
     question: "Wie kann ich danach tiefer einsteigen?",
     answer:
-      "Mit der Paaranalyse siehst du eure Dynamik. Im Buch „Dein Sternzeichen in Balance“ liest du, wie dein Zeichen und dein Gegenpol zusammenwirken.",
+      "Mit der Paaranalyse siehst du eure Dynamik. Im Buch für dein Sternzeichen liest du, was dir in der Liebe hilft.",
   },
 ] as const;
 

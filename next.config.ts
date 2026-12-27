@@ -41,6 +41,19 @@ const nextConfig: NextConfig = {
       },
       // Readings und Shop-Liste gibt es zurzeit nicht, das Buch ist das einzige Angebot.
       // Bewusst nicht permanent, falls sie zurückkommen.
+      {
+        source: "/buch",
+        has: [
+          {
+            type: "query",
+            key: "zeichen",
+            value:
+              "(?<sign>widder|stier|zwillinge|krebs|loewe|jungfrau|waage|skorpion|schuetze|steinbock|wassermann|fische)",
+          },
+        ],
+        destination: "/buch/:sign",
+        permanent: false,
+      },
       { source: "/reading/:path*", destination: "/buch", permanent: false },
       {
         source: "/shop/coaching-einfluss",

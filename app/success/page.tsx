@@ -357,7 +357,7 @@ export default async function SuccessPage({
                   : isBookCallProduct
                     ? "Buch + Perspektivenwechsel ist bezahlt. Speichere das PDF jetzt – den Call buchst du direkt darunter."
                     : bookReady
-                      ? "Danke. Du kannst das Buch jetzt direkt als PDF speichern."
+                      ? "Danke. Tippe auf den Knopf und lies los."
                       : "Danke für deinen Kauf."}
               </p>
               {!bookReady && !pollAsync ? (
@@ -380,7 +380,7 @@ export default async function SuccessPage({
                     download
                     className={`${btnPrimary} w-full`}
                   >
-                    PDF herunterladen
+                    Buch herunterladen
                   </a>
                 ) : null}
                 {canEmail && bookReady ? (
@@ -409,6 +409,15 @@ export default async function SuccessPage({
                     ? " Für den persönlichen Call gilt diese Zustimmung nicht als Erlöschen des Widerrufsrechts."
                     : ""}
                 </p>
+              ) : null}
+              {canEmail && bookReady ? (
+                <>
+                  <StripeProfileEmailOnce sessionId={sessionId!} />
+                  <p className="mt-4 text-base leading-7 text-black/75">
+                    Wir schicken dir das Buch auch an {bookPaid.customerEmail}.
+                    Schau bitte auch im Spam-Ordner nach.
+                  </p>
+                </>
               ) : null}
               {bookDownloadUrl && bookReady ? (
                 <p className="mt-4 text-xs text-black/65">
