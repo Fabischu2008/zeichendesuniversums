@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EmailForm } from "@/components/EmailForm";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { SignPicker2027 } from "@/components/SignPicker2027";
 import {
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -207,13 +208,23 @@ export default function HomePage() {
     <div className="flex flex-col gap-10 sm:gap-14">
       <JsonLd id="jsonld-home-faq" data={homeFaqJsonLd} />
       <Hero
-        headline="Astrologie-Tools, Guides und Readings für klare nächste Schritte"
-        subline="Starte kostenlos mit dem passenden Guide und bekomme klare, alltagstaugliche Impulse zu Persönlichkeit, Beziehungen und wiederkehrenden Mustern. Danach kannst du direkt in die Tools wechseln und deinen nächsten Schritt mit mehr Klarheit gehen."
-        primaryCta={{ label: "Kostenlos starten", href: "/freebie-auswahl" }}
-        secondaryCta={{ label: "Tools benutzen", href: "/tools" }}
+        headline="Was bringt 2027 deinem Sternzeichen?"
+        subline="Jedes Zeichen bekommt ein Wort für das neue Jahr. Finde deins, lies, was dahintersteckt, und merk dir die Tage, die für dich zählen. Kostenlos und ohne Anmeldung."
+        primaryCta={{ label: "Mein Wort für 2027 finden", href: "#dein-2027" }}
+        secondaryCta={{ label: "Aszendent berechnen", href: "/tools/birth-chart" }}
         imageSrc="/images/hero-cosmic-eye.png"
         imageAlt="Kosmischer Hintergrund"
       />
+
+      <section
+        id="dein-2027"
+        className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8"
+      >
+        <h2 className="mb-5 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Wähle dein Sternzeichen
+        </h2>
+        <SignPicker2027 />
+      </section>
 
       <section className="rounded-3xl border border-violet-500/20 bg-violet-500/10 p-6 sm:p-8">
         <div className="grid gap-6 lg:grid-cols-[1.4fr_auto] lg:items-center">
@@ -223,9 +234,9 @@ export default function HomePage() {
               Dein Sternzeichen in Balance
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-black/75 sm:text-base">
-              Du hast um ein Zeichen gebeten. Hier ist es. 76 Seiten zu deinem
-              Zeichen, dem Gegenpol und dem kosmischen Kalender 2027 – digital
-              sofort lesbar, oder zusammen mit einem persönlichen Call.
+              Dein Begleiter durch 2027: 76 Seiten zu deinem Zeichen, deinem
+              Gegenpol und allen Mondterminen des Jahres. Digital sofort lesbar,
+              auf Wunsch mit persönlichem Call.
             </p>
             <p className="mt-4 text-sm font-medium text-violet-800">
               Digital {eur(BOOK_PRICE)} · mit Call {eur(CALL_PRICE)}

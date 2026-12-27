@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
 import { Hero } from "@/components/Hero";
 import type { ZodiacSign } from "@/lib/astro/signs";
 import { LEGAL_PROVIDER } from "@/lib/legal";
@@ -25,6 +26,7 @@ import {
   inlineLink,
   sectionCard,
 } from "@/lib/ui";
+import { signFromSlug } from "@/lib/year-2027";
 
 function eur(n: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -35,28 +37,96 @@ function eur(n: number) {
   }).format(n);
 }
 
+/** Liest `?zeichen=loewe`, damit Links von den 2027-Seiten das Zeichen mitbringen. */
+function SalesLandingFromUrl() {
+  const sign = signFromSlug(useSearchParams().get("zeichen"));
+  return <SalesLandingContent initialSign={sign} />;
+}
+
 export function SalesLanding() {
-  const [sign, setSign] = useState<ZodiacSign | null>(null);
+  return (
+    <Suspense fallback={<SalesLandingContent initialSign={null} />}>
+      <SalesLandingFromUrl />
+    </Suspense>
+  );
+}
+
+function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }) {
+  const [sign, setSign] = useState<ZodiacSign | null>(initialSign);
   const [preview, setPreview] = useState<(typeof BOOK_PREVIEWS)[number] | null>(
     null,
   );
   const opposite = sign ? SIGN_OPPOSITE[sign] : null;
   const bookCta = useMemo(
-    () => (sign ? `Buch für ${sign} sichern` : "Das Buch für 22,22 € sichern"),
+    () => (sign ? `Buch für ${sign} sichern` : "Das Buch sichern"),
     [sign],
   );
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
       <Hero
-        headline="Du hast um ein Zeichen gebeten. Hier ist es."
-        subline="Manchmal begegnet uns genau das, was wir gerade brauchen. Dein Sternzeichen in Balance ist das Bewusstseins-Buch, das dich in ein wacheres Jahr 2027 begleitet. Erkenne dein Zeichen. Umarme deinen Gegenpol. Entdecke das Bewusstsein, das beides sieht."
-        primaryCta={{ label: "Ja, das ist mein Zeichen", href: "#angebot" }}
+        headline={
+          initialSign
+            ? `${initialSign}, das ist dein Buch für 2027`
+            : "Dein Sternzeichen. Dein Jahr 2027. Dein Buch."
+        }
+        subline="Verstehe, wie dein Zeichen tickt, was dein Gegenpol dir zeigt und welche Tage 2027 für dich zählen. Mit allen Neu- und Vollmonden, Übungen für den Alltag und zwölf Monatsseiten."
+        primaryCta={{ label: `Zum Buch · ${eur(BOOK_PRICE)}`, href: "#angebot" }}
         secondaryCta={{ label: "Einen Blick hineinwerfen", href: "#blick" }}
         imageSrc="/images/hero-cosmic-eye.png"
         imageAlt="Kosmischer Hintergrund"
-        note={`76 Seiten als PDF, nach der Zahlung · alle 12 Sternzeichen · Mondtermine 2027. Auch mit persönlichem Call: Buch + Perspektivenwechsel · ${eur(CALL_PRICE)}`}
+        note={`76 Seiten, digital direkt nach der Zahlung · kein gedrucktes Buch · auch mit persönlichem Call für ${eur(CALL_PRICE)}`}
       />
+
+      <section id="zeichen" className={sectionCard}>
+        <p className={eyebrow}>Für welches Zeichen?</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Für alle zwölf. Und ihre Gegenpole.
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
+          Du brauchst nur dein Geburtsdatum. Ein Exemplar beschreibt alle zwölf
+          Zeichen. Tippe auf deins und sieh, was für dich drinsteckt.
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {SALES_SIGNS.map((item) => {
+            const active = sign === item.sign;
+            const isOpp = opposite === item.sign;
+            return (
+              <button
+                key={item.sign}
+                type="button"
+                onClick={() => setSign(item.sign)}
+                className={choiceButton(active)}
+              >
+                <p className="text-lg">
+                  {item.symbol} <span className="font-semibold">{item.sign}</span>
+                </p>
+                <p className={`mt-1 text-xs ${active ? "text-white/80" : "text-black/60"}`}>
+                  {item.window}
+                </p>
+                <p className={`mt-1 text-xs ${active ? "text-white" : "text-violet-800"}`}>
+                  ↔ {item.opposite}
+                  {isOpp && !active ? " · Gegenpol" : ""}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+        {sign ? (
+          <div className="mt-6 rounded-2xl border border-violet-500/25 bg-violet-500/10 p-5">
+            <p className="text-lg font-semibold">Das steckt für dich drin, {sign}</p>
+            <ul className="mt-3 space-y-2 text-base leading-7 text-black/75">
+              <li>• dein Profil mit Stärken und Schattenseiten</li>
+              <li>• dein Gegenpol {opposite} und was er dir zeigt</li>
+              <li>• dein Mantra und dein Alltagsexperiment</li>
+              <li>• deine Mondtermine 2027 mit Uhrzeit</li>
+            </ul>
+            <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-5`}>
+              {bookCta} · {eur(BOOK_PRICE)}
+            </Link>
+          </div>
+        ) : null}
+      </section>
 
       <section className={sectionCard}>
         <p className={`${eyebrow} text-center`}>Kennst du das?</p>
@@ -218,7 +288,7 @@ export function SalesLanding() {
       <section className={sectionCard}>
         <p className={eyebrow}>Was du so kaum findest</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Kein Horoskop. Ein Begleiter.
+          Mehr als ein Horoskop. Ein Begleiter.
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {[
@@ -236,57 +306,14 @@ export function SalesLanding() {
           ))}
         </ul>
         <p className="mt-6 text-sm leading-6 text-black/70">
-          Dieses Workbook sagt dir nicht voraus, was passieren wird. Es hilft
-          dir, wacher wahrzunehmen, was gerade passiert – und bewusster zu
-          antworten.
+          Das Buch verspricht dir kein festes Schicksal. Es zeigt dir, wann 2027
+          welche Zeitqualität ansteht, und hilft dir, sie bewusst zu nutzen.
         </p>
         <div className="mt-6">
           <Link href={BOOK_CHECKOUT_HREF} className={btnPrimary}>
             {bookCta}
           </Link>
         </div>
-      </section>
-
-      <section id="zeichen" className={sectionCard}>
-        <p className={eyebrow}>Für welches Zeichen?</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Für alle zwölf. Und ihre Gegenpole.
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Du brauchst nur dein Geburtsdatum. Ein Exemplar beschreibt alle zwölf
-          Zeichen. Die PDF ist für deinen eigenen Gebrauch.
-        </p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {SALES_SIGNS.map((item) => {
-            const active = sign === item.sign;
-            const isOpp = opposite === item.sign;
-            return (
-              <button
-                key={item.sign}
-                type="button"
-                onClick={() => setSign(item.sign)}
-                className={choiceButton(active)}
-              >
-                <p className="text-lg">
-                  {item.symbol} <span className="font-semibold">{item.sign}</span>
-                </p>
-                <p className={`mt-1 text-xs ${active ? "text-white/80" : "text-black/60"}`}>
-                  {item.window}
-                </p>
-                <p className={`mt-1 text-xs ${active ? "text-white" : "text-violet-800"}`}>
-                  ↔ {item.opposite}
-                  {isOpp && !active ? " · Gegenpol" : ""}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-        {sign ? (
-          <p className="mt-6 text-sm text-violet-800">
-            {sign} und Gegenpol {opposite}. Beides steht im Buch – und der Blick,
-            der beide sieht.
-          </p>
-        ) : null}
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
@@ -303,7 +330,7 @@ export function SalesLanding() {
         <div className={card}>
           <h2 className="text-2xl font-semibold tracking-tight">Eher nicht, wenn du …</h2>
           <ul className="mt-5 space-y-2 text-sm leading-6 text-black/75">
-            <li>• konkrete Vorhersagen für dein Jahr erwartest</li>
+            <li>• feste Versprechen über deine Zukunft erwartest</li>
             <li>• eine schnelle Lösung suchst, ohne selbst hinzuschauen</li>
             <li>• dir keine 10 Minuten am Tag nehmen möchtest</li>
           </ul>
@@ -376,7 +403,7 @@ export function SalesLanding() {
           Zahlen sind die Endpreise, kein zugesichertes Ergebnis.
         </p>
         <p className="mt-3 text-sm font-medium text-violet-800">
-          Bester Start: 9. Dezember 2026 · Neumond im Schützen.
+          Guter Start: 7. Januar 2027 · erster Neumond des Jahres.
         </p>
 
         <div className="mt-8 grid gap-4 lg:grid-cols-2">

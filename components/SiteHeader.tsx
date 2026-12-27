@@ -3,8 +3,10 @@ import Link from "next/link";
 import MobileNav from "@/components/SiteHeaderMobileNav";
 import { BOOK_LANDING_PATH } from "@/lib/site";
 import { btnPrimary } from "@/lib/ui";
+import { YEAR_2027_PATH } from "@/lib/year-2027";
 
 const nav = [
+  { href: YEAR_2027_PATH, label: "Dein 2027" },
   { href: "/tools", label: "Tools" },
   { href: BOOK_LANDING_PATH, label: "Buch" },
   { href: "/beziehung", label: "Beziehung" },
@@ -56,8 +58,8 @@ export function SiteHeader() {
           {/* Wrapper statt `hidden` am Button: btnPrimary bringt `inline-flex`
               mit, beide Display-Utilities würden sich sonst überschreiben. */}
           <div className="hidden md:block">
-            <Link href="/freebie-auswahl" className={btnPrimary}>
-              Kostenloser Guide
+            <Link href={YEAR_2027_PATH} className={btnPrimary}>
+              Mein Wort für 2027
             </Link>
           </div>
           <MobileNav nav={mobileNav} />

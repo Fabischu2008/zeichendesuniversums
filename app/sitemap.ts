@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { getPosts } from "@/lib/cms";
+import { ZODIAC_SIGNS } from "@/lib/astro/signs";
 import { absoluteUrl, BOOK_LANDING_PATH } from "@/lib/site";
+import { YEAR_2027_PATH, year2027Href } from "@/lib/year-2027";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -12,6 +14,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
     },
+    ...[YEAR_2027_PATH, ...ZODIAC_SIGNS.map(year2027Href)].map((path) => ({
+      url: absoluteUrl(path),
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+    })),
     { url: absoluteUrl("/freebie"), lastModified: now, changeFrequency: "monthly" },
     {
       url: absoluteUrl("/freebie-auswahl"),

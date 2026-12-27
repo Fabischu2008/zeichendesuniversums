@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { backLink, eyebrow } from "@/lib/ui";
+import { isZodiacSign } from "@/lib/astro/signs";
+import { backLink, btnPrimary, eyebrow } from "@/lib/ui";
+import { year2027Href } from "@/lib/year-2027";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
@@ -376,6 +378,16 @@ export default function BirthChartToolPage() {
                 Vollprofil jetzt kostenlos öffnen
               </Link>
             </div>
+            {isZodiacSign(big3.sun) ? (
+              <div className="mt-3 rounded-2xl border border-violet-500/25 bg-violet-500/10 p-4">
+                <p className="text-sm text-black/75">
+                  Deine Sonne steht in {big3.sun}. Was bringt dir 2027?
+                </p>
+                <Link href={year2027Href(big3.sun)} className={`${btnPrimary} mt-3`}>
+                  Mein Wort für 2027 ansehen
+                </Link>
+              </div>
+            ) : null}
           </div>
         ) : (
           <p className="text-sm text-black/65 dark:text-white/65">

@@ -110,7 +110,7 @@ export const SALES_FAQS = [
   {
     question: "Wann fange ich am besten an?",
     answer:
-      "Jederzeit. Wer früh startet, beginnt mit dem Übergang ab dem Neumond am 9. Dezember 2026 und setzt am 7. Januar 2027 die Jahresabsicht.",
+      "Jederzeit. Ein schöner Moment ist der erste Neumond des Jahres am 7. Januar 2027. An ihm setzt du deine Absicht für das Jahr.",
   },
   {
     question: "Ersetzt das eine Therapie oder Beratung?",

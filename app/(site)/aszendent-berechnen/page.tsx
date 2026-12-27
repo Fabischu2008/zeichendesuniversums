@@ -107,6 +107,22 @@ export default function AszendentBerechnenPage() {
         </div>
       </section>
 
+      <section className="rounded-3xl border border-violet-500/25 bg-violet-500/10 p-6">
+        <h2 className="text-xl font-semibold tracking-tight">
+          Und was bringt dir 2027?
+        </h2>
+        <p className="mt-3 text-sm leading-6 text-black/75">
+          Dein Sternzeichen hat ein Wort für das neue Jahr. Lies kostenlos,
+          welches es ist und welche Tage für dich zählen.
+        </p>
+        <Link
+          href="/2027"
+          className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600"
+        >
+          Mein Wort für 2027 ansehen
+        </Link>
+      </section>
+
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">
           Warum die Geburtszeit beim Aszendenten so viel ausmacht
