@@ -29,7 +29,7 @@ export async function sendBookAccessEmail(params: {
   if (!downloadUrl.startsWith("http")) {
     return { ok: false, message: "Ungültiger Download-Link." };
   }
-  if (!bookBalanceFileExists()) {
+  if (!(await bookBalanceFileExists())) {
     return {
       ok: false,
       message:
