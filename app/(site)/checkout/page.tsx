@@ -76,7 +76,7 @@ export default async function CheckoutPage({
   }
 
   if (productNeedsDigitalWithdrawalConsent(product.id)) {
-    if (!bookBalanceFileExists()) {
+    if (!(await bookBalanceFileExists())) {
       return (
         <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-gold-ink/20 bg-gold/10 p-8 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">

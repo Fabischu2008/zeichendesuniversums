@@ -193,7 +193,7 @@ export async function createCheckoutSessionForProduct(
   }
 
   // Niemand soll für ein Buch bezahlen, das gerade nicht ausgeliefert werden kann.
-  if (productNeedsDigitalWithdrawalConsent(product.id) && !bookBalanceFileExists()) {
+  if (productNeedsDigitalWithdrawalConsent(product.id) && !(await bookBalanceFileExists())) {
     console.error("[checkout] Buchdatei fehlt, Verkauf pausiert (BOOK_PDF_URL).");
     return { error: "Das Buch ist gerade nicht bestellbar.", kind: "server" };
   }

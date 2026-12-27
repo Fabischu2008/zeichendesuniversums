@@ -331,7 +331,7 @@ export default async function SuccessPage({
       bookPaid.ok && sessionId ? createBookAccessToken(sessionId) : null;
     const bookDownloadUrl =
       bookToken ? buildBookDownloadUrl(getSiteUrl(), bookToken) : null;
-    const bookReady = bookBalanceFileExists();
+    const bookReady = await bookBalanceFileExists();
     const canEmail =
       Boolean(sessionId) && bookPaid.ok && Boolean(bookPaid.customerEmail);
 
