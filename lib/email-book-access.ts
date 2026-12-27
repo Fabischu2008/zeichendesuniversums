@@ -1,9 +1,10 @@
 import { Resend } from "resend";
 import {
-  BOOK_BALANCE_DOWNLOAD_NAME,
-  bookBalanceFileExists,
-  readBookBalancePdf,
+  bookDownloadName,
+  bookFileExists,
+  readBookPdf,
 } from "@/lib/book-file";
+import { getProductById } from "@/lib/cms";
 import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
 import { isValidProfileEmail } from "@/lib/email-profile-access";
@@ -18,22 +19,23 @@ function escapeHtml(text: string) {
 
 export async function sendBookAccessEmail(params: {
   to: string;
+  productId: string;
   downloadUrl: string;
   includeCall: boolean;
   digitalWithdrawalConsent?: boolean;
 }): Promise<{ ok: true } | { ok: false; message: string }> {
-  const { to, downloadUrl, includeCall, digitalWithdrawalConsent } = params;
+  const { to, productId, downloadUrl, includeCall, digitalWithdrawalConsent } = params;
   if (!to || !isValidProfileEmail(to)) {
     return { ok: false, message: "Keine gültige Kunden-E-Mail." };
   }
   if (!downloadUrl.startsWith("http")) {
     return { ok: false, message: "Ungültiger Download-Link." };
   }
-  if (!(await bookBalanceFileExists())) {
+  if (!(await bookFileExists(productId))) {
     return {
       ok: false,
       message:
-        "Buchdatei fehlt (private/books/sternzeichen-in-balance.pdf oder BOOK_PDF_URL). Ohne Datei kein Versand.",
+        "Buchdatei fehlt im Blob-Speicher. Ohne Datei kein Versand.",
     };
   }
 
@@ -46,9 +48,10 @@ export async function sendBookAccessEmail(params: {
     };
   }
 
+  const bookName = getProductById(productId)?.name ?? "Dein Sternzeichen in Balance";
   const subject = includeCall
     ? "Dein Buch + der nächste Schritt zum Call"
-    : "Dein Buch: Sternzeichen in Balance";
+    : `Dein Buch: ${bookName}`;
   const callHint = includeCall
     ? "\n\nFür den Perspektivenwechsel öffne die Success-Seite oder Calendly und wähle deinen Termin."
     : "";
@@ -61,7 +64,7 @@ export async function sendBookAccessEmail(params: {
   const text = [
     "Hallo,",
     "",
-    "hier ist dein Buch „Dein Sternzeichen in Balance“.",
+    `hier ist dein Buch „${includeCall ? "Dein Sternzeichen in Balance" : bookName}“.`,
     "",
     downloadUrl,
     "",
@@ -78,7 +81,7 @@ export async function sendBookAccessEmail(params: {
   const href = downloadUrl.replace(/"/g, "&quot;");
   const html = `
     <p>Hallo,</p>
-    <p>hier ist dein Buch <strong>Dein Sternzeichen in Balance</strong>.</p>
+    <p>hier ist dein Buch <strong>${escapeHtml(includeCall ? "Dein Sternzeichen in Balance" : bookName)}</strong>.</p>
     <p><a href="${href}">${escapeHtml(downloadUrl)}</a></p>
     <p>Bitte teile den Link nicht öffentlich.</p>
     ${
@@ -97,7 +100,7 @@ export async function sendBookAccessEmail(params: {
     }
   `;
 
-  const file = await readBookBalancePdf();
+  const file = await readBookPdf(productId);
   if (!file.ok) {
     return { ok: false, message: file.message };
   }
@@ -107,7 +110,7 @@ export async function sendBookAccessEmail(params: {
     file.buffer.byteLength <= 15 * 1024 * 1024
       ? [
           {
-            filename: BOOK_BALANCE_DOWNLOAD_NAME,
+            filename: bookDownloadName(productId),
             content: file.buffer.toString("base64"),
           },
         ]

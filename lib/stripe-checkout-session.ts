@@ -5,6 +5,7 @@ import {
   PRODUCT_ID_BOOK_BALANCE_CALL,
   PRODUCT_ID_COMPAT_PAARANALYSE,
 } from "@/lib/cms";
+import { signBookById } from "@/lib/sign-books";
 import Stripe from "stripe";
 
 function getStripe(): Stripe | null {
@@ -217,6 +218,8 @@ export async function getPaidCompatibilityCheckoutSessionInfo(sessionId: string)
 export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise<{
   ok: boolean;
   customerEmail: string | null;
+  /** Produkt aus den Stripe-Metadaten, nicht aus der URL. */
+  productId: string | null;
   includeCall: boolean;
   digitalWithdrawalConsent: boolean;
 }> {
@@ -225,6 +228,7 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
     return {
       ok: false,
       customerEmail: null,
+      productId: null,
       includeCall: false,
       digitalWithdrawalConsent: false,
     };
@@ -233,6 +237,7 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
     return {
       ok: false,
       customerEmail: null,
+      productId: null,
       includeCall: false,
       digitalWithdrawalConsent: false,
     };
@@ -241,11 +246,14 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
   const meta = session.metadata ?? {};
   const id = meta.cms_product_id ?? meta.productId ?? "";
   const isBook =
-    id === PRODUCT_ID_BOOK_BALANCE || id === PRODUCT_ID_BOOK_BALANCE_CALL;
+    id === PRODUCT_ID_BOOK_BALANCE ||
+    id === PRODUCT_ID_BOOK_BALANCE_CALL ||
+    signBookById(id) !== null;
   if (!isBook) {
     return {
       ok: false,
       customerEmail: null,
+      productId: null,
       includeCall: false,
       digitalWithdrawalConsent: false,
     };
@@ -261,6 +269,7 @@ export async function getPaidBookCheckoutSessionInfo(sessionId: string): Promise
   return {
     ok: true,
     customerEmail: trimmed.length > 0 ? trimmed : null,
+    productId: id,
     includeCall: id === PRODUCT_ID_BOOK_BALANCE_CALL,
     digitalWithdrawalConsent: meta.withdrawal_consent === "yes",
   };

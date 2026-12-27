@@ -38,7 +38,8 @@ import {
   buildBookDownloadUrl,
   createBookAccessToken,
 } from "@/lib/book-access-token";
-import { bookBalanceFileExists } from "@/lib/book-file";
+import { bookFileExists } from "@/lib/book-file";
+import { signBookById } from "@/lib/sign-books";
 import {
   asyncPaymentPendingForProduct,
   getPaidBookCheckoutSessionInfo,
@@ -124,7 +125,8 @@ export default async function SuccessPage({
   const isCompatProduct = productId === PRODUCT_ID_COMPAT_PAARANALYSE;
   const isReadingProduct = productId === PRODUCT_ID_READING_PROFILE_30;
   const isBookCallProduct = productId === PRODUCT_ID_BOOK_BALANCE_CALL;
-  const isBookOnlyProduct = productId === PRODUCT_ID_BOOK_BALANCE;
+  const isBookOnlyProduct =
+    productId === PRODUCT_ID_BOOK_BALANCE || signBookById(productId) !== null;
   const readingCalendlyUrl =
     "https://calendly.com/zeichendesuniversums-info/meeting";
   const withdrawalConsentStub = sp?.wd === "1" && !sessionId;
@@ -324,6 +326,7 @@ export default async function SuccessPage({
         : {
             ok: false,
             customerEmail: null,
+            productId: null,
             includeCall: false,
             digitalWithdrawalConsent: false,
           };
@@ -331,7 +334,7 @@ export default async function SuccessPage({
       bookPaid.ok && sessionId ? createBookAccessToken(sessionId) : null;
     const bookDownloadUrl =
       bookToken ? buildBookDownloadUrl(getSiteUrl(), bookToken) : null;
-    const bookReady = await bookBalanceFileExists();
+    const bookReady = await bookFileExists(bookPaid.productId ?? productId);
     const canEmail =
       Boolean(sessionId) && bookPaid.ok && Boolean(bookPaid.customerEmail);
 

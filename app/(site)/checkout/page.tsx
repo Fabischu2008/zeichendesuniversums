@@ -6,7 +6,7 @@ import {
   productNeedsDigitalWithdrawalConsent,
 } from "@/lib/digital-withdrawal-consent";
 import { getProductById, PRODUCT_ID_BOOK_BALANCE_CALL, PRODUCT_ID_COACHING_EINFLUSS } from "@/lib/cms";
-import { bookBalanceFileExists } from "@/lib/book-file";
+import { bookFileExists } from "@/lib/book-file";
 import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
 import { startBookCheckout } from "@/lib/stripe/start-book-checkout";
 import { createCheckoutSessionForProduct } from "@/lib/stripe/create-checkout-session";
@@ -76,7 +76,7 @@ export default async function CheckoutPage({
   }
 
   if (productNeedsDigitalWithdrawalConsent(product.id)) {
-    if (!(await bookBalanceFileExists())) {
+    if (!(await bookFileExists(product.id))) {
       return (
         <div className="mx-auto max-w-xl space-y-4 rounded-3xl border border-gold-ink/20 bg-gold/10 p-8 text-center">
           <h1 className="text-2xl font-semibold tracking-tight">

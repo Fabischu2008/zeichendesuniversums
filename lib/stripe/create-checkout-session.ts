@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { bookBalanceFileExists } from "@/lib/book-file";
+import { bookFileExists } from "@/lib/book-file";
 import {
   getProductById,
   PRICE_ASTRO_VOLLPROFIL,
@@ -15,6 +15,7 @@ import {
   type ProfileTokenBirthPayload,
 } from "@/lib/profile-access-token";
 import { productNeedsDigitalWithdrawalConsent } from "@/lib/digital-withdrawal-consent";
+import { signBookById } from "@/lib/sign-books";
 import { BOOK_LANDING_PATH, getSiteUrl } from "@/lib/site";
 
 /** Geburtsdaten für Stripe metadata + später signiertes Profil-Token (mobiler Link ohne localStorage). */
@@ -193,8 +194,8 @@ export async function createCheckoutSessionForProduct(
   }
 
   // Niemand soll für ein Buch bezahlen, das gerade nicht ausgeliefert werden kann.
-  if (productNeedsDigitalWithdrawalConsent(product.id) && !(await bookBalanceFileExists())) {
-    console.error("[checkout] Buchdatei fehlt, Verkauf pausiert (BOOK_PDF_URL).");
+  if (productNeedsDigitalWithdrawalConsent(product.id) && !(await bookFileExists(product.id))) {
+    console.error("[checkout] Buchdatei fehlt, Verkauf pausiert.");
     return { error: "Das Buch ist gerade nicht bestellbar.", kind: "server" };
   }
 
@@ -342,8 +343,10 @@ export async function createCheckoutSessionForProduct(
     metadata.zd_astro_b = stripeMetadataAstroJson(compat.b, 480);
   }
 
-  const cancelUrl =
-    product.id === PRODUCT_ID_BOOK_BALANCE ||
+  const signBook = signBookById(product.id);
+  const cancelUrl = signBook
+    ? `${site}${signBook.href}`
+    : product.id === PRODUCT_ID_BOOK_BALANCE ||
     product.id === PRODUCT_ID_BOOK_BALANCE_CALL
       ? `${site}${BOOK_LANDING_PATH}#angebot`
       : product.id === PRODUCT_ID_COMPAT_PAARANALYSE

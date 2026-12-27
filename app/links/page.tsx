@@ -65,7 +65,7 @@ export default function LinksPage() {
               Mein Wort für 2027 ansehen
             </Link>
             <Link href={BOOK_LANDING_PATH} className={btnOnNight}>
-              Das Buch für 2027
+              Dein Buch für 2027
             </Link>
             <Link href="/tools/birth-chart" className={btnOnNight}>
               Aszendent kostenlos berechnen

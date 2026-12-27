@@ -1,3 +1,5 @@
+import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, SIGN_BOOKS } from "@/lib/sign-books";
+
 export type ProductCategory =
   | "guide"
   | "compatibility";
@@ -148,6 +150,17 @@ const products: Product[] = [
       "Digitales Buch und ein Call aus der dritten Perspektive: Zeichen, Gegenpol, nächster Schritt. Das Buch ist enthalten.",
     unlisted: true,
   },
+  ...SIGN_BOOKS.map((book): Product => ({
+    id: book.id,
+    name: `${book.sign} 2027: ${book.title}`,
+    slug: `${book.slug}-2027`,
+    price: PRICE_SIGN_BOOK,
+    description: `${SIGN_BOOK_PAGES} Seiten nur für ${book.sign}. ${book.subtitle}. Digital, sofort.`,
+    image: book.cover,
+    category: "guide",
+    content: book.intro,
+    unlisted: true,
+  })),
 ];
 
 const posts: Post[] = [

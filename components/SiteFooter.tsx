@@ -79,8 +79,8 @@ export function SiteFooter() {
   return (
     <footer className="relative mt-auto border-t border-gold/25 bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
-          <div className="max-w-md">
+        <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-8 xl:gap-12">
+          <div className="min-w-0 max-w-md lg:min-w-56">
             <Link
               href="/"
               className="inline-flex items-center gap-3 rounded-2xl outline-none ring-offset-2 ring-offset-night focus-visible:ring-2 focus-visible:ring-violet-500/60"
@@ -110,7 +110,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="grid shrink-0 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-14">
+          <div className="grid shrink-0 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 xl:gap-14">
             {columns.map((column) => (
               <div key={column.heading}>
                 <p className={headingClass}>{column.heading}</p>

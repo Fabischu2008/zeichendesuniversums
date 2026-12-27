@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   }
 
   const paid = await getPaidBookCheckoutSessionInfo(sessionId);
-  if (!paid.ok) {
+  if (!paid.ok || !paid.productId) {
     return NextResponse.json(
       { ok: false, message: "Kauf nicht bestätigt." },
       { status: 403 },
@@ -51,6 +51,7 @@ export async function POST(req: Request) {
 
   const sent = await sendBookAccessEmail({
     to: paid.customerEmail,
+    productId: paid.productId,
     downloadUrl: buildBookDownloadUrl(getSiteUrl(), token),
     includeCall: paid.includeCall,
     digitalWithdrawalConsent: paid.digitalWithdrawalConsent,
