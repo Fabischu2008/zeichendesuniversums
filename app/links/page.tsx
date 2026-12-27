@@ -88,7 +88,7 @@ export default function LinksPage() {
                       ? "bg-black"
                     : l.key === "facebook"
                       ? "bg-[#1877F2]"
-                      : "bg-black";
+                      : "bg-night";
               return (
                 <Link
                   key={l.href}
@@ -153,7 +153,7 @@ export default function LinksPage() {
                       </svg>
                     )}
                     {l.key === "website" && (
-                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[10px] tracking-wide dark:bg-black/10">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-[8px] tracking-wide dark:bg-black/10">
                         WWW
                       </span>
                     )}

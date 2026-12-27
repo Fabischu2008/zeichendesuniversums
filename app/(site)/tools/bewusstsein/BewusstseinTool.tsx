@@ -151,7 +151,7 @@ export function BewusstseinTool() {
 
       {sign && profil && fragen && aktuelleFrage && berechneteStufe === null ? (
         <section className="rounded-3xl border border-black/5 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+          <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
             Schritt 3 · Fragebogen · {frageIndex + 1} / {fragen.length}
           </p>
           <p className="mt-2 text-sm text-black/65 dark:text-white/65">
@@ -180,7 +180,7 @@ export function BewusstseinTool() {
                 setAntwortStufen((prev) => prev.slice(0, frageIndex));
                 setFrageIndex((i) => Math.max(0, i - 1));
               }}
-              className="mt-6 text-sm font-medium text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
+              className="mt-6 text-sm font-medium text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
             >
               ← Zurück zur vorherigen Frage
             </button>
@@ -210,7 +210,7 @@ export function BewusstseinTool() {
           ) : null}
 
           <div className="rounded-2xl border border-black/8 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">
+            <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
               Stufe {aktuelle.stufe} · {aktuelle.kurz}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -218,8 +218,8 @@ export function BewusstseinTool() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.08] p-4 dark:bg-emerald-500/10">
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-900 dark:text-emerald-200">
+          <div className="rounded-2xl border border-violet-500/25 bg-violet-500/[0.08] p-4 dark:bg-violet-500/10">
+            <p className="text-xs font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">
               {naechster.ueberschrift}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -245,7 +245,7 @@ export function BewusstseinTool() {
             </Link>
           </div>
 
-          <p className="text-xs text-black/50 dark:text-white/50">
+          <p className="text-xs text-black/65 dark:text-white/50">
             Methode: Es gibt keine „richtige“ Antwort – wähle, was dich am ehesten
             beschreibt. Aus vier Antworten wird je eine Stufe (1–8) gewichtet; der
             Mittelwert wird gerundet. Inspiriert vom Modell der Lebensbühnen; Texte

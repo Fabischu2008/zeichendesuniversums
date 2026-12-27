@@ -408,9 +408,9 @@ export function AstroProfileDisplay({
   return (
     <div id="vollreport" className="scroll-mt-24 space-y-6">
       <section
-        className={`rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-500/16 via-violet-500/10 to-fuchsia-500/10 ${pad} dark:border-violet-400/30 dark:from-violet-500/25 dark:via-violet-500/18 dark:to-fuchsia-500/16`}
+        className={`rounded-3xl border border-violet-500/30 bg-gradient-to-br from-violet-500/16 via-violet-500/10 to-violet-500/10 ${pad} dark:border-violet-400/30 dark:from-violet-500/25 dark:via-violet-500/18 dark:to-violet-500/16`}
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
+        <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
           Astro-Archetyp
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -435,7 +435,7 @@ export function AstroProfileDisplay({
             </span>
           </div>
         ) : null}
-        <p className="mt-4 text-xs text-black/50 dark:text-white/50">
+        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
           {profile.meta.model}
         </p>
       </section>
@@ -500,7 +500,7 @@ export function AstroProfileDisplay({
 
           {extraRows.length ? (
             <div className="mt-6">
-              <h4 className="text-sm font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">
+              <h4 className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
                 Erweiterte zusätzliche Punkte
               </h4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -579,7 +579,7 @@ export function AstroProfileDisplay({
                         Haus {row.house}
                       </p>
                       {note ? (
-                        <p className="mt-2 text-xs text-black/55 dark:text-white/55">
+                        <p className="mt-2 text-xs text-black/65 dark:text-white/55">
                           {note}
                         </p>
                       ) : null}
@@ -616,7 +616,7 @@ export function AstroProfileDisplay({
         </div>
 
         <div className="mt-8 border-t border-black/8 pt-8 dark:border-white/10">
-          <h4 className="text-sm font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">
+          <h4 className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
             Element-Analyse
           </h4>
           <p className="mt-3 text-sm leading-relaxed text-black/75 dark:text-white/75">
@@ -627,7 +627,7 @@ export function AstroProfileDisplay({
               <div key={block.element}>
                 <p className="text-sm font-semibold text-black dark:text-white">
                   {block.title}
-                  <span className="ml-2 font-normal text-black/50 dark:text-white/50">
+                  <span className="ml-2 font-normal text-black/65 dark:text-white/50">
                     ({block.count} Planet{block.count === 1 ? "" : "en"} ·{" "}
                     {block.percentage}%)
                   </span>

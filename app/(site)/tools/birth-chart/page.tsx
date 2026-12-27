@@ -267,7 +267,7 @@ export default function BirthChartToolPage() {
           ) : null}
 
           {place ? (
-            <div className="mt-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}
@@ -297,11 +297,11 @@ export default function BirthChartToolPage() {
             type="button"
             disabled={!canCalculate || calcLoading}
             onClick={() => void calculate()}
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-violet-500/30 bg-violet-500/10 px-6 text-sm font-semibold text-violet-900 hover:bg-violet-500/15 disabled:cursor-not-allowed disabled:border-violet-500/20 disabled:bg-violet-500/5 disabled:text-violet-900/60 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100 dark:hover:bg-violet-500/20 dark:disabled:border-violet-400/20 dark:disabled:bg-violet-500/10 dark:disabled:text-violet-100/60"
+            className={`${btnPrimary} w-full`}
           >
             {calcLoading ? "Berechne..." : "Profil jetzt berechnen"}
           </button>
-          <p className="mt-3 text-center text-xs text-black/45 dark:text-white/45">
+          <p className="mt-3 text-center text-xs text-black/65 dark:text-white/45">
             Nach diesem Schritt kannst du dein vollständiges Profil kostenlos laden.
           </p>
           <button
@@ -340,7 +340,7 @@ export default function BirthChartToolPage() {
                   key={label}
                   className="rounded-2xl border border-black/10 bg-white px-4 py-3 dark:border-white/15 dark:bg-black/20"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/65 dark:text-white/50">
                     {label}
                   </p>
                   <p className="mt-1 text-lg font-semibold">{value}</p>
@@ -353,7 +353,7 @@ export default function BirthChartToolPage() {
             </p>
 
             {big3.meta?.tz ? (
-              <p className="text-xs text-black/50 dark:text-white/50">
+              <p className="text-xs text-black/65 dark:text-white/50">
                 {birthtime} Uhr Ortszeit ({big3.meta.tz})
                 {big3.meta.utc
                   ? ` · ${new Intl.DateTimeFormat("de-DE", {
@@ -367,13 +367,13 @@ export default function BirthChartToolPage() {
                   : ""}
               </p>
             ) : null}
-            <div className="mt-5 rounded-2xl border border-emerald-500/25 bg-emerald-500/[0.08] p-4 dark:border-emerald-500/30 dark:bg-emerald-500/10">
+            <div className="mt-5 rounded-2xl border border-violet-500/25 bg-violet-500/[0.08] p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
               <p className="text-sm text-black/75 dark:text-white/75">
                 Öffne jetzt dein vollständiges Profil – kostenlos.
               </p>
               <Link
                 href="/tools/birth-chart/profile#vollreport"
-                className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+                className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
               >
                 Vollprofil jetzt kostenlos öffnen
               </Link>

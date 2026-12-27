@@ -68,22 +68,22 @@ const socials = [
 ] as const;
 
 const linkClass =
-  "text-sm text-black/65 transition-colors hover:text-black dark:text-white/65 dark:hover:text-white";
+  "text-sm text-lilac transition-colors hover:text-white";
 
 const headingClass =
-  "text-xs font-semibold uppercase tracking-wider text-black/45 dark:text-white/45";
+  "text-xs font-semibold uppercase tracking-wider text-lilac";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-auto border-t border-black/5 bg-gradient-to-b from-violet-500/[0.06] via-transparent to-transparent dark:border-white/10 dark:from-violet-500/10">
+    <footer className="relative mt-auto border-t border-gold/25 bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-12">
           <div className="max-w-md">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 rounded-2xl outline-none ring-offset-2 ring-offset-background focus-visible:ring-2 focus-visible:ring-violet-500/60"
+              className="inline-flex items-center gap-3 rounded-2xl outline-none ring-offset-2 ring-offset-night focus-visible:ring-2 focus-visible:ring-violet-500/60"
             >
               <Image
                 src="/images/logo-eye-inline.png"
@@ -96,15 +96,15 @@ export function SiteFooter() {
                 aria-hidden
               />
               <span className="flex flex-col gap-0.5">
-                <span className="font-semibold tracking-tight text-black dark:text-white">
+                <span className="font-semibold tracking-tight text-white">
                   {SITE_NAME}
                 </span>
-                <span className="text-sm text-black/55 dark:text-white/55">
+                <span className="text-sm text-lilac">
                   {SITE_TAGLINE}
                 </span>
               </span>
             </Link>
-            <p className="mt-5 text-sm leading-relaxed text-black/60 dark:text-white/60">
+            <p className="mt-5 text-sm leading-relaxed text-lilac">
               Praktische Astrologie: Guides, Tools und Bücher – klar formuliert,
               ohne Esoterik-Blabla.
             </p>
@@ -140,8 +140,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-4 border-t border-black/5 pt-8 dark:border-white/10 md:flex-row md:items-end md:justify-between">
-          <p className="text-xs text-black/50 dark:text-white/50">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
+          <p className="text-xs text-lilac">
             © {year} {SITE_NAME}. Alle Rechte vorbehalten.
           </p>
           <div className="flex items-center gap-2 self-start md:self-auto">
@@ -152,7 +152,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={social.label}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white/80 text-black/75 transition hover:bg-black/5 hover:text-black dark:border-white/15 dark:bg-white/5 dark:text-white/75 dark:hover:bg-white/10 dark:hover:text-white"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/5 text-lilac transition hover:bg-white/10 hover:text-white"
               >
                 {social.key === "instagram" ? (
                   <svg viewBox="0 0 24 24" className="h-4.5 w-4.5">

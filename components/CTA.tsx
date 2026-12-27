@@ -22,7 +22,7 @@ export function CTA({
         </div>
         <Link
           href={cta.href}
-          className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-black px-6 text-sm font-medium text-white hover:bg-black/90 sm:w-auto dark:bg-white dark:text-black dark:hover:bg-white/90"
+          className="inline-flex h-12 w-full shrink-0 items-center justify-center rounded-full bg-gold px-6 text-sm font-medium text-night hover:bg-gold-bright sm:w-auto"
         >
           {cta.label}
         </Link>

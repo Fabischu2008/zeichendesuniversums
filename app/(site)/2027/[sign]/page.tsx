@@ -8,7 +8,7 @@ import { ZODIAC_SIGNS, ZODIAC_SYMBOLS } from "@/lib/astro/signs";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { BOOK_LANDING_PATH, BOOK_PRICE, SIGN_OPPOSITE } from "@/lib/sales-book";
 import { absoluteUrl } from "@/lib/site";
-import { btnPrimary, btnSecondary, card, inlineLink, sectionCard } from "@/lib/ui";
+import { btnOnNight, btnPrimary, card, inlineLink, nightCard, sectionCard } from "@/lib/ui";
 import { signFromSlug, SIGN_SLUG, YEAR_2027, year2027Href } from "@/lib/year-2027";
 
 type Props = { params: Promise<{ sign: string }> };
@@ -72,7 +72,7 @@ export default async function SignYearPage({ params }: Props) {
         </p>
         <h1 className="mt-4">
           <span className="block text-base text-white/85">Dein Wort für das Jahr</span>
-          <span className="mt-2 block break-words text-4xl font-semibold tracking-tight text-amber-300 sm:text-6xl">
+          <span className="mt-2 block break-words text-4xl font-semibold tracking-tight text-gold sm:text-6xl">
             {y.word}
           </span>
         </h1>
@@ -107,7 +107,7 @@ export default async function SignYearPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/25 bg-violet-500/10 p-6 sm:p-8">
+      <section className={nightCard}>
         <div className="grid items-center gap-6 sm:grid-cols-[160px_1fr]">
           <Image
             src="/images/book-preview/cover.jpg"
@@ -121,7 +121,7 @@ export default async function SignYearPage({ params }: Props) {
             <h2 className="text-2xl font-semibold tracking-tight">
               {sign}, das war nur der Anfang
             </h2>
-            <p className="mt-3 text-base leading-7 text-black/75">
+            <p className="mt-3 text-base leading-7 text-white/85">
               Im Buch „Dein Sternzeichen in Balance“ findest du dein Profil als{" "}
               {sign}, deinen Gegenpol {SIGN_OPPOSITE[sign]}, dein Mantra, sieben
               Tage Praxis und den ganzen kosmischen Kalender 2027.
@@ -133,12 +133,12 @@ export default async function SignYearPage({ params }: Props) {
               <a
                 href="/downloads/Leseprobe-Dein-Sternzeichen-in-Balance.pdf"
                 download
-                className={btnSecondary}
+                className={btnOnNight}
               >
                 Kostenlose Leseprobe
               </a>
             </div>
-            <p className="mt-3 text-sm text-black/65">
+            <p className="mt-3 text-sm text-lilac">
               76 Seiten, digital zum Lesen und Ausdrucken. Kein gedrucktes Buch.
             </p>
           </div>
@@ -156,6 +156,7 @@ export default async function SignYearPage({ params }: Props) {
           source={`2027_${SIGN_SLUG[sign]}`}
           redirectTo={null}
           submitLabel="Kostenlos eintragen"
+          emailOnly
         />
       </section>
 

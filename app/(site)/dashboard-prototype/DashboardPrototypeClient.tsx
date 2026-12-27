@@ -284,7 +284,7 @@ function ElementDonut() {
         >
           <div className="absolute inset-4 rounded-full bg-white/95 dark:bg-[#0b0f19]" />
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <p className="text-[10px] uppercase tracking-[0.16em] text-black/50 dark:text-white/50">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-black/65 dark:text-white/50">
               Elemente
             </p>
             <p className="mt-1 text-xl font-semibold">{PROFILE.sun}</p>
@@ -324,7 +324,7 @@ function Big3Pill({ label, sign }: { label: string; sign: ZodiacSign }) {
         className="h-8 w-8 rounded-full bg-white/80 p-1 dark:bg-white/10"
       />
       <div>
-        <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">{label}</p>
+        <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">{label}</p>
         <p className="text-sm font-semibold">
           {ZODIAC_SYMBOLS[sign]} {sign}
         </p>
@@ -340,7 +340,7 @@ function StrategyPanel({ card }: { card: StrategyCard }) {
         <span className={`rounded-full px-3 py-1 text-xs font-medium ${AREA_BADGE[card.area]}`}>
           {card.area}
         </span>
-        <span className="text-xs font-semibold text-black/55 dark:text-white/55">{card.kpi}</span>
+        <span className="text-xs font-semibold text-black/65 dark:text-white/55">{card.kpi}</span>
       </div>
       <h3 className="mt-3 text-lg font-semibold tracking-tight">{card.title}</h3>
       <div className="mt-4 space-y-3 text-sm leading-6 text-black/75 dark:text-white/75">
@@ -457,24 +457,24 @@ export function DashboardPrototypeClient() {
 
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <article className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Streak</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Streak</p>
           <p className="mt-2 text-2xl font-semibold">6 Tage</p>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">Konstante Check-ins</p>
         </article>
         <article className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Wochenplan</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Wochenplan</p>
           <p className="mt-2 text-2xl font-semibold">
             {completedCount}/{WEEKLY_ITEMS.length}
           </p>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">Aktionen erledigt</p>
         </article>
         <article className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Dominantes Element</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Dominantes Element</p>
           <p className="mt-2 text-2xl font-semibold">{ELEMENT_BY_SIGN[PROFILE.sun]}</p>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">Tiefe + Intuition</p>
         </article>
         <article className="rounded-2xl border border-black/10 bg-white p-4 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Modus</p>
+          <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Modus</p>
           <p className="mt-2 text-2xl font-semibold">{isPremium ? "Premium" : "Free"}</p>
           <p className="mt-1 text-xs text-black/60 dark:text-white/60">Strategietiefe {isPremium ? "voll" : "limitiert"}</p>
         </article>
@@ -497,17 +497,17 @@ export function DashboardPrototypeClient() {
 
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.04]">
-              <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Archetyp</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Archetyp</p>
               <p className="mt-2 text-lg font-semibold">{PROFILE.archetype}</p>
             </div>
             <div className="rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.04]">
-              <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Beziehungsstil</p>
+              <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Beziehungsstil</p>
               <p className="mt-2 text-sm leading-6 text-black/75 dark:text-white/75">{PROFILE.relationshipStyle}</p>
             </div>
           </div>
 
           <div className="mt-4 rounded-2xl border border-black/10 bg-black/[0.02] p-4 dark:border-white/10 dark:bg-white/[0.04]">
-            <p className="text-xs uppercase tracking-[0.14em] text-black/50 dark:text-white/50">Lebensfokus</p>
+            <p className="text-xs uppercase tracking-[0.14em] text-black/65 dark:text-white/50">Lebensfokus</p>
             <p className="mt-2 text-sm leading-6 text-black/75 dark:text-white/75">{PROFILE.lifeTheme}</p>
           </div>
         </article>
@@ -541,7 +541,7 @@ export function DashboardPrototypeClient() {
           </p>
           <div className="mt-4 max-h-[520px] overflow-auto rounded-2xl border border-black/10 dark:border-white/10">
             <table className="w-full min-w-[520px] text-left text-sm">
-              <thead className="sticky top-0 bg-white/95 text-xs uppercase tracking-[0.12em] text-black/55 backdrop-blur dark:bg-[#0b0f19]/95 dark:text-white/55">
+              <thead className="sticky top-0 bg-white/95 text-xs uppercase tracking-[0.12em] text-black/65 backdrop-blur dark:bg-[#0b0f19]/95 dark:text-white/55">
                 <tr>
                   <th className="px-3 py-2">Planet</th>
                   <th className="px-3 py-2">Zeichen</th>

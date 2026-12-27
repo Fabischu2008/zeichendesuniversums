@@ -103,7 +103,7 @@ export default function ImpressumPage() {
         verantwortlich.
       </p>
 
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME} · {CANONICAL_SITE_ORIGIN}
       </p>
     </LegalPageShell>

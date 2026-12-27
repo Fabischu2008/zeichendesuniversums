@@ -61,7 +61,7 @@ export default function FreebieAuswahlPage() {
   return (
     <div className="space-y-8 sm:space-y-10">
       <div className="max-w-2xl space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
           Kostenlos starten
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -117,7 +117,7 @@ export default function FreebieAuswahlPage() {
         ))}
       </div>
 
-      <div className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.1] via-white to-sky-500/10 p-6 text-center dark:border-violet-400/25 dark:from-violet-500/15 dark:via-white/[0.04] dark:to-sky-500/10 sm:p-8">
+      <div className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.1] via-white to-amber-500/10 p-6 text-center dark:border-violet-400/25 dark:from-violet-500/15 dark:via-white/[0.04] dark:to-amber-500/10 sm:p-8">
         <p className="text-sm text-black/70 dark:text-white/70">
           Du willst direkt die volle Experience?
         </p>
@@ -128,7 +128,7 @@ export default function FreebieAuswahlPage() {
         <div className="mt-5 flex justify-center">
           <Link
             href="/tools"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-6 text-sm font-semibold text-white hover:bg-violet-600 dark:bg-violet-600 dark:text-violet-100 dark:hover:bg-violet-500"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night hover:bg-gold-bright"
           >
             Direkt Tools benutzen
           </Link>

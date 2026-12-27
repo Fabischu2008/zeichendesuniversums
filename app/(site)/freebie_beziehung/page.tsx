@@ -85,7 +85,7 @@ export default function FreebieBeziehungPage() {
       <JsonLd id="jsonld-freebie-beziehung-faq" data={freebieBeziehungFaqJsonLd} />
       <Link
         href="/beziehung"
-        className="inline-block text-sm text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
+        className="inline-block text-sm text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
       >
         ← Zur Beziehungs‑Landingpage
       </Link>
@@ -145,7 +145,7 @@ export default function FreebieBeziehungPage() {
               submitLabel="Kostenloses PDF laden"
             />
           </div>
-          <p className="mt-4 text-xs text-black/50 dark:text-white/50">
+          <p className="mt-4 text-xs text-black/65 dark:text-white/50">
             Vorname, Nachname, E-Mail und optional Telefonnummer.
           </p>
         </div>
@@ -153,7 +153,7 @@ export default function FreebieBeziehungPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -177,7 +177,7 @@ export default function FreebieBeziehungPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-sky-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-sky-500/10">
+      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-amber-500/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-black/70 dark:text-white/70">
             Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.
@@ -185,7 +185,7 @@ export default function FreebieBeziehungPage() {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
               href="/tools"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
             >
               Zu den Tools
             </Link>

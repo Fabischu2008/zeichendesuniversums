@@ -144,7 +144,7 @@ export default function SternzeichenLandingPage() {
         <div className="mt-6">
           <Link
             href="/freebie"
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-black px-6 text-sm font-semibold text-white hover:bg-black/90 sm:w-auto dark:bg-white dark:text-black dark:hover:bg-white/90"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night hover:bg-gold-bright sm:w-auto"
           >
             Jetzt kostenlos starten
           </Link>
@@ -169,7 +169,7 @@ export default function SternzeichenLandingPage() {
               key={s.step}
               className="relative rounded-2xl border border-black/5 bg-white p-5 text-left dark:border-white/10 dark:bg-white/5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black text-sm font-semibold text-white dark:bg-white dark:text-black">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-violet-700 text-sm font-semibold text-white dark:bg-white dark:text-black">
                 {s.step}
               </span>
               <p className="mt-3 font-medium text-black dark:text-white">{s.title}</p>
@@ -187,7 +187,7 @@ export default function SternzeichenLandingPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -211,7 +211,7 @@ export default function SternzeichenLandingPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-sky-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-sky-500/10">
+      <section className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/[0.08] via-white to-amber-500/[0.08] p-5 sm:p-6 dark:border-white/10 dark:from-violet-500/10 dark:via-white/[0.03] dark:to-amber-500/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-black/70 dark:text-white/70">
             Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.
@@ -219,7 +219,7 @@ export default function SternzeichenLandingPage() {
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
               href="/tools"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
             >
               Zu den Tools
             </Link>

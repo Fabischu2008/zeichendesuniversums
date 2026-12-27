@@ -84,13 +84,6 @@ export async function POST(req: Request) {
       ? body.last_name.trim().slice(0, 80)
       : "";
 
-  if (!firstName || !lastName) {
-    return NextResponse.json(
-      { ok: false, message: "Bitte Vor- und Nachname eingeben." },
-      { status: 400 },
-    );
-  }
-
   if (!email || !isValidEmail(email)) {
     return NextResponse.json(
       { ok: false, message: "Bitte eine gültige E‑Mail eingeben." },

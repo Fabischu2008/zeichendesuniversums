@@ -16,11 +16,14 @@ export function EmailForm({
   redirectTo = "/freebie/download",
   source = "freebie",
   submitLabel = "Kostenloser Guide",
+  emailOnly = false,
 }: {
   redirectTo?: string | null;
   source?: string;
   /** z. B. „PDF kostenlos laden“ auf thematischen Landingpages */
   submitLabel?: string;
+  /** Newsletter: nur die E-Mail abfragen, mehr braucht es dafür nicht. */
+  emailOnly?: boolean;
 }) {
   const router = useRouter();
   const [firstName, setFirstName] = useState("");
@@ -87,6 +90,7 @@ export function EmailForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
+      {emailOnly ? null : (
       <div className="grid gap-3 sm:grid-cols-2">
         <label className="block sm:col-span-1">
           <span className="text-sm font-medium">Vorname</span>
@@ -115,6 +119,7 @@ export function EmailForm({
           />
         </label>
       </div>
+      )}
 
       <label className="block">
         <span className="text-sm font-medium">E‑Mail</span>
@@ -131,9 +136,10 @@ export function EmailForm({
         />
       </label>
 
+      {emailOnly ? null : (
       <label className="block">
         <span className="text-sm font-medium">
-          Telefonnummer <span className="font-normal text-black/50 dark:text-white/50">(optional)</span>
+          Telefonnummer <span className="font-normal text-black/65 dark:text-white/50">(optional)</span>
         </span>
         <input
           value={phone}
@@ -146,11 +152,12 @@ export function EmailForm({
           className="mt-2 h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none placeholder:text-black/40 focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:placeholder:text-white/40 dark:focus:border-white/30"
         />
       </label>
+      )}
 
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-black px-5 text-sm font-medium text-white hover:bg-black/90 disabled:opacity-60 dark:bg-white dark:text-black dark:hover:bg-white/90"
+        className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright disabled:opacity-60"
       >
         {status === "loading" ? "Sende…" : submitLabel}
       </button>
@@ -162,8 +169,8 @@ export function EmailForm({
           </p>
         ) : null}
         {status === "success" ? (
-          <p className="text-sm text-emerald-700 dark:text-emerald-400">
-            Danke! Weiterleitung…
+          <p className="text-sm text-violet-700 dark:text-violet-400">
+            {redirectTo ? "Danke! Weiterleitung…" : "Danke, du bist eingetragen."}
           </p>
         ) : null}
       </div>

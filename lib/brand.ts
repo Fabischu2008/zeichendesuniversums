@@ -32,9 +32,9 @@ export const SITE_SAME_AS = [
   "https://www.facebook.com/profile.php?id=61577542791928",
 ] as const;
 
-export const SITE_TAGLINE = "Astrology, aber praktisch.";
+export const SITE_TAGLINE = "Astrologie, aber praktisch.";
 
-export const THEME_COLOR = "#7c3aed";
+export const THEME_COLOR = "#140b26";
 
 /** Link-Vorschau (WhatsApp, Telegram, Social): Datei unter `public/`. */
 export const SOCIAL_PREVIEW_IMAGE = "/auge.jpg";

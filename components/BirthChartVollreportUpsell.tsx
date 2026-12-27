@@ -126,7 +126,7 @@ export function BirthChartVollreportUpsell({
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20" />
       <div className="relative">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-800 dark:text-violet-200">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
           Schritt 3 · Vollreport freischalten
         </p>
         <h2
@@ -146,16 +146,16 @@ export function BirthChartVollreportUpsell({
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-10">
           <div className="rounded-2xl border border-black/8 bg-white/90 p-5 dark:border-white/10 dark:bg-black/20">
-            <p className="text-xs font-semibold uppercase tracking-wider text-black/45 dark:text-white/45">
+            <p className="text-xs font-semibold uppercase tracking-wider text-black/65 dark:text-white/45">
               Im kostenlosen Tool
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-black/75 dark:text-white/75">
               <li className="flex gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                <span className="text-violet-600 dark:text-violet-400">✓</span>
                 Big 3 exakt berechnet
               </li>
               <li className="flex gap-2">
-                <span className="text-emerald-600 dark:text-emerald-400">✓</span>
+                <span className="text-violet-600 dark:text-violet-400">✓</span>
                 Demo-Ansicht (nur Illustration, keine echten Profiltexte)
               </li>
               <li className="flex gap-2">
@@ -178,7 +178,7 @@ export function BirthChartVollreportUpsell({
             </ul>
             <p className="mt-5 text-2xl font-semibold tracking-tight text-violet-950 dark:text-violet-50">
               {price} €{" "}
-              <span className="text-sm font-normal text-black/50 dark:text-white/50">
+              <span className="text-sm font-normal text-black/65 dark:text-white/50">
                 einmalig
               </span>
             </p>
@@ -190,7 +190,7 @@ export function BirthChartVollreportUpsell({
             type="button"
             onClick={() => void goToCheckout()}
             disabled={checkoutLoading}
-            className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-500 disabled:opacity-60 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright disabled:opacity-60"
           >
             {checkoutLoading ? "Weiter zu Stripe…" : "Jetzt sicher mit Stripe zahlen"}
           </button>
@@ -205,13 +205,13 @@ export function BirthChartVollreportUpsell({
               <span aria-hidden className="text-base">{item.icon}</span>
               <div>
                 <p className="font-semibold leading-tight">{item.label}</p>
-                <p className="text-black/55 leading-tight dark:text-white/55">{item.sub}</p>
+                <p className="text-black/65 leading-tight dark:text-white/55">{item.sub}</p>
               </div>
             </div>
           ))}
         </div>
 
-        <p className="mt-4 text-xs leading-relaxed text-black/55 dark:text-white/55">
+        <p className="mt-4 text-xs leading-relaxed text-black/65 dark:text-white/55">
           <strong className="font-medium">Sicher zahlen:</strong> Wir nutzen
           Stripe für die Zahlungs­abwicklung — deine Karten- oder
           Kontodaten sehen wir nie. Deine Geburtsdaten werden ausschließlich

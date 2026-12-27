@@ -124,7 +124,7 @@ export default function AstrologieBeziehungstippsPage() {
           <li>• Du setzt konkrete Schritte um statt nur weiter zu grübeln.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/beziehung" className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600">
+          <Link href="/beziehung" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
             Kostenloses Beziehungs-PDF
           </Link>
           <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10">
@@ -154,7 +154,7 @@ export default function AstrologieBeziehungstippsPage() {
                   {tipp.title}
                 </h3>
               </div>
-              <p className="mt-1 pl-7 text-xs font-medium uppercase tracking-[0.14em] text-black/45 dark:text-white/45">
+              <p className="mt-1 pl-7 text-xs font-medium uppercase tracking-[0.14em] text-black/65 dark:text-white/45">
                 {tipp.astro}
               </p>
               <p className="mt-3 pl-7 text-sm leading-6 text-black/75 dark:text-white/75">

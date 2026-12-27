@@ -96,9 +96,9 @@ export default function BlogPage() {
         ))}
       </div>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.14] via-white to-sky-500/[0.14] p-6 shadow-sm sm:p-8 dark:border-violet-400/25 dark:from-violet-500/20 dark:via-white/[0.04] dark:to-sky-500/15">
+      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.14] via-white to-amber-500/[0.14] p-6 shadow-sm sm:p-8 dark:border-violet-400/25 dark:from-violet-500/20 dark:via-white/[0.04] dark:to-amber-500/15">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-800 dark:text-violet-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
             Nächster Schritt
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -111,7 +111,7 @@ export default function BlogPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
               href="/freebie-auswahl"
-              className="group inline-flex h-12 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-600 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="group inline-flex h-12 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition hover:-translate-y-0.5 hover:bg-gold-bright"
             >
               Kostenlos mit Guides starten
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">

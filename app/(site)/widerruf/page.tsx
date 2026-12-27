@@ -118,7 +118,7 @@ export default function WiderrufPage() {
         </p>
       </div>
 
-      <p className="mt-8 text-xs text-black/50 dark:text-white/50">
+      <p className="mt-8 text-xs text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME}
       </p>
     </LegalPageShell>

@@ -39,12 +39,12 @@ export function LandingHeroCtas() {
         <a
           href="#daten-eingeben"
           onClick={onPrimary}
-          className="inline-flex h-12 items-center justify-center rounded-full bg-violet-700 px-6 text-sm font-semibold text-white transition hover:bg-violet-600"
+          className="inline-flex h-12 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
         >
           Jetzt kostenloses Profil starten
         </a>
       </div>
-      <p className="mt-3 text-xs text-black/55 dark:text-white/55">
+      <p className="mt-3 text-xs text-black/65 dark:text-white/55">
         Kostenlos & ohne E-Mail · Direkt zum vollständigen Profil
       </p>
     </>

@@ -179,7 +179,7 @@ export function GeburtshoroskopLandingFunnel() {
         id="daten-eingeben"
         className="overflow-hidden scroll-mt-24 rounded-3xl border border-black/5 bg-white/70 p-6 ring-1 ring-violet-500/0 transition focus-within:ring-violet-500/40 dark:border-white/10 dark:bg-white/5"
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
           Schritt 01
         </p>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
@@ -241,7 +241,7 @@ export function GeburtshoroskopLandingFunnel() {
             <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
           ) : null}
           {place ? (
-            <div className="mt-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}
@@ -270,7 +270,7 @@ export function GeburtshoroskopLandingFunnel() {
           type="button"
           disabled={!canCalculate || calcLoading}
           onClick={() => void calculate()}
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-violet-700 px-6 text-sm font-semibold text-white transition hover:bg-violet-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60"
         >
           {calcLoading ? "Berechne..." : "Profil jetzt öffnen"}
         </button>
@@ -302,7 +302,7 @@ export function GeburtshoroskopLandingFunnel() {
                   key={label}
                   className="rounded-2xl border border-black/10 bg-black/[0.02] px-4 py-3 dark:border-white/15 dark:bg-white/5"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/50 dark:text-white/50">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/65 dark:text-white/50">
                     {label}
                   </p>
                   <p className="mt-1 text-lg font-semibold">{value}</p>
@@ -316,7 +316,7 @@ export function GeburtshoroskopLandingFunnel() {
             </p>
             <Link
               href="/tools/birth-chart/profile#vollreport"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-emerald-600 px-6 text-sm font-semibold text-white transition hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
             >
               Vollständiges Profil kostenlos öffnen
             </Link>

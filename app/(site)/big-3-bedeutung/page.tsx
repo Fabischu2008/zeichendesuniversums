@@ -94,7 +94,7 @@ export default function Big3BedeutungPage() {
           <li>• Du kannst Kommunikation und Auftreten gezielter steuern.</li>
         </ul>
         <div className="mt-6">
-          <Link href="/tools/birth-chart" className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600">
+          <Link href="/tools/birth-chart" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
             Big 3 jetzt kostenlos berechnen
           </Link>
         </div>

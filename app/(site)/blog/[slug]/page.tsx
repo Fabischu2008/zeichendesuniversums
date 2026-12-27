@@ -27,15 +27,15 @@ const DEFAULT_POST_FOOTER_CTA: PostFooterCta = {
 
 const HERO_GRADIENT: Record<PostAccent, string> = {
   violet:
-    "from-violet-600/25 via-sky-500/15 to-transparent dark:from-violet-500/30 dark:via-sky-500/20",
-  rose: "from-rose-500/25 via-fuchsia-500/10 to-transparent dark:from-rose-500/25 dark:via-fuchsia-500/15",
+    "from-violet-600/25 via-amber-500/15 to-transparent dark:from-violet-500/30 dark:via-amber-500/20",
+  rose: "from-rose-500/25 via-violet-500/10 to-transparent dark:from-rose-500/25 dark:via-violet-500/15",
   amber:
     "from-amber-500/30 via-orange-400/10 to-transparent dark:from-amber-500/25 dark:via-orange-400/15",
 };
 
 const ACCENT_BAR: Record<PostAccent, string> = {
-  violet: "from-violet-500 to-sky-500",
-  rose: "from-rose-500 to-fuchsia-500",
+  violet: "from-violet-500 to-amber-400",
+  rose: "from-rose-500 to-violet-500",
   amber: "from-amber-500 to-orange-400",
 };
 
@@ -129,7 +129,7 @@ export default async function BlogPostPage({
 
       <header className="relative isolate overflow-hidden rounded-[1.75rem] border border-black/10 shadow-sm dark:border-white/10">
         {post.coverImage ? (
-          <div className="relative min-h-[260px] w-full sm:min-h-[300px]">
+          <div className="relative w-full">
             <Image
               src={post.coverImage}
               alt={post.coverAlt ?? post.title}
@@ -146,7 +146,7 @@ export default async function BlogPostPage({
               className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/20"
               aria-hidden
             />
-            <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-10">
+            <div className="relative flex min-h-[260px] flex-col justify-end p-6 pt-16 sm:min-h-[300px] sm:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/85">
                 Artikel
               </p>
@@ -174,7 +174,7 @@ export default async function BlogPostPage({
               className={`h-2 w-20 rounded-full bg-gradient-to-r ${ACCENT_BAR[accent]}`}
               aria-hidden
             />
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-black/50 dark:text-white/50">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-black/65 dark:text-white/50">
               Artikel
             </p>
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -198,7 +198,7 @@ export default async function BlogPostPage({
       </header>
 
       {post.publishedAt ? (
-        <p className="text-sm text-black/55 dark:text-white/55">
+        <p className="text-sm text-black/65 dark:text-white/55">
           Veröffentlicht am{" "}
           <time dateTime={post.publishedAt}>
             {formatPostDate(post.publishedAt)}

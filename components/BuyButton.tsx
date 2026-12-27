@@ -54,7 +54,7 @@ export function BuyButton({
         type="button"
         onClick={onClick}
         disabled={loading}
-        className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-black px-5 text-sm font-medium text-white hover:bg-black/90 disabled:opacity-60 dark:bg-white dark:text-black dark:hover:bg-white/90"
+        className="inline-flex h-12 w-full items-center justify-center rounded-2xl bg-gold px-5 text-sm font-medium text-night hover:bg-gold-bright disabled:opacity-60"
       >
         {loading ? "Weiter zu Stripe…" : label}
       </button>

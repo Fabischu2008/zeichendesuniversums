@@ -148,7 +148,7 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
               x2={p1.x}
               y2={p1.y}
               stroke="currentColor"
-              className="text-black/55 dark:text-white/60"
+              className="text-black/65 dark:text-white/60"
               strokeWidth="1.8"
             />
             <text

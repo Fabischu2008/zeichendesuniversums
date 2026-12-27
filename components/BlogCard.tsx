@@ -41,7 +41,7 @@ export function BlogCard({ post }: { post: Post }) {
         {post.publishedAt ? (
           <time
             dateTime={post.publishedAt}
-            className="mb-2 text-xs font-medium text-black/50 dark:text-white/50"
+            className="mb-2 text-xs font-medium text-black/65 dark:text-white/50"
           >
             {formatPostDate(post.publishedAt)}
           </time>

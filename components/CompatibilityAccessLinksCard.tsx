@@ -100,7 +100,7 @@ export function CompatibilityAccessLinksCard({
             key={e.key}
             className="rounded-2xl border border-black/10 bg-white/85 p-3 dark:border-white/15 dark:bg-black/20"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+            <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
               {e.title}
             </p>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row">
@@ -123,10 +123,10 @@ export function CompatibilityAccessLinksCard({
       </div>
 
       <form onSubmit={sendByEmail} className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">
+        <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
           Optional: Paaranalyse-Link per E-Mail senden
         </p>
-        <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+        <p className="mt-1 text-xs text-black/65 dark:text-white/55">
           Du kannst den Versand beliebig oft wiederholen, z. B. separat an Person A
           und Person B.
         </p>
@@ -142,7 +142,7 @@ export function CompatibilityAccessLinksCard({
           <button
             type="submit"
             disabled={sending || !email.trim()}
-            className="inline-flex h-11 items-center justify-center rounded-xl bg-black px-5 text-sm font-medium text-white hover:bg-black/90 disabled:opacity-50 dark:bg-white dark:text-black"
+            className="inline-flex h-11 items-center justify-center rounded-xl bg-gold px-5 text-sm font-medium text-night hover:bg-gold-bright disabled:opacity-50"
           >
             {sending ? "Senden…" : "Link per E-Mail senden"}
           </button>

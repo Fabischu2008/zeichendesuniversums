@@ -161,7 +161,7 @@ function ExplainCard({
 function DetailItem({ label, value, text }: { label: string; value: string; text: string }) {
   return (
     <div className="rounded-2xl border border-black/5 bg-white px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-700">{label}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-ink">{label}</p>
       <p className="mt-1 text-sm font-semibold">{value}</p>
       <p className="mt-1 text-sm leading-6 text-black/65">{text}</p>
     </div>
@@ -218,7 +218,7 @@ function ResultView({
         <p className={eyebrow}>Dein Typ</p>
         <h2 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{typeLabel}</h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-black/75">{TYPE_COPY[type].hero}</p>
-        <p className="mt-4 text-sm text-black/55">
+        <p className="mt-4 text-sm text-black/65">
           {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr Ortszeit · {placeLabel}
         </p>
       </section>
@@ -302,7 +302,7 @@ function ResultView({
         <div className="mt-5 overflow-x-auto">
           <table className="w-full min-w-[18rem] border-separate border-spacing-0 text-left text-sm">
             <thead>
-              <tr className="text-xs uppercase tracking-[0.14em] text-black/50">
+              <tr className="text-xs uppercase tracking-[0.14em] text-black/65">
                 <th className="border-b border-black/10 px-3 py-2 font-semibold">Planet</th>
                 <th className="border-b border-black/10 px-3 py-2 font-semibold text-violet-700">
                   Persönlichkeit
@@ -575,7 +575,7 @@ export default function HumanDesignToolPage() {
           ) : null}
 
           {place ? (
-            <div className="mt-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-900 dark:text-emerald-200">
+            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-3 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}

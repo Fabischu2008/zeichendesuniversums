@@ -69,7 +69,7 @@ export default function GeburtshoroskopLandingPage() {
           aria-hidden
           className="pointer-events-none absolute left-1/2 top-[-55px] h-[360px] w-[360px] -translate-x-1/2 rounded-full border border-violet-200/15 dark:border-violet-300/10 animate-[spin_90s_linear_infinite]"
         />
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
           Persönliches Geburtshoroskop
         </p>
         <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">

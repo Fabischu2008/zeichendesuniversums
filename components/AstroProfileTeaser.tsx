@@ -25,9 +25,9 @@ export function AstroProfileTeaser({
   return (
     <div className="space-y-6">
       <section
-        className={`rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-sky-500/10 to-amber-500/10 ${pad} dark:border-white/10`}
+        className={`rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-amber-500/10 ${pad} dark:border-white/10`}
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-black/50 dark:text-white/50">
+        <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
           Astro-Archetyp · Vorschau
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -36,7 +36,7 @@ export function AstroProfileTeaser({
         <p className="mt-2 text-sm text-black/75 dark:text-white/75">
           {profile.archetype.subtitle}
         </p>
-        <p className="mt-4 text-xs text-black/50 dark:text-white/50">
+        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
           {profile.meta.model}
         </p>
       </section>
@@ -67,7 +67,7 @@ export function AstroProfileTeaser({
         <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link
             href={checkoutHref}
-            className="inline-flex h-12 min-w-[200px] flex-1 items-center justify-center rounded-full bg-black px-6 text-sm font-semibold text-white transition hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90"
+            className="inline-flex h-12 min-w-[200px] flex-1 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
           >
             Jetzt zahlen &amp; freischalten
           </Link>

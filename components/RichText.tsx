@@ -4,10 +4,10 @@ import type { PostAccent } from "@/lib/cms";
 
 const ACCENT_H2: Record<PostAccent, string> = {
   violet:
-    "border-violet-500/80 text-violet-950 dark:border-violet-400/70 dark:text-violet-50",
-  rose: "border-rose-400/90 text-rose-950 dark:border-rose-400/60 dark:text-rose-50",
+    "border-violet-500/80 text-foreground dark:border-violet-400/70 dark:text-violet-50",
+  rose: "border-rose-400/90 text-foreground dark:border-rose-400/60 dark:text-rose-50",
   amber:
-    "border-amber-500/85 text-amber-950 dark:border-amber-400/65 dark:text-amber-50",
+    "border-amber-500/85 text-foreground dark:border-amber-400/65 dark:text-amber-50",
 };
 
 const ACCENT_H3: Record<PostAccent, string> = {
@@ -34,6 +34,20 @@ type RichTextProps = {
 const INLINE_LINK_CLASS =
   "font-medium text-violet-800 underline decoration-violet-400/50 underline-offset-[3px] transition hover:decoration-violet-700 dark:text-violet-200 dark:decoration-violet-400/40 dark:hover:decoration-violet-200";
 
+/** `**fett**` innerhalb eines Textstücks. */
+function renderBold(text: string, keyPrefix: string): ReactNode {
+  if (!text.includes("**")) return text;
+  return text.split(/\*\*([^*]+)\*\*/g).map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={`${keyPrefix}-b-${i}`} className="font-semibold">
+        {part}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Inline-Markdown `[Label](/pfad)` oder `[Label](https://…)` in Fließtext und Listen. */
 function renderInlineMarkdown(text: string, keyPrefix: string) {
   const out: ReactNode[] = [];
@@ -43,7 +57,7 @@ function renderInlineMarkdown(text: string, keyPrefix: string) {
     const idx = m.index ?? 0;
     if (idx > last) {
       out.push(
-        <Fragment key={`${keyPrefix}-s-${i++}`}>{text.slice(last, idx)}</Fragment>,
+        <Fragment key={`${keyPrefix}-s-${i++}`}>{renderBold(text.slice(last, idx), `${keyPrefix}-${i}`)}</Fragment>,
       );
     }
     const label = m[1];
@@ -76,9 +90,9 @@ function renderInlineMarkdown(text: string, keyPrefix: string) {
     last = idx + m[0].length;
   }
   if (last < text.length) {
-    out.push(<Fragment key={`${keyPrefix}-e-${i++}`}>{text.slice(last)}</Fragment>);
+    out.push(<Fragment key={`${keyPrefix}-e-${i++}`}>{renderBold(text.slice(last), `${keyPrefix}-${i}`)}</Fragment>);
   }
-  return out.length === 0 ? text : out;
+  return out;
 }
 
 export function RichText({

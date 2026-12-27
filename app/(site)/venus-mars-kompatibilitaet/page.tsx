@@ -115,7 +115,7 @@ export default function VenusMarsKompatibilitaetPage() {
           <li>• Du bekommst konkrete Hebel für mehr Nähe, Klarheit und Stabilität.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600">
+          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
             Venus-Mars im Vergleich sehen
           </Link>
           <Link href="/buch" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10">
