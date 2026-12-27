@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { get, list } from "@vercel/blob";
+import { BlobNotFoundError, get, head, list } from "@vercel/blob";
 
 /** Liegt außerhalb von /public – nur über den signierten Download-Link erreichbar. */
 export const BOOK_BALANCE_RELATIVE_PATH =
@@ -24,6 +24,8 @@ function blobConfigured(): boolean {
   );
 }
 
+const BOOK_BLOB_PATHNAME = "sternzeichen-in-balance.pdf";
+
 let knownBlobPathname: string | null = null;
 
 /**
@@ -33,6 +35,18 @@ let knownBlobPathname: string | null = null;
 async function findBookInBlob(): Promise<string | null> {
   if (!blobConfigured()) return null;
   if (knownBlobPathname) return knownBlobPathname;
+  // Üblicher Name zuerst: `head` zählt bei Vercel als günstige Abfrage, `list` nicht.
+  try {
+    const found = await head(BOOK_BLOB_PATHNAME, {
+      abortSignal: AbortSignal.timeout(8000),
+    });
+    if (found.size > 0) {
+      knownBlobPathname = found.pathname;
+      return knownBlobPathname;
+    }
+  } catch (e) {
+    if (!(e instanceof BlobNotFoundError)) console.error("[book-file] blob head", e);
+  }
   try {
     const { blobs } = await list({
       limit: 1000,
