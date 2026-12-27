@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SalesLanding } from "@/components/sales/SalesLanding";
 import { JsonLd } from "@/components/JsonLd";
-import { PRICE_BOOK_BALANCE, PRICE_BOOK_BALANCE_CALL } from "@/lib/cms";
+import { PRICE_BOOK_BALANCE } from "@/lib/cms";
 import {
   SITE_NAME,
   SOCIAL_PREVIEW_IMAGE,
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     absolute: "Dein Sternzeichen in Balance · Zeichen des Universums",
   },
   description:
-    "76 Seiten Bewusstseins-Buch für alle 12 Sternzeichen: Zeichen, Gegenpol und kosmischer Kalender 2027. Digital 22,22 € – oder mit persönlichem Call 77,77 €.",
+    "76 Seiten Bewusstseins-Buch für alle 12 Sternzeichen: Zeichen, Gegenpol und kosmischer Kalender 2027. Digital für 11,11 €.",
   keywords: [
     "Dein Sternzeichen in Balance",
     "Sternzeichen Buch",
@@ -69,14 +69,6 @@ const productLd = {
       "@type": "Offer",
       name: "Digitales Buch",
       price: PRICE_BOOK_BALANCE,
-      priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(BOOK_LANDING_PATH),
-    },
-    {
-      "@type": "Offer",
-      name: "Buch + Perspektivenwechsel",
-      price: PRICE_BOOK_BALANCE_CALL,
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
       url: absoluteUrl(BOOK_LANDING_PATH),

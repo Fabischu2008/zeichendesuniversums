@@ -11,8 +11,6 @@ import {
   BOOK_CHECKOUT_HREF,
   BOOK_PREVIEWS,
   BOOK_PRICE,
-  CALL_CHECKOUT_HREF,
-  CALL_PRICE,
   SALES_FAQS,
   SALES_SIGNS,
   SIGN_OPPOSITE,
@@ -75,7 +73,7 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
         secondaryCta={{ label: "Einen Blick hineinwerfen", href: "#blick" }}
         imageSrc="/images/hero-cosmic-eye.png"
         imageAlt="Kosmischer Hintergrund"
-        note={`76 Seiten, digital direkt nach der Zahlung · kein gedrucktes Buch · auch mit persönlichem Call für ${eur(CALL_PRICE)}`}
+        note="76 Seiten, digital direkt nach der Zahlung · einmal zahlen, kein Abo · kein gedrucktes Buch"
       />
 
       <section id="zeichen" className={sectionCard}>
@@ -341,40 +339,6 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
       </section>
 
       <section className={sectionCard}>
-        <p className={eyebrow}>Persönlicher Call · 20–30 Minuten</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Dein Perspektivenwechsel
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Du bringst eine Situation mit, die dich gerade beschäftigt. Gemeinsam
-          schauen wir sie aus der dritten Perspektive an. Der Call ist eine
-          Reflexion, kein zugesichertes Ergebnis und keine Beratung.
-        </p>
-        <ol className="mt-6 grid gap-4 md:grid-cols-2">
-          {[
-            ["1", "Was ist wirklich passiert?", "Tatsachen trennen von der Geschichte, die du dir erzählst."],
-            ["2", "Dein Zeichen und dein Gegenpol", "Welches Muster ist aktiv – und welche Qualität fehlt dir jetzt?"],
-            ["3", "Der Blick aus dem Bewusstsein", "Aus dem stillen Beobachter wird sichtbar, was die Situation zeigen kann."],
-            ["4", "Ein möglicher nächster Schritt", "Zum Schluss hältst du fest, was du als Nächstes tun kannst."],
-          ].map(([n, title, body]) => (
-            <li key={n} className={card}>
-              <p className="text-sm font-semibold text-violet-800">{n}</p>
-              <p className="mt-1 font-semibold">{title}</p>
-              <p className="mt-2 text-sm leading-6 text-black/70">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6">
-          <Link href={CALL_CHECKOUT_HREF} className={btnPrimary}>
-            Perspektivenwechsel sichern · {eur(CALL_PRICE)}
-          </Link>
-          <p className="mt-3 text-sm text-black/70">
-            Das Buch ist im Bundle bereits enthalten.
-          </p>
-        </div>
-      </section>
-
-      <section className={sectionCard}>
         <p className={eyebrow}>Wer hinter Zeichen des Universums steht</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
           Hallo, ich bin Dominik.
@@ -392,22 +356,21 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
       </section>
 
       <section id="angebot" className={sectionCard}>
-        <p className={eyebrow}>Wähle dein Zeichen</p>
+        <p className={eyebrow}>Dein Buch</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          22,22 € und 77,77 € – Zufall?
+          {eur(BOOK_PRICE)}. Nicht ganz zufällig.
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Viele sehen in doppelten Zahlen ein Zeichen: die 22 für Gleichgewicht,
-          die 77 für innere Erkenntnis. Für ein Buch über Balance und ein
-          Gespräch über neue Sichtweisen gibt es keine passenderen Preise. Die
-          Zahlen sind die Endpreise, kein zugesichertes Ergebnis.
+          Viele halten kurz inne, wenn sie 11:11 auf der Uhr sehen. Genau dafür
+          ist dieses Buch da: für einen Moment, der nur dir gehört. Weniger als
+          einen Euro pro Monat kostet es dich 2027.
         </p>
         <p className="mt-3 text-sm font-medium text-violet-800">
           Guter Start: 7. Januar 2027 · erster Neumond des Jahres.
         </p>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
-          <article className={card}>
+        <div className="mx-auto mt-8 max-w-xl">
+          <article className="rounded-2xl border border-violet-500/30 bg-violet-500/10 p-5 sm:p-7">
             <p className={eyebrow}>Das Buch</p>
             <h3 className="mt-2 text-2xl font-semibold">Dein Sternzeichen in Balance</h3>
             <p className="mt-2 text-3xl font-semibold text-violet-800">{eur(BOOK_PRICE)}</p>
@@ -429,36 +392,12 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
               selbst. Kein Versand eines gedruckten Buchs.
             </p>
           </article>
-
-          <article className="rounded-2xl border border-violet-500/30 bg-violet-500/10 p-5">
-            <p className={eyebrow}>Das vollständige Zeichen</p>
-            <h3 className="mt-2 text-2xl font-semibold">Buch + Perspektivenwechsel</h3>
-            <p className="mt-2 text-3xl font-semibold text-violet-800">{eur(CALL_PRICE)}</p>
-            <p className="mt-1 text-xs text-black/60">
-              Ein Endpreis. Das digitale Buch ist enthalten. Keine Umsatzsteuer
-              (§ 19 UStG).
-            </p>
-            <ul className="mt-6 space-y-2 text-sm leading-6 text-black/75">
-              <li>• Das komplette Buch</li>
-              <li>• Persönlicher Call, 20–30 Minuten</li>
-              <li>• Deine Situation aus der dritten Perspektive</li>
-              <li>• Zeichen und Gegenpol, auf dich angewendet</li>
-              <li>• Ein möglicher nächster Schritt, ohne Ergebnisgarantie</li>
-            </ul>
-            <Link href={CALL_CHECKOUT_HREF} className={`${btnPrimary} mt-8 w-full`}>
-              Bundle wählen · {eur(CALL_PRICE)}
-            </Link>
-            <p className="mt-3 text-xs leading-5 text-black/60">
-              Nach der Zahlung wählst du den Termin auf der Bestätigungsseite.
-              20–30 Minuten.
-            </p>
-          </article>
         </div>
 
         <div className="mx-auto mt-8 max-w-3xl space-y-3 text-sm leading-6 text-black/70">
           <p>
-            22,22 € und 77,77 € sind Endpreise. Als Kleinunternehmer im Sinne
-            von § 19 UStG wird keine Umsatzsteuer ausgewiesen.
+            {eur(BOOK_PRICE)} ist der Endpreis. Als Kleinunternehmer im Sinne von
+            § 19 UStG wird keine Umsatzsteuer ausgewiesen.
           </p>
           <p>
             Das Buch ist ein digitales PDF mit 76 Seiten. Nach vollständiger
@@ -468,30 +407,23 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
             eigenen Gebrauch und nicht zur Weitergabe bestimmt.
           </p>
           <p>
-            Der Perspektivenwechsel ist ein Gespräch von 20–30 Minuten zu einer
-            Situation, die du mitbringst. Den Termin wählst du nach der Zahlung
-            über den Link auf der Bestätigungsseite. Das Buch ist im Endpreis
-            von {eur(CALL_PRICE)} enthalten.
-          </p>
-          <p>
             Verbraucher haben ein 14-tägiges Widerrufsrecht. Im Checkout
             stimmst du ausdrücklich zu, dass wir den digitalen Inhalt vor
             Ablauf der Frist bereitstellen, und nimmst zur Kenntnis, dass dein
-            Widerrufsrecht für diesen digitalen Inhalt damit erlischt. Für den
-            Call gilt dieselbe{" "}
+            Widerrufsrecht für diesen digitalen Inhalt damit erlischt.
+            Einzelheiten stehen in der{" "}
             <Link href="/widerruf" className={inlineLink}>
               Widerrufsbelehrung
-            </Link>
-            , ohne dass diese Zustimmung ein Erlöschen für den Call behauptet.
-            Einzelheiten auch in § 6 der{" "}
+            </Link>{" "}
+            und in § 6 der{" "}
             <Link href="/agb" className={inlineLink}>
               AGB
             </Link>
             .
           </p>
           <p>
-            Buch und Call sind Reflexion. Sie ersetzen keine medizinische oder
-            psychotherapeutische Beratung. In einer akuten Krise wende dich an
+            Das Buch dient der Selbstreflexion. Es ersetzt keine medizinische
+            oder psychotherapeutische Beratung. In einer akuten Krise wende dich an
             eine Ärztin, einen Arzt oder eine Beratungsstelle.
           </p>
           <p>
@@ -529,12 +461,16 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
           … dann war das vielleicht dein Zeichen.
         </h2>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href={CALL_CHECKOUT_HREF} className={btnPrimary}>
-            Buch + Call · {eur(CALL_PRICE)}
+          <Link href={BOOK_CHECKOUT_HREF} className={btnPrimary}>
+            {bookCta} · {eur(BOOK_PRICE)}
           </Link>
-          <Link href={BOOK_CHECKOUT_HREF} className={btnSecondary}>
-            Nur das Buch · {eur(BOOK_PRICE)}
-          </Link>
+          <a
+            href="/downloads/Leseprobe-Dein-Sternzeichen-in-Balance.pdf"
+            download
+            className={btnSecondary}
+          >
+            Erst die Leseprobe
+          </a>
         </div>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-black/70">
           Es gelten die <Link href="/agb" className={inlineLink}>AGB</Link>.

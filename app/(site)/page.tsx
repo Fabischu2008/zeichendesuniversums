@@ -16,7 +16,6 @@ import {
   BOOK_CHECKOUT_HREF,
   BOOK_LANDING_PATH,
   BOOK_PRICE,
-  CALL_PRICE,
 } from "@/lib/sales-book";
 import { absoluteUrl } from "@/lib/site";
 import { btnPrimary, btnSecondary, eyebrow } from "@/lib/ui";
@@ -235,11 +234,10 @@ export default function HomePage() {
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-black/75 sm:text-base">
               Dein Begleiter durch 2027: 76 Seiten zu deinem Zeichen, deinem
-              Gegenpol und allen Mondterminen des Jahres. Digital sofort lesbar,
-              auf Wunsch mit persönlichem Call.
+              Gegenpol und allen Mondterminen des Jahres. Digital sofort lesbar.
             </p>
             <p className="mt-4 text-sm font-medium text-violet-800">
-              Digital {eur(BOOK_PRICE)} · mit Call {eur(CALL_PRICE)}
+              {eur(BOOK_PRICE)} · einmal zahlen, kein Abo
             </p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
