@@ -1,10 +1,11 @@
 /**
- * Frühere Angebote ohne Katalogeintrag.
+ * Frühere Angebote, die nicht mehr verkauft werden.
  * Checkout lehnt die IDs ab, statt abzustürzen oder sie als unbekannt zu behandeln.
  */
 const DISCONTINUED_PRODUCT_IDS = new Set([
   "p_reading_tarot_60",
   "p_reading_relationship",
+  "p_book_balance_call",
 ]);
 
 export const DISCONTINUED_OFFER_MESSAGE =

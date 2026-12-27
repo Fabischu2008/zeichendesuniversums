@@ -32,6 +32,12 @@ export default function FreebieDownloadPage() {
             PDF herunterladen
           </a>
           <Link
+            href="/2027"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-violet-700 px-6 text-sm font-semibold text-white hover:bg-violet-600"
+          >
+            Mein Wort für 2027 ansehen
+          </Link>
+          <Link
             href="/tools"
             className="inline-flex h-12 w-full items-center justify-center rounded-full border border-violet-500/30 bg-violet-500/10 px-6 text-sm font-semibold text-violet-900 hover:bg-violet-500/15 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100 dark:hover:bg-violet-500/20"
           >

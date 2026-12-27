@@ -1,9 +1,7 @@
 import {
   checkoutHrefForProduct,
   PRICE_BOOK_BALANCE,
-  PRICE_BOOK_BALANCE_CALL,
   PRODUCT_ID_BOOK_BALANCE,
-  PRODUCT_ID_BOOK_BALANCE_CALL,
 } from "@/lib/cms";
 import {
   ZODIAC_SIGNS,
@@ -14,12 +12,8 @@ import {
 export { BOOK_LANDING_PATH } from "@/lib/site";
 
 export const BOOK_CHECKOUT_HREF = checkoutHrefForProduct(PRODUCT_ID_BOOK_BALANCE);
-export const CALL_CHECKOUT_HREF = checkoutHrefForProduct(
-  PRODUCT_ID_BOOK_BALANCE_CALL,
-);
 
 export const BOOK_PRICE = PRICE_BOOK_BALANCE;
-export const CALL_PRICE = PRICE_BOOK_BALANCE_CALL;
 
 export const SIGN_WINDOW: Record<ZodiacSign, string> = {
   Widder: "21.3. – 20.4.",
@@ -93,28 +87,23 @@ export const SALES_FAQS = [
       "Nach vollständiger Zahlung als PDF auf der Bestätigungsseite. Dort speicherst du die Datei; an die Checkout-E-Mail geht sie nur, wenn du den Button dafür nutzt. Ein gedrucktes Exemplar versenden wir nicht. Bei manchen Zahlarten, etwa SEPA, steht der Download erst, wenn die Zahlung bestätigt ist. Die Datei ist für deinen eigenen Gebrauch.",
   },
   {
-    question: "Sind 22,22 € und 77,77 € Endpreise?",
+    question: "Ist der Preis ein Endpreis?",
     answer:
-      "Ja. Die auf der Website angegebenen Preise sind Endpreise. Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer ausgewiesen.",
-  },
-  {
-    question: "Wie läuft der Perspektivenwechsel ab?",
-    answer:
-      "Nach vollständiger Zahlung wählst du auf der Bestätigungsseite einen Termin. 20 bis 30 Minuten, eine konkrete Situation, die dich gerade beschäftigt. Das digitale Buch ist im Preis von 77,77 € enthalten und muss vorher nicht gelesen sein. Der Call ist eine Reflexion, kein zugesichertes Ergebnis.",
+      "Ja, es kommt nichts dazu. Du zahlst einmal, es gibt kein Abo. Als Kleinunternehmer im Sinne von § 19 UStG wird keine Umsatzsteuer ausgewiesen.",
   },
   {
     question: "Kann ich widerrufen?",
     answer:
-      "Verbraucher haben ein 14-tägiges Widerrufsrecht. Im Checkout stimmst du zu, dass der digitale Inhalt sofort bereitgestellt wird, und nimmst zur Kenntnis, dass das Widerrufsrecht für diesen Inhalt damit erlischt. Für den Call behauptet diese Zustimmung kein Erlöschen. Einzelheiten stehen in der Widerrufsbelehrung und in § 6 der AGB.",
+      "Verbraucher haben ein 14-tägiges Widerrufsrecht. Im Checkout stimmst du zu, dass der digitale Inhalt sofort bereitgestellt wird, und nimmst zur Kenntnis, dass das Widerrufsrecht für diesen Inhalt damit erlischt. Einzelheiten stehen in der Widerrufsbelehrung und in § 6 der AGB.",
   },
   {
     question: "Wann fange ich am besten an?",
     answer:
-      "Jederzeit. Wer früh startet, beginnt mit dem Übergang ab dem Neumond am 9. Dezember 2026 und setzt am 7. Januar 2027 die Jahresabsicht.",
+      "Jederzeit. Ein schöner Moment ist der erste Neumond des Jahres am 7. Januar 2027. An ihm setzt du deine Absicht für das Jahr.",
   },
   {
     question: "Ersetzt das eine Therapie oder Beratung?",
     answer:
-      "Nein. Buch und Call sind Reflexion und ersetzen keine medizinische oder psychotherapeutische Begleitung. In einer akuten Krise wende dich an eine Ärztin, einen Arzt oder eine Beratungsstelle.",
+      "Nein. Das Buch dient der Selbstreflexion und ersetzt keine medizinische oder psychotherapeutische Begleitung. In einer akuten Krise wende dich an eine Ärztin, einen Arzt oder eine Beratungsstelle.",
   },
 ] as const;

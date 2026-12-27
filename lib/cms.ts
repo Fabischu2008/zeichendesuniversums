@@ -60,7 +60,8 @@ export const PRICE_READING_PROFILE_30 = 55.55;
 export const PRODUCT_ID_COACHING_EINFLUSS = "p_coaching_einfluss" as const;
 export const PRICE_COACHING_EINFLUSS = 2500;
 export const PRODUCT_ID_BOOK_BALANCE = "p_book_balance" as const;
-export const PRICE_BOOK_BALANCE = 22.22;
+export const PRICE_BOOK_BALANCE = 11.11;
+/** Wird nicht mehr verkauft (siehe discontinued-offers). Bleibt für Käufe von früher. */
 export const PRODUCT_ID_BOOK_BALANCE_CALL = "p_book_balance_call" as const;
 export const PRICE_BOOK_BALANCE_CALL = 77.77;
 

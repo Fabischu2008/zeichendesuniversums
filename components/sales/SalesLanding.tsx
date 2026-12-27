@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
 import { Hero } from "@/components/Hero";
 import type { ZodiacSign } from "@/lib/astro/signs";
 import { LEGAL_PROVIDER } from "@/lib/legal";
@@ -10,8 +11,6 @@ import {
   BOOK_CHECKOUT_HREF,
   BOOK_PREVIEWS,
   BOOK_PRICE,
-  CALL_CHECKOUT_HREF,
-  CALL_PRICE,
   SALES_FAQS,
   SALES_SIGNS,
   SIGN_OPPOSITE,
@@ -25,6 +24,7 @@ import {
   inlineLink,
   sectionCard,
 } from "@/lib/ui";
+import { signFromSlug } from "@/lib/year-2027";
 
 function eur(n: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -35,28 +35,96 @@ function eur(n: number) {
   }).format(n);
 }
 
+/** Liest `?zeichen=loewe`, damit Links von den 2027-Seiten das Zeichen mitbringen. */
+function SalesLandingFromUrl() {
+  const sign = signFromSlug(useSearchParams().get("zeichen"));
+  return <SalesLandingContent initialSign={sign} />;
+}
+
 export function SalesLanding() {
-  const [sign, setSign] = useState<ZodiacSign | null>(null);
+  return (
+    <Suspense fallback={<SalesLandingContent initialSign={null} />}>
+      <SalesLandingFromUrl />
+    </Suspense>
+  );
+}
+
+function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }) {
+  const [sign, setSign] = useState<ZodiacSign | null>(initialSign);
   const [preview, setPreview] = useState<(typeof BOOK_PREVIEWS)[number] | null>(
     null,
   );
   const opposite = sign ? SIGN_OPPOSITE[sign] : null;
   const bookCta = useMemo(
-    () => (sign ? `Buch für ${sign} sichern` : "Das Buch für 22,22 € sichern"),
+    () => (sign ? `Buch für ${sign} sichern` : "Das Buch sichern"),
     [sign],
   );
 
   return (
     <div className="flex flex-col gap-10 sm:gap-14">
       <Hero
-        headline="Du hast um ein Zeichen gebeten. Hier ist es."
-        subline="Manchmal begegnet uns genau das, was wir gerade brauchen. Dein Sternzeichen in Balance ist das Bewusstseins-Buch, das dich in ein wacheres Jahr 2027 begleitet. Erkenne dein Zeichen. Umarme deinen Gegenpol. Entdecke das Bewusstsein, das beides sieht."
-        primaryCta={{ label: "Ja, das ist mein Zeichen", href: "#angebot" }}
+        headline={
+          initialSign
+            ? `${initialSign}, das ist dein Buch für 2027`
+            : "Dein Sternzeichen. Dein Jahr 2027. Dein Buch."
+        }
+        subline="Verstehe, wie dein Zeichen tickt, was dein Gegenpol dir zeigt und welche Tage 2027 für dich zählen. Mit allen Neu- und Vollmonden, Übungen für den Alltag und zwölf Monatsseiten."
+        primaryCta={{ label: `Zum Buch · ${eur(BOOK_PRICE)}`, href: "#angebot" }}
         secondaryCta={{ label: "Einen Blick hineinwerfen", href: "#blick" }}
         imageSrc="/images/hero-cosmic-eye.png"
         imageAlt="Kosmischer Hintergrund"
-        note={`76 Seiten als PDF, nach der Zahlung · alle 12 Sternzeichen · Mondtermine 2027. Auch mit persönlichem Call: Buch + Perspektivenwechsel · ${eur(CALL_PRICE)}`}
+        note="76 Seiten, digital direkt nach der Zahlung · einmal zahlen, kein Abo · kein gedrucktes Buch"
       />
+
+      <section id="zeichen" className={sectionCard}>
+        <p className={eyebrow}>Für welches Zeichen?</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Für alle zwölf. Und ihre Gegenpole.
+        </h2>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
+          Du brauchst nur dein Geburtsdatum. Ein Exemplar beschreibt alle zwölf
+          Zeichen. Tippe auf deins und sieh, was für dich drinsteckt.
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {SALES_SIGNS.map((item) => {
+            const active = sign === item.sign;
+            const isOpp = opposite === item.sign;
+            return (
+              <button
+                key={item.sign}
+                type="button"
+                onClick={() => setSign(item.sign)}
+                className={choiceButton(active)}
+              >
+                <p className="text-lg">
+                  {item.symbol} <span className="font-semibold">{item.sign}</span>
+                </p>
+                <p className={`mt-1 text-xs ${active ? "text-white/80" : "text-black/60"}`}>
+                  {item.window}
+                </p>
+                <p className={`mt-1 text-xs ${active ? "text-white" : "text-violet-800"}`}>
+                  ↔ {item.opposite}
+                  {isOpp && !active ? " · Gegenpol" : ""}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+        {sign ? (
+          <div className="mt-6 rounded-2xl border border-violet-500/25 bg-violet-500/10 p-5">
+            <p className="text-lg font-semibold">Das steckt für dich drin, {sign}</p>
+            <ul className="mt-3 space-y-2 text-base leading-7 text-black/75">
+              <li>• dein Profil mit Stärken und Schattenseiten</li>
+              <li>• dein Gegenpol {opposite} und was er dir zeigt</li>
+              <li>• dein Mantra und dein Alltagsexperiment</li>
+              <li>• deine Mondtermine 2027 mit Uhrzeit</li>
+            </ul>
+            <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-5`}>
+              {bookCta} · {eur(BOOK_PRICE)}
+            </Link>
+          </div>
+        ) : null}
+      </section>
 
       <section className={sectionCard}>
         <p className={`${eyebrow} text-center`}>Kennst du das?</p>
@@ -218,7 +286,7 @@ export function SalesLanding() {
       <section className={sectionCard}>
         <p className={eyebrow}>Was du so kaum findest</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Kein Horoskop. Ein Begleiter.
+          Mehr als ein Horoskop. Ein Begleiter.
         </h2>
         <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {[
@@ -236,57 +304,14 @@ export function SalesLanding() {
           ))}
         </ul>
         <p className="mt-6 text-sm leading-6 text-black/70">
-          Dieses Workbook sagt dir nicht voraus, was passieren wird. Es hilft
-          dir, wacher wahrzunehmen, was gerade passiert – und bewusster zu
-          antworten.
+          Das Buch verspricht dir kein festes Schicksal. Es zeigt dir, wann 2027
+          welche Zeitqualität ansteht, und hilft dir, sie bewusst zu nutzen.
         </p>
         <div className="mt-6">
           <Link href={BOOK_CHECKOUT_HREF} className={btnPrimary}>
             {bookCta}
           </Link>
         </div>
-      </section>
-
-      <section id="zeichen" className={sectionCard}>
-        <p className={eyebrow}>Für welches Zeichen?</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Für alle zwölf. Und ihre Gegenpole.
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Du brauchst nur dein Geburtsdatum. Ein Exemplar beschreibt alle zwölf
-          Zeichen. Die PDF ist für deinen eigenen Gebrauch.
-        </p>
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-          {SALES_SIGNS.map((item) => {
-            const active = sign === item.sign;
-            const isOpp = opposite === item.sign;
-            return (
-              <button
-                key={item.sign}
-                type="button"
-                onClick={() => setSign(item.sign)}
-                className={choiceButton(active)}
-              >
-                <p className="text-lg">
-                  {item.symbol} <span className="font-semibold">{item.sign}</span>
-                </p>
-                <p className={`mt-1 text-xs ${active ? "text-white/80" : "text-black/60"}`}>
-                  {item.window}
-                </p>
-                <p className={`mt-1 text-xs ${active ? "text-white" : "text-violet-800"}`}>
-                  ↔ {item.opposite}
-                  {isOpp && !active ? " · Gegenpol" : ""}
-                </p>
-              </button>
-            );
-          })}
-        </div>
-        {sign ? (
-          <p className="mt-6 text-sm text-violet-800">
-            {sign} und Gegenpol {opposite}. Beides steht im Buch – und der Blick,
-            der beide sieht.
-          </p>
-        ) : null}
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
@@ -303,46 +328,12 @@ export function SalesLanding() {
         <div className={card}>
           <h2 className="text-2xl font-semibold tracking-tight">Eher nicht, wenn du …</h2>
           <ul className="mt-5 space-y-2 text-sm leading-6 text-black/75">
-            <li>• konkrete Vorhersagen für dein Jahr erwartest</li>
+            <li>• feste Versprechen über deine Zukunft erwartest</li>
             <li>• eine schnelle Lösung suchst, ohne selbst hinzuschauen</li>
             <li>• dir keine 10 Minuten am Tag nehmen möchtest</li>
           </ul>
           <p className="mt-6 text-sm text-violet-800">
             Wenn du links genickt hast, weißt du die Antwort schon.
-          </p>
-        </div>
-      </section>
-
-      <section className={sectionCard}>
-        <p className={eyebrow}>Persönlicher Call · 20–30 Minuten</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          Dein Perspektivenwechsel
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Du bringst eine Situation mit, die dich gerade beschäftigt. Gemeinsam
-          schauen wir sie aus der dritten Perspektive an. Der Call ist eine
-          Reflexion, kein zugesichertes Ergebnis und keine Beratung.
-        </p>
-        <ol className="mt-6 grid gap-4 md:grid-cols-2">
-          {[
-            ["1", "Was ist wirklich passiert?", "Tatsachen trennen von der Geschichte, die du dir erzählst."],
-            ["2", "Dein Zeichen und dein Gegenpol", "Welches Muster ist aktiv – und welche Qualität fehlt dir jetzt?"],
-            ["3", "Der Blick aus dem Bewusstsein", "Aus dem stillen Beobachter wird sichtbar, was die Situation zeigen kann."],
-            ["4", "Ein möglicher nächster Schritt", "Zum Schluss hältst du fest, was du als Nächstes tun kannst."],
-          ].map(([n, title, body]) => (
-            <li key={n} className={card}>
-              <p className="text-sm font-semibold text-violet-800">{n}</p>
-              <p className="mt-1 font-semibold">{title}</p>
-              <p className="mt-2 text-sm leading-6 text-black/70">{body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-6">
-          <Link href={CALL_CHECKOUT_HREF} className={btnPrimary}>
-            Perspektivenwechsel sichern · {eur(CALL_PRICE)}
-          </Link>
-          <p className="mt-3 text-sm text-black/70">
-            Das Buch ist im Bundle bereits enthalten.
           </p>
         </div>
       </section>
@@ -365,22 +356,21 @@ export function SalesLanding() {
       </section>
 
       <section id="angebot" className={sectionCard}>
-        <p className={eyebrow}>Wähle dein Zeichen</p>
+        <p className={eyebrow}>Dein Buch</p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-          22,22 € und 77,77 € – Zufall?
+          {eur(BOOK_PRICE)}. Nicht ganz zufällig.
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-black/70 sm:text-base">
-          Viele sehen in doppelten Zahlen ein Zeichen: die 22 für Gleichgewicht,
-          die 77 für innere Erkenntnis. Für ein Buch über Balance und ein
-          Gespräch über neue Sichtweisen gibt es keine passenderen Preise. Die
-          Zahlen sind die Endpreise, kein zugesichertes Ergebnis.
+          Viele halten kurz inne, wenn sie 11:11 auf der Uhr sehen. Genau dafür
+          ist dieses Buch da: für einen Moment, der nur dir gehört. Weniger als
+          einen Euro pro Monat kostet es dich 2027.
         </p>
         <p className="mt-3 text-sm font-medium text-violet-800">
-          Bester Start: 9. Dezember 2026 · Neumond im Schützen.
+          Guter Start: 7. Januar 2027 · erster Neumond des Jahres.
         </p>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2">
-          <article className={card}>
+        <div className="mx-auto mt-8 max-w-xl">
+          <article className="rounded-2xl border border-violet-500/30 bg-violet-500/10 p-5 sm:p-7">
             <p className={eyebrow}>Das Buch</p>
             <h3 className="mt-2 text-2xl font-semibold">Dein Sternzeichen in Balance</h3>
             <p className="mt-2 text-3xl font-semibold text-violet-800">{eur(BOOK_PRICE)}</p>
@@ -402,36 +392,12 @@ export function SalesLanding() {
               selbst. Kein Versand eines gedruckten Buchs.
             </p>
           </article>
-
-          <article className="rounded-2xl border border-violet-500/30 bg-violet-500/10 p-5">
-            <p className={eyebrow}>Das vollständige Zeichen</p>
-            <h3 className="mt-2 text-2xl font-semibold">Buch + Perspektivenwechsel</h3>
-            <p className="mt-2 text-3xl font-semibold text-violet-800">{eur(CALL_PRICE)}</p>
-            <p className="mt-1 text-xs text-black/60">
-              Ein Endpreis. Das digitale Buch ist enthalten. Keine Umsatzsteuer
-              (§ 19 UStG).
-            </p>
-            <ul className="mt-6 space-y-2 text-sm leading-6 text-black/75">
-              <li>• Das komplette Buch</li>
-              <li>• Persönlicher Call, 20–30 Minuten</li>
-              <li>• Deine Situation aus der dritten Perspektive</li>
-              <li>• Zeichen und Gegenpol, auf dich angewendet</li>
-              <li>• Ein möglicher nächster Schritt, ohne Ergebnisgarantie</li>
-            </ul>
-            <Link href={CALL_CHECKOUT_HREF} className={`${btnPrimary} mt-8 w-full`}>
-              Bundle wählen · {eur(CALL_PRICE)}
-            </Link>
-            <p className="mt-3 text-xs leading-5 text-black/60">
-              Nach der Zahlung wählst du den Termin auf der Bestätigungsseite.
-              20–30 Minuten.
-            </p>
-          </article>
         </div>
 
         <div className="mx-auto mt-8 max-w-3xl space-y-3 text-sm leading-6 text-black/70">
           <p>
-            22,22 € und 77,77 € sind Endpreise. Als Kleinunternehmer im Sinne
-            von § 19 UStG wird keine Umsatzsteuer ausgewiesen.
+            {eur(BOOK_PRICE)} ist der Endpreis. Als Kleinunternehmer im Sinne von
+            § 19 UStG wird keine Umsatzsteuer ausgewiesen.
           </p>
           <p>
             Das Buch ist ein digitales PDF mit 76 Seiten. Nach vollständiger
@@ -441,30 +407,23 @@ export function SalesLanding() {
             eigenen Gebrauch und nicht zur Weitergabe bestimmt.
           </p>
           <p>
-            Der Perspektivenwechsel ist ein Gespräch von 20–30 Minuten zu einer
-            Situation, die du mitbringst. Den Termin wählst du nach der Zahlung
-            über den Link auf der Bestätigungsseite. Das Buch ist im Endpreis
-            von {eur(CALL_PRICE)} enthalten.
-          </p>
-          <p>
             Verbraucher haben ein 14-tägiges Widerrufsrecht. Im Checkout
             stimmst du ausdrücklich zu, dass wir den digitalen Inhalt vor
             Ablauf der Frist bereitstellen, und nimmst zur Kenntnis, dass dein
-            Widerrufsrecht für diesen digitalen Inhalt damit erlischt. Für den
-            Call gilt dieselbe{" "}
+            Widerrufsrecht für diesen digitalen Inhalt damit erlischt.
+            Einzelheiten stehen in der{" "}
             <Link href="/widerruf" className={inlineLink}>
               Widerrufsbelehrung
-            </Link>
-            , ohne dass diese Zustimmung ein Erlöschen für den Call behauptet.
-            Einzelheiten auch in § 6 der{" "}
+            </Link>{" "}
+            und in § 6 der{" "}
             <Link href="/agb" className={inlineLink}>
               AGB
             </Link>
             .
           </p>
           <p>
-            Buch und Call sind Reflexion. Sie ersetzen keine medizinische oder
-            psychotherapeutische Beratung. In einer akuten Krise wende dich an
+            Das Buch dient der Selbstreflexion. Es ersetzt keine medizinische
+            oder psychotherapeutische Beratung. In einer akuten Krise wende dich an
             eine Ärztin, einen Arzt oder eine Beratungsstelle.
           </p>
           <p>
@@ -502,12 +461,16 @@ export function SalesLanding() {
           … dann war das vielleicht dein Zeichen.
         </h2>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Link href={CALL_CHECKOUT_HREF} className={btnPrimary}>
-            Buch + Call · {eur(CALL_PRICE)}
+          <Link href={BOOK_CHECKOUT_HREF} className={btnPrimary}>
+            {bookCta} · {eur(BOOK_PRICE)}
           </Link>
-          <Link href={BOOK_CHECKOUT_HREF} className={btnSecondary}>
-            Nur das Buch · {eur(BOOK_PRICE)}
-          </Link>
+          <a
+            href="/downloads/Leseprobe-Dein-Sternzeichen-in-Balance.pdf"
+            download
+            className={btnSecondary}
+          >
+            Erst die Leseprobe
+          </a>
         </div>
         <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-black/70">
           Es gelten die <Link href="/agb" className={inlineLink}>AGB</Link>.
