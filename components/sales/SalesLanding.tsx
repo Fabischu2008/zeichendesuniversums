@@ -16,12 +16,15 @@ import {
   SIGN_OPPOSITE,
 } from "@/lib/sales-book";
 import {
+  btnOnNight,
   btnPrimary,
   btnSecondary,
   card,
   choiceButton,
   eyebrow,
+  eyebrowOnNight,
   inlineLink,
+  nightCard,
   sectionCard,
 } from "@/lib/ui";
 import { signFromSlug } from "@/lib/year-2027";
@@ -72,7 +75,8 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
         primaryCta={{ label: `Zum Buch · ${eur(BOOK_PRICE)}`, href: "#angebot" }}
         secondaryCta={{ label: "Einen Blick hineinwerfen", href: "#blick" }}
         imageSrc="/images/hero-cosmic-eye.png"
-        imageAlt="Kosmischer Hintergrund"
+        eyebrow="Dein Sternzeichen in Balance"
+        imageAlt="Das blaue Auge von Zeichen des Universums vor violettem Sternenhimmel"
         note="76 Seiten, digital direkt nach der Zahlung · einmal zahlen, kein Abo · kein gedrucktes Buch"
       />
 
@@ -96,8 +100,12 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
                 onClick={() => setSign(item.sign)}
                 className={choiceButton(active)}
               >
-                <p className="text-lg">
-                  {item.symbol} <span className="font-semibold">{item.sign}</span>
+                <p className="whitespace-nowrap text-base sm:text-lg">
+                  <span aria-hidden className={active ? "text-gold" : "text-gold-ink"}>
+                    {item.symbol}
+                    {"\uFE0E"}
+                  </span>{" "}
+                  <span className="font-semibold">{item.sign}</span>
                 </p>
                 <p className={`mt-1 text-xs ${active ? "text-white/80" : "text-black/60"}`}>
                   {item.window}
@@ -240,7 +248,7 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
             </article>
           ))}
         </div>
-        <blockquote className="mx-auto mt-8 max-w-2xl text-center text-lg italic leading-8 text-violet-900">
+        <blockquote className="mx-auto mt-8 max-w-2xl text-center font-heading text-xl italic leading-9 text-violet-900">
           „Ich bin nicht mein Körper, nicht meine Gedanken, nicht meine
           Gefühle. Ich bin das Licht, in dem sie erscheinen.“
         </blockquote>
@@ -333,7 +341,7 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
             <li>• dir keine 10 Minuten am Tag nehmen möchtest</li>
           </ul>
           <p className="mt-6 text-sm text-violet-800">
-            Wenn du links genickt hast, weißt du die Antwort schon.
+            Wenn du bei „Ja“ genickt hast, weißt du die Antwort schon.
           </p>
         </div>
       </section>
@@ -370,14 +378,14 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
         </p>
 
         <div className="mx-auto mt-8 max-w-xl">
-          <article className="rounded-2xl border border-violet-500/30 bg-violet-500/10 p-5 sm:p-7">
-            <p className={eyebrow}>Das Buch</p>
+          <article className={nightCard}>
+            <p className={eyebrowOnNight}>Das Buch</p>
             <h3 className="mt-2 text-2xl font-semibold">Dein Sternzeichen in Balance</h3>
-            <p className="mt-2 text-3xl font-semibold text-violet-800">{eur(BOOK_PRICE)}</p>
-            <p className="mt-1 text-xs text-black/60">
+            <p className="mt-2 text-3xl font-semibold text-gold">{eur(BOOK_PRICE)}</p>
+            <p className="mt-1 text-xs text-lilac">
               Endpreis · PDF · keine Umsatzsteuer (§ 19 UStG)
             </p>
-            <ul className="mt-6 space-y-2 text-sm leading-6 text-black/75">
+            <ul className="mt-6 space-y-2 text-sm leading-6 text-white/85">
               <li>• 76 Seiten, Lila-Gold-Design</li>
               <li>• Alle 12 Zeichen mit Gegenpol und vier Stufen</li>
               <li>• Bewusstseinsübungen und 7-Tage-Weg</li>
@@ -387,7 +395,7 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
             <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-8 w-full`}>
               {bookCta}
             </Link>
-            <p className="mt-3 text-xs leading-5 text-black/60">
+            <p className="mt-3 text-xs leading-5 text-lilac">
               PDF nach vollständiger Zahlung. Du liest am Gerät oder druckst
               selbst. Kein Versand eines gedruckten Buchs.
             </p>
@@ -455,8 +463,8 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-white to-sky-500/10 p-6 text-center sm:p-8">
-        <p className={eyebrow}>Wenn du bis hierhin gelesen hast</p>
+      <section className={`${nightCard} text-center`}>
+        <p className={eyebrowOnNight}>Wenn du bis hierhin gelesen hast</p>
         <h2 className="mx-auto mt-2 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
           … dann war das vielleicht dein Zeichen.
         </h2>
@@ -467,15 +475,15 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
           <a
             href="/downloads/Leseprobe-Dein-Sternzeichen-in-Balance.pdf"
             download
-            className={btnSecondary}
+            className={btnOnNight}
           >
             Erst die Leseprobe
           </a>
         </div>
-        <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-black/70">
-          Es gelten die <Link href="/agb" className={inlineLink}>AGB</Link>.
+        <p className="mx-auto mt-6 max-w-xl text-sm leading-6 text-lilac">
+          Es gelten die <Link href="/agb" className="font-medium text-white underline underline-offset-4">AGB</Link>.
           Hinweise zum Widerruf stehen in der{" "}
-          <Link href="/widerruf" className={inlineLink}>Widerrufsbelehrung</Link>.
+          <Link href="/widerruf" className="font-medium text-white underline underline-offset-4">Widerrufsbelehrung</Link>.
         </p>
       </section>
 

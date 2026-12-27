@@ -13,15 +13,14 @@ export function ZodiacSignIcon({
   sizeClassName = "h-10 w-10",
 }: Props) {
   if (!isZodiacSign(sign)) return null;
+  // Die SVG-Dateien sind bunt (Gelb ist auf Creme kaum lesbar). Als Maske
+  // bekommen alle Zeichen dieselbe Markenfarbe.
+  const mask = `url("${publicZodiacSvgPath(sign)}") center / contain no-repeat`;
   return (
-    <div className={`relative shrink-0 ${sizeClassName} ${className ?? ""}`}>
-      {/* Statisches SVG-Icon – next/image bringt hier keine Optimierung. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={publicZodiacSvgPath(sign)}
-        alt=""
-        className="h-full w-full object-contain"
-      />
-    </div>
+    <div
+      aria-hidden
+      className={`shrink-0 bg-gold-ink ${sizeClassName} ${className ?? ""}`}
+      style={{ mask, WebkitMask: mask }}
+    />
   );
 }

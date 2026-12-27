@@ -71,12 +71,12 @@ export function ProfileAccessLinkCard({
         das Vollprofil freizuschalten. Auf dem Handy kannst du den Link auch in
         deine Notizen legen.
       </p>
-      <p className="mt-2 text-xs text-black/55 dark:text-white/55">
+      <p className="mt-2 text-xs text-black/65 dark:text-white/55">
         Tipp: Den Link nicht öffentlich teilen – er ist nur für dich bestimmt.
       </p>
 
       {queryEmailNotice === "sent" ? (
-        <p className="mt-4 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-950 dark:border-emerald-500/20 dark:bg-emerald-950/30 dark:text-emerald-100">
+        <p className="mt-4 rounded-2xl border border-violet-500/25 bg-violet-500/10 px-4 py-3 text-sm text-violet-950 dark:border-violet-500/20 dark:bg-violet-950/30 dark:text-violet-100">
           Wir haben dir den Link ebenfalls per E-Mail geschickt – prüfe ggf. den
           Spam-Ordner.
         </p>
@@ -90,7 +90,7 @@ export function ProfileAccessLinkCard({
       ) : null}
 
       <div className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-violet-800 dark:text-violet-200">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink dark:text-violet-200">
           Dein persönlicher Link
         </p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
@@ -114,7 +114,7 @@ export function ProfileAccessLinkCard({
         className="mt-10 border-t border-black/10 pt-8 dark:border-white/10"
         aria-labelledby="profile-email-alt-heading"
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-black/45 dark:text-white/45">
+        <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
           Alternativ
         </p>
         <h3
@@ -143,7 +143,7 @@ export function ProfileAccessLinkCard({
             <button
               type="submit"
               disabled={sending || !email.trim()}
-              className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-2xl bg-black px-6 text-base font-semibold text-white hover:bg-black/90 disabled:opacity-50 dark:bg-white dark:text-black"
+              className="inline-flex min-h-[52px] shrink-0 items-center justify-center rounded-2xl bg-gold px-6 text-base font-semibold text-night hover:bg-gold-bright disabled:opacity-50"
             >
               {sending ? "Senden…" : "Senden"}
             </button>
@@ -153,13 +153,13 @@ export function ProfileAccessLinkCard({
         {sendMsg ? (
           sendSuccess ? (
             <div
-              className="mt-5 rounded-2xl border-2 border-emerald-500/50 bg-emerald-500/[0.18] px-5 py-4 text-emerald-950 shadow-sm dark:border-emerald-500/40 dark:bg-emerald-950/35 dark:text-emerald-50"
+              className="mt-5 rounded-2xl border-2 border-violet-500/50 bg-violet-500/[0.18] px-5 py-4 text-violet-950 shadow-sm dark:border-violet-500/40 dark:bg-violet-950/35 dark:text-violet-50"
               role="status"
             >
               <p className="text-base font-semibold tracking-tight">
                 E-Mail wurde verschickt
               </p>
-              <p className="mt-1.5 text-sm leading-relaxed text-emerald-900/95 dark:text-emerald-100/95">
+              <p className="mt-1.5 text-sm leading-relaxed text-violet-900/95 dark:text-violet-100/95">
                 {sendMsg}
               </p>
             </div>

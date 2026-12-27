@@ -9,6 +9,11 @@ function escapeHtml(text: string) {
     .replace(/"/g, "&quot;");
 }
 
+/** Der Newsletter fragt nur die E-Mail ab, dann gibt es keinen Namen. */
+function leadName(firstName: string, lastName: string) {
+  return `${firstName} ${lastName}`.trim() || "ohne Namen";
+}
+
 export function leadEmailSubject(
   firstName: string,
   lastName: string,
@@ -18,7 +23,7 @@ export function leadEmailSubject(
     resolvedSource && resolvedSource !== "freebie"
       ? ` · ${resolvedSource}`
       : "";
-  return `[${SITE_NAME}] Neuer Lead${tag}: ${firstName} ${lastName}`;
+  return `[${SITE_NAME}] Neuer Lead${tag}: ${leadName(firstName, lastName)}`;
 }
 
 export function buildLeadEmailBodies(params: {
@@ -29,14 +34,15 @@ export function buildLeadEmailBodies(params: {
   phoneRaw: string;
 }) {
   const { resolvedSource, firstName, lastName, email, phoneRaw } = params;
-  const previewText = `Neuer Lead von ${firstName} ${lastName} (${resolvedSource}).`;
+  const name = leadName(firstName, lastName);
+  const previewText = `Neuer Lead: ${name} (${resolvedSource}).`;
   const lines = [
     previewText,
     "",
     `${SITE_NAME} - Lead Eingang`,
     "------------------------------",
     `Quelle: ${resolvedSource}`,
-    `Name: ${firstName} ${lastName}`,
+    `Name: ${name}`,
     `E-Mail: ${email}`,
     phoneRaw ? `Telefon: ${phoneRaw}` : null,
   ].filter(Boolean) as string[];
@@ -47,7 +53,7 @@ export function buildLeadEmailBodies(params: {
 
   const rows = [
     ["Quelle", resolvedSource],
-    ["Name", `${firstName} ${lastName}`],
+    ["Name", name],
     ["E-Mail", email],
     ...(phoneRaw ? ([["Telefon", phoneRaw]] as const) : []),
   ];
@@ -96,7 +102,7 @@ export function buildLeadEmailBodies(params: {
           ${innerRows}
         </table>
         <div style="padding:16px 22px 22px 22px;">
-          <p style="margin:0;font-size:12px;line-height:1.5;color:#94a3b8;">Antworte direkt auf diese E-Mail, um ${escapeHtml(firstName)} zu kontaktieren (Reply-To ist gesetzt).</p>
+          <p style="margin:0;font-size:12px;line-height:1.5;color:#94a3b8;">Antworte direkt auf diese E-Mail, um ${escapeHtml(firstName || email)} zu kontaktieren (Reply-To ist gesetzt).</p>
         </div>
       </td>
     </tr>

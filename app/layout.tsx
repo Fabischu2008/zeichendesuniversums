@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
@@ -24,6 +25,16 @@ const googleSiteVerification = googleSiteVerificationRaw
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+/** Überschriften in der Schrift des Buchs (TeX Gyre Pagella, GUST Font License). */
+const pagella = localFont({
+  variable: "--font-pagella",
+  src: [
+    { path: "./fonts/pagella-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/pagella-bold.woff2", weight: "700", style: "normal" },
+  ],
   display: "swap",
 });
 
@@ -102,7 +113,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" style={{ colorScheme: "light" }}>
-      <body className={`${geistSans.variable} antialiased`}>
+      <body className={`${geistSans.variable} ${pagella.variable} antialiased`}>
         <SeoJsonLd />
         <div className="min-h-dvh bg-background text-foreground">{children}</div>
         <SiteAnalytics />

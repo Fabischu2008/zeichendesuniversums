@@ -128,7 +128,7 @@ export default function SynastrieEinfachErklaertPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/tools/compatibility"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-600"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
           >
             Jetzt Synastrie starten
           </Link>

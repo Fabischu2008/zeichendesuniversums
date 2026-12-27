@@ -28,13 +28,13 @@ export default function FreebieBeziehungDownloadPage() {
           <a
             href={PDF_HREF}
             download
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-black px-6 text-sm font-semibold text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night hover:bg-gold-bright"
           >
             PDF herunterladen
           </a>
           <Link
             href="/tools/compatibility"
-            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-violet-500/30 bg-violet-500/10 px-6 text-sm font-semibold text-violet-900 hover:bg-violet-500/15 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100 dark:hover:bg-violet-500/20"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full border border-black/10 bg-white px-6 text-sm font-semibold text-black hover:bg-black/5"
           >
             Zur Paaranalyse
           </Link>
@@ -51,7 +51,7 @@ export default function FreebieBeziehungDownloadPage() {
             Zur Startseite
           </Link>
         </div>
-        <p className="mt-4 text-xs text-black/50 dark:text-white/50">
+        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
           Falls der Download nicht startet, tippe mit gedrückter Taste auf den
           Button oder öffne den Link im Browser.
         </p>

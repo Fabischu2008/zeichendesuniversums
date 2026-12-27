@@ -278,8 +278,8 @@ export default async function SuccessPage({
         <AccessBrandHeader />
         <main className="mx-auto w-full max-w-4xl px-4 py-8">
           <div className="mx-auto max-w-2xl space-y-6">
-            <section className="rounded-3xl border border-emerald-500/25 bg-emerald-500/[0.08] p-6 sm:p-8 dark:border-emerald-400/30 dark:bg-emerald-500/10">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-300/35 dark:bg-emerald-400/15 dark:text-emerald-200">
+            <section className="rounded-3xl border border-violet-500/25 bg-violet-500/[0.08] p-6 sm:p-8 dark:border-violet-400/30 dark:bg-violet-500/10">
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/15 px-3 py-1 text-sm font-medium text-violet-800 dark:border-violet-300/35 dark:bg-violet-400/15 dark:text-violet-200">
                 <span aria-hidden="true">✓</span>
                 Bezahlt
               </div>
@@ -295,7 +295,7 @@ export default async function SuccessPage({
                 href={readingCalendlyUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-black px-5 text-sm font-semibold text-white hover:bg-black/90 dark:bg-white dark:text-black dark:hover:bg-white/90"
+                className="mt-5 inline-flex h-11 items-center justify-center rounded-xl bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
               >
                 Termin in Calendly buchen
               </a>
@@ -340,8 +340,8 @@ export default async function SuccessPage({
         <AccessBrandHeader />
         <main className="mx-auto w-full max-w-4xl px-4 py-8">
           <div className="mx-auto max-w-xl space-y-6">
-            <section className="rounded-3xl border border-emerald-500/25 bg-emerald-500/[0.08] p-6 sm:p-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3 py-1 text-sm font-medium text-emerald-800">
+            <section className="rounded-3xl border border-violet-500/25 bg-violet-500/[0.08] p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/35 bg-violet-500/15 px-3 py-1 text-sm font-medium text-violet-800">
                 <span aria-hidden="true">✓</span>
                 {pollAsync ? "Zahlung wird bestätigt …" : "Bezahlt"}
               </div>
@@ -399,7 +399,7 @@ export default async function SuccessPage({
                 </p>
               ) : null}
               {bookDownloadUrl && bookReady ? (
-                <p className="mt-4 text-xs text-black/50">
+                <p className="mt-4 text-xs text-black/65">
                   Falls der Download nicht startet, tippe mit gedrückter Taste
                   auf den Button oder öffne den Link im Browser.
                 </p>

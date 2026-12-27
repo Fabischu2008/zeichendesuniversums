@@ -136,7 +136,7 @@ function SignChip({ label, sign }: { label: string; sign: string }) {
   const icon = signIconPath(sign);
   return (
     <div className="rounded-xl border border-black/10 bg-white/70 px-3 py-2 dark:border-white/15 dark:bg-black/20">
-      <p className="text-[9px] uppercase leading-tight tracking-[0.12em] text-black/50 dark:text-white/55">
+      <p className="text-[9px] uppercase leading-tight tracking-[0.12em] text-black/65 dark:text-white/55">
         {label}
       </p>
       <div className="mt-1 flex min-w-0 items-center gap-2">
@@ -205,7 +205,7 @@ function ElementCircle({
                 style={{ backgroundColor: ELEMENT_COLORS[m.element] }}
               />
               <span className="text-black/80 dark:text-white/80">{m.element}</span>
-              <span className="tabular-nums text-black/50 dark:text-white/55">
+              <span className="tabular-nums text-black/65 dark:text-white/55">
                 {Math.round((m.value / total) * 100)}%
               </span>
             </div>
@@ -234,7 +234,7 @@ function PersonFields({
   return (
     <section className="rounded-3xl border border-black/5 bg-white/60 p-5 sm:p-6 dark:border-white/10 dark:bg-white/5">
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
-      <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+      <p className="mt-1 text-xs text-black/65 dark:text-white/55">
         Geburtsdatum, -zeit und -ort für exakte Planetenlagen (wie beim Birth
         Chart).
       </p>
@@ -285,7 +285,7 @@ function PersonFields({
           </p>
         ) : null}
         {form.place ? (
-          <div className="mt-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-sm text-emerald-900 dark:text-emerald-200">
+          <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-3 text-sm text-violet-900 dark:text-violet-200">
             Ausgewählt:{" "}
             <span className="font-medium">{form.place.label}</span>
           </div>
@@ -392,10 +392,10 @@ function CompatibilityOctagon({
   return (
     <div className="flex flex-col items-center gap-5">
       <svg
-        width={size}
+        width={size + 200}
         height={size}
-        viewBox={`0 0 ${size} ${size}`}
-        className="h-auto w-full max-w-[380px]"
+        viewBox={`-112 0 ${size + 200} ${size}`}
+        className="h-auto w-full max-w-[460px]"
         aria-label="Kompatibilitäts-Oktagon"
       >
         {rings.map((r) => (
@@ -436,7 +436,7 @@ function CompatibilityOctagon({
         />
         {axes.map((d, idx) => {
           const p = pointFor(idx, radius * (d.score / 100));
-          const lbl = pointFor(idx, radius + 52);
+          const lbl = pointFor(idx, radius + 26);
           const anchor =
             Math.abs(lbl.x - center) < 12 ? "middle" : lbl.x > center ? "start" : "end";
           const dx = anchor === "start" ? 8 : anchor === "end" ? -8 : 0;
@@ -447,9 +447,13 @@ function CompatibilityOctagon({
                 x={lbl.x + dx}
                 y={lbl.y}
                 textAnchor={anchor}
-                className="fill-black/70 text-[12px] dark:fill-white/75"
+                className="fill-black/75 text-[18px]"
               >
-                {d.label}
+                {d.label.split(" ").map((word, li) => (
+                  <tspan key={word} x={lbl.x + dx} dy={li === 0 ? 0 : 20}>
+                    {word}
+                  </tspan>
+                ))}
               </text>
             </g>
           );
@@ -471,7 +475,7 @@ function CompatibilityOctagon({
               <div className="mt-2 grid grid-cols-[minmax(0,1fr)_1fr_minmax(0,1fr)] items-center gap-2 text-[11px]">
                 <div className="min-w-0 text-left">
                   <p className="font-medium text-black/80 dark:text-white/80">{poles.left}</p>
-                  <p className="tabular-nums text-black/55 dark:text-white/55">{leftValue}%</p>
+                  <p className="tabular-nums text-black/65 dark:text-white/55">{leftValue}%</p>
                 </div>
                 <div className="relative h-2 rounded-full bg-black/10 dark:bg-white/15">
                   <div
@@ -481,7 +485,7 @@ function CompatibilityOctagon({
                 </div>
                 <div className="min-w-0 text-right">
                   <p className="font-medium text-black/80 dark:text-white/80">{poles.right}</p>
-                  <p className="tabular-nums text-black/55 dark:text-white/55">{rightValue}%</p>
+                  <p className="tabular-nums text-black/65 dark:text-white/55">{rightValue}%</p>
                 </div>
               </div>
             </div>
@@ -744,7 +748,7 @@ export default function CompatibilityToolPage() {
           className="-mx-1 space-y-6 sm:mx-0 sm:space-y-8"
         >
           <section className="rounded-2xl border border-black/5 bg-white/70 p-4 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Große Analyse · Profile
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -780,10 +784,10 @@ export default function CompatibilityToolPage() {
               return (
                 <div className="mt-5 space-y-4">
                   <div className="space-y-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-violet-700 dark:text-violet-300">
+                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-ink">
                       Profilvergleich A ↔ B
                     </p>
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-black/55 dark:text-white/55">
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-black/65 dark:text-white/55">
                       Sonne · Mond · Aszendent
                     </p>
                     <div className="mt-2 grid gap-4 lg:grid-cols-2">
@@ -823,7 +827,7 @@ export default function CompatibilityToolPage() {
                       </p>
                     </article>
 
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-black/55 dark:text-white/55">
+                    <p className="mt-4 text-xs font-semibold uppercase tracking-[0.12em] text-black/65 dark:text-white/55">
                       Venus · Mars
                     </p>
                     <div className="mt-2 grid gap-4 lg:grid-cols-2">
@@ -876,7 +880,7 @@ export default function CompatibilityToolPage() {
                       <ElementCircle title="Elemente · Person A" profile={report.a.profile} />
                       <ElementCircle title="Elemente · Person B" profile={report.b.profile} />
                     </div>
-                    <article className="mt-4 rounded-2xl border border-sky-500/25 bg-gradient-to-br from-sky-500/10 to-white p-4 dark:border-sky-300/20 dark:from-sky-500/15 dark:to-white/5">
+                    <article className="mt-4 rounded-2xl border border-amber-500/25 bg-gradient-to-br from-amber-500/10 to-white p-4 dark:border-amber-300/20 dark:from-amber-500/15 dark:to-white/5">
                       <p className="text-sm font-semibold">◌ Analyse zu den Elementen</p>
                       <p className="mt-2 text-sm text-black/75 dark:text-white/75">
                         Dominant: A {domA} · B {domB}
@@ -896,8 +900,8 @@ export default function CompatibilityToolPage() {
             })()}
           </section>
 
-          <section className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 via-sky-500/10 to-emerald-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-violet-400/20">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+          <section className="rounded-2xl border border-violet-500/25 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-violet-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:border-violet-400/20">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Große Analyse · Vergleich
             </p>
             <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -950,7 +954,7 @@ export default function CompatibilityToolPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 to-sky-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:from-violet-500/15 dark:to-sky-500/10">
+          <section className="rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 to-amber-500/10 p-3 sm:rounded-3xl sm:p-6 lg:p-8 dark:from-violet-500/15 dark:to-amber-500/10">
             {(() => {
               const harmonic = report.synastry.aspects.filter((a) => a.tone === "harmonisch").length;
               const challenging = report.synastry.aspects.filter(
@@ -989,7 +993,7 @@ export default function CompatibilityToolPage() {
                           <p className="font-medium text-black/80 dark:text-white/80">
                             Leichtigkeit &amp; Flow
                           </p>
-                          <p className="tabular-nums text-black/55 dark:text-white/55">
+                          <p className="tabular-nums text-black/65 dark:text-white/55">
                             {flowPercent}%
                           </p>
                         </div>
@@ -997,7 +1001,7 @@ export default function CompatibilityToolPage() {
                           <p className="font-medium text-black/80 dark:text-white/80">
                             Reibung &amp; Wachstum
                           </p>
-                          <p className="tabular-nums text-black/55 dark:text-white/55">
+                          <p className="tabular-nums text-black/65 dark:text-white/55">
                             {growthPercent}%
                           </p>
                         </div>

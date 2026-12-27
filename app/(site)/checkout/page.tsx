@@ -83,7 +83,7 @@ export default async function CheckoutPage({
           className="space-y-6 rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
               Checkout
             </p>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -130,7 +130,7 @@ export default async function CheckoutPage({
           <button type="submit" className={`${btnPrimary} w-full`}>
             Weiter zur Zahlung
           </button>
-          <p className="text-xs leading-5 text-black/55">
+          <p className="text-xs leading-5 text-black/65">
             Es gelten die <Link href="/agb" className="underline underline-offset-4">AGB</Link>.
             Einzelheiten zum Widerruf stehen in der{" "}
             <Link href="/widerruf" className="underline underline-offset-4">

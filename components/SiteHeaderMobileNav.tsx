@@ -26,7 +26,7 @@ export default function MobileNav({ nav }: { nav: NavItem[] }) {
         aria-expanded={open}
         aria-controls="mobile-nav"
         onClick={() => setOpen(true)}
-        className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 bg-white px-4 text-sm font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+        className="inline-flex h-11 items-center justify-center rounded-full border border-gold/50 px-4 text-sm font-medium text-gold hover:bg-white/10"
       >
         Menü
       </button>
@@ -40,11 +40,11 @@ export default function MobileNav({ nav }: { nav: NavItem[] }) {
           className="fixed inset-0 z-50"
         >
           <div
-            className="absolute inset-0 bg-black/30 backdrop-blur-sm"
+            className="absolute inset-0 bg-night/60 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           />
 
-          <div className="absolute right-3 top-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl border border-black/10 bg-background p-4 shadow-lg dark:border-white/15">
+          <div className="absolute right-3 top-3 w-[calc(100%-1.5rem)] max-w-sm rounded-3xl border border-black/10 bg-background p-4 text-foreground shadow-lg dark:border-white/15">
             <div className="flex items-center justify-between">
               <p id={titleId} className="text-sm font-semibold tracking-tight">
                 Navigation

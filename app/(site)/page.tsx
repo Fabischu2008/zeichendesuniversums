@@ -18,7 +18,7 @@ import {
   BOOK_PRICE,
 } from "@/lib/sales-book";
 import { absoluteUrl } from "@/lib/site";
-import { btnPrimary, btnSecondary, eyebrow } from "@/lib/ui";
+import { btnOnNight, btnPrimary, eyebrowOnNight, nightCard } from "@/lib/ui";
 
 function eur(amount: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -207,12 +207,13 @@ export default function HomePage() {
     <div className="flex flex-col gap-10 sm:gap-14">
       <JsonLd id="jsonld-home-faq" data={homeFaqJsonLd} />
       <Hero
+        eyebrow="Dein Sternzeichen 2027"
         headline="Was bringt 2027 deinem Sternzeichen?"
         subline="Jedes Zeichen bekommt ein Wort für das neue Jahr. Finde deins, lies, was dahintersteckt, und merk dir die Tage, die für dich zählen. Kostenlos und ohne Anmeldung."
         primaryCta={{ label: "Mein Wort für 2027 finden", href: "#dein-2027" }}
         secondaryCta={{ label: "Aszendent berechnen", href: "/tools/birth-chart" }}
         imageSrc="/images/hero-cosmic-eye.png"
-        imageAlt="Kosmischer Hintergrund"
+        imageAlt="Das blaue Auge von Zeichen des Universums vor violettem Sternenhimmel"
       />
 
       <section
@@ -225,28 +226,37 @@ export default function HomePage() {
         <SignPicker2027 />
       </section>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-violet-500/10 p-6 sm:p-8">
-        <div className="grid gap-6 lg:grid-cols-[1.4fr_auto] lg:items-center">
+      <section className={nightCard}>
+        <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-10">
+          <Image
+            src="/images/book-preview/cover.jpg"
+            alt="Cover: Dein Sternzeichen in Balance"
+            width={360}
+            height={508}
+            quality={75}
+            sizes="180px"
+            className="mx-auto w-44 rounded-lg shadow-2xl shadow-black/60 sm:w-full"
+          />
           <div>
-            <p className={eyebrow}>Das Buch</p>
+            <p className={eyebrowOnNight}>Das Buch</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
               Dein Sternzeichen in Balance
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-black/75 sm:text-base">
+            <p className="mt-3 max-w-2xl text-base leading-7 text-white/85">
               Dein Begleiter durch 2027: 76 Seiten zu deinem Zeichen, deinem
               Gegenpol und allen Mondterminen des Jahres. Digital sofort lesbar.
             </p>
-            <p className="mt-4 text-sm font-medium text-violet-800">
+            <p className="mt-4 font-medium text-gold">
               {eur(BOOK_PRICE)} · einmal zahlen, kein Abo
             </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <Link href={BOOK_LANDING_PATH} className={btnPrimary}>
-              Zum Buch
-            </Link>
-            <Link href={BOOK_CHECKOUT_HREF} className={btnSecondary}>
-              Buch sichern · {eur(BOOK_PRICE)}
-            </Link>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link href={BOOK_LANDING_PATH} className={btnPrimary}>
+                Buch ansehen
+              </Link>
+              <Link href={BOOK_CHECKOUT_HREF} className={btnOnNight}>
+                Direkt sichern · {eur(BOOK_PRICE)}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -254,7 +264,7 @@ export default function HomePage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Freebie Einstieg
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -310,7 +320,7 @@ export default function HomePage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Themen-Hubs
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -383,7 +393,7 @@ export default function HomePage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Tool-Teaser
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -424,7 +434,7 @@ export default function HomePage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -450,11 +460,11 @@ export default function HomePage() {
 
       <section
         id="newsletter"
-        className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/10 via-sky-500/10 to-amber-500/10 p-6 sm:p-8 dark:border-white/10"
+        className="rounded-3xl border border-black/5 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-amber-500/10 p-6 sm:p-8 dark:border-white/10"
       >
         <div className="grid gap-6 md:grid-cols-[1.1fr_1fr] md:items-center">
           <div className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Newsletter
             </p>
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -473,20 +483,21 @@ export default function HomePage() {
           <div className="rounded-2xl border border-black/5 bg-white p-5 dark:border-white/10 dark:bg-white/5">
             <p className="text-sm font-semibold tracking-tight">Jetzt anmelden</p>
             <p className="mt-1 text-xs text-black/60 dark:text-white/60">
-              Vorname, Nachname, E-Mail (Telefon optional)
+              Nur deine E-Mail-Adresse, mehr brauchen wir nicht.
             </p>
             <div className="mt-4">
               <EmailForm
                 source="homepage_newsletter"
                 redirectTo={null}
                 submitLabel="Newsletter abonnieren"
+                emailOnly
               />
             </div>
           </div>
         </div>
       </section>
 
-      <section className="rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-emerald-500/[0.08] via-white to-violet-500/10 p-5 sm:p-6 dark:border-emerald-500/25 dark:from-emerald-500/10 dark:via-white/[0.04] dark:to-violet-500/10">
+      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.08] via-white to-violet-500/10 p-5 sm:p-6 dark:border-violet-500/25 dark:from-violet-500/10 dark:via-white/[0.04] dark:to-violet-500/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-medium text-black/80 dark:text-white/80">
@@ -505,7 +516,7 @@ export default function HomePage() {
             </Link>
             <Link
               href="/tools"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-emerald-600 px-5 text-sm font-semibold text-white hover:bg-emerald-500 dark:bg-emerald-500 dark:hover:bg-emerald-400"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
             >
               Zu den Tools
             </Link>

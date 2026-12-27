@@ -82,7 +82,7 @@ export function ReferenceTable({
             <dl className="mt-2 space-y-2">
               {row.cells.map((cell, i) => (
                 <div key={headers[i + 1] ?? i}>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-black/45 dark:text-white/45">
+                  <dt className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/45">
                     {headers[i + 1]}
                   </dt>
                   <dd className="text-sm leading-6 text-black/75 dark:text-white/75">
@@ -96,7 +96,7 @@ export function ReferenceTable({
       </div>
 
       {note ? (
-        <p className="text-xs leading-5 text-black/55 dark:text-white/55">
+        <p className="text-xs leading-5 text-black/65 dark:text-white/55">
           {note}
         </p>
       ) : null}

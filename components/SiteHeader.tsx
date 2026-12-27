@@ -22,7 +22,7 @@ const mobileNav = [
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-black/5 bg-background backdrop-blur dark:border-white/10">
+    <header className="sticky top-0 z-30 border-b border-gold/25 bg-night text-white">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4 lg:px-8">
         <Link href="/" className="inline-flex items-center gap-3">
           <Image
@@ -46,7 +46,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-black/70 hover:text-black dark:text-white/70 dark:hover:text-white"
+              className="text-lilac hover:text-white"
             >
               {item.label}
             </Link>

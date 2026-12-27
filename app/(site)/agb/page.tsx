@@ -136,7 +136,7 @@ export default function AgbPage() {
         Bestimmungen unberührt.
       </p>
 
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME}
       </p>
     </LegalPageShell>

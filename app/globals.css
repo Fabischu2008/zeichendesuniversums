@@ -5,14 +5,37 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Markenfarben: Nachtviolett rahmt, Creme trägt den Text, Gold ist nur für
+     den wichtigsten Button, Violett für Links und kleine Akzente. */
+  --night: #140b26;
+  --gold: #f2c14e;
+  --cream: #fbf7f0;
+  --background: var(--cream);
+  --foreground: #241338;
   color-scheme: light;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-night: var(--night);
+  --color-night-soft: #221440;
+  --color-cream: var(--cream);
+  --color-lilac: #c9bedf;
+  --color-gold: var(--gold);
+  --color-gold-bright: #ffd36b;
+  --color-gold-ink: #80590d;
+  /* Ruhigeres Violett statt des sehr grellen Tailwind-4-Tons. */
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  /* „amber“ trägt die Goldtöne für Flächen und Verläufe. */
+  --color-amber-300: #f7d683;
+  --color-amber-400: #f2c14e;
+  --color-amber-500: #dba63a;
+  --font-heading: var(--font-pagella), "Palatino Linotype", Palatino, serif;
   --font-sans: var(--font-geist-sans);
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
@@ -22,6 +45,22 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-pagella), "Palatino Linotype", Palatino, serif;
+}
+
+@layer utilities {
+  h1,
+  h2,
+  h3 {
+    --tracking-tight: -0.005em;
+    --font-weight-semibold: 700;
+    --font-weight-medium: 700;
+  }
 }
 
 /* Ergebnis-/Formular-Sektionen, die per Anker angesprungen werden, dürfen nicht

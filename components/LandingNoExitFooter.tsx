@@ -13,29 +13,29 @@ export function LandingNoExitFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-auto border-t border-black/5 bg-gradient-to-b from-violet-500/[0.06] via-transparent to-transparent dark:border-white/10 dark:from-violet-500/10">
+    <footer className="mt-auto border-t border-gold/25 bg-night text-white">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-black/45 dark:text-white/45">
+            <p className="text-xs font-semibold uppercase tracking-wider text-lilac">
               Bereit?
             </p>
-            <p className="mt-1 text-sm text-black/65 dark:text-white/65">
+            <p className="mt-1 text-sm text-lilac">
               Gib deine Daten ein und berechne deine Big 3 direkt im Funnel.
             </p>
           </div>
 
           <Link
             href="#daten-eingeben"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-violet-700 px-6 text-sm font-semibold text-white transition hover:bg-violet-600"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
           >
             Big 3 jetzt berechnen
           </Link>
         </div>
 
-        <div className="mt-8 grid gap-6 border-t border-black/5 pt-6 sm:grid-cols-2 dark:border-white/10">
-          <div className="space-y-1 text-xs text-black/55 dark:text-white/55">
-            <p className="font-medium text-black/70 dark:text-white/70">
+        <div className="mt-8 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
+          <div className="space-y-1 text-xs text-lilac">
+            <p className="font-medium text-lilac">
               {SITE_NAME}
             </p>
             <p>{LEGAL_PROVIDER.name}</p>
@@ -55,7 +55,7 @@ export function LandingNoExitFooter() {
 
           <nav
             aria-label="Rechtliches"
-            className="flex flex-wrap items-start gap-x-4 gap-y-2 text-xs text-black/60 sm:justify-end dark:text-white/60"
+            className="flex flex-wrap items-start gap-x-4 gap-y-2 text-xs text-lilac sm:justify-end"
           >
             {LEGAL_LINKS.map((link) => (
               <Link
@@ -69,7 +69,7 @@ export function LandingNoExitFooter() {
           </nav>
         </div>
 
-        <p className="mt-6 text-xs text-black/45 dark:text-white/45">
+        <p className="mt-6 text-xs text-lilac">
           © {year} {SITE_NAME}. Alle Rechte vorbehalten.
         </p>
       </div>

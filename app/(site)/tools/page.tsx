@@ -46,33 +46,33 @@ type ToolAccent = "violet" | "rose" | "emerald" | "sky" | "amber" | "fuchsia";
 
 const ACCENT_CARD: Record<ToolAccent, string> = {
   violet:
-    "border-violet-500/20 from-violet-500/[0.12] via-white/80 to-sky-500/10 hover:border-violet-500/35 dark:from-violet-500/20 dark:via-white/5 dark:to-sky-500/10 dark:hover:border-violet-400/40",
+    "border-violet-500/20 from-violet-500/[0.12] via-white/80 to-amber-500/10 hover:border-violet-500/35 dark:from-violet-500/20 dark:via-white/5 dark:to-amber-500/10 dark:hover:border-violet-400/40",
   rose: "border-rose-500/20 from-rose-500/[0.1] via-white/80 to-amber-500/10 hover:border-rose-500/35 dark:from-rose-500/[0.15] dark:via-white/5 dark:to-amber-500/10 dark:hover:border-rose-400/40",
   emerald:
-    "border-emerald-500/20 from-emerald-500/[0.1] via-white/80 to-violet-500/10 hover:border-emerald-500/35 dark:from-emerald-500/[0.12] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-emerald-400/40",
-  sky: "border-sky-500/20 from-sky-500/[0.1] via-white/80 to-violet-500/10 hover:border-sky-500/35 dark:from-sky-500/[0.15] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-sky-400/40",
+    "border-violet-500/20 from-violet-500/[0.1] via-white/80 to-violet-500/10 hover:border-violet-500/35 dark:from-violet-500/[0.12] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-violet-400/40",
+  sky: "border-amber-500/20 from-amber-500/[0.1] via-white/80 to-violet-500/10 hover:border-amber-500/35 dark:from-amber-500/[0.15] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-amber-400/40",
   amber:
     "border-amber-500/20 from-amber-500/[0.12] via-white/80 to-violet-500/10 hover:border-amber-500/35 dark:from-amber-500/[0.14] dark:via-white/5 dark:to-violet-500/10 dark:hover:border-amber-400/40",
   fuchsia:
-    "border-fuchsia-500/20 from-fuchsia-500/[0.1] via-white/80 to-sky-500/10 hover:border-fuchsia-500/35 dark:from-fuchsia-500/[0.15] dark:via-white/5 dark:to-sky-500/10 dark:hover:border-fuchsia-400/40",
+    "border-violet-500/20 from-violet-500/[0.1] via-white/80 to-amber-500/10 hover:border-violet-500/35 dark:from-violet-500/[0.15] dark:via-white/5 dark:to-amber-500/10 dark:hover:border-violet-400/40",
 };
 
 const ACCENT_TEXT: Record<ToolAccent, string> = {
   violet: "text-violet-800 dark:text-violet-200",
   rose: "text-rose-800 dark:text-rose-200",
-  emerald: "text-emerald-800 dark:text-emerald-200",
-  sky: "text-sky-800 dark:text-sky-200",
-  amber: "text-amber-800 dark:text-amber-200",
-  fuchsia: "text-fuchsia-800 dark:text-fuchsia-200",
+  emerald: "text-violet-800 dark:text-violet-200",
+  sky: "text-gold-ink dark:text-sky-200",
+  amber: "text-gold-ink dark:text-amber-200",
+  fuchsia: "text-violet-800 dark:text-violet-200",
 };
 
 const ACCENT_CHECK: Record<ToolAccent, string> = {
   violet: "text-violet-600 dark:text-violet-400",
   rose: "text-rose-600 dark:text-rose-400",
-  emerald: "text-emerald-600 dark:text-emerald-400",
-  sky: "text-sky-600 dark:text-sky-400",
-  amber: "text-amber-700 dark:text-amber-300",
-  fuchsia: "text-fuchsia-600 dark:text-fuchsia-400",
+  emerald: "text-violet-600 dark:text-violet-400",
+  sky: "text-gold-ink dark:text-sky-400",
+  amber: "text-gold-ink dark:text-amber-300",
+  fuchsia: "text-violet-600 dark:text-violet-400",
 };
 
 type ToolEntry = {
@@ -183,7 +183,7 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
           {tool.icon}
         </span>
         <span
-          className={`text-xs font-semibold uppercase tracking-wider ${ACCENT_TEXT[tool.accent]}`}
+          className={`block pr-14 text-xs font-semibold uppercase tracking-wider ${ACCENT_TEXT[tool.accent]}`}
         >
           {tool.badge ? `${tool.badge} · ` : ""}
           {tool.subtitle}
@@ -282,7 +282,7 @@ export default function ToolsPage() {
   return (
     <div className="space-y-12 sm:space-y-16">
       <header className="mx-auto max-w-2xl space-y-4 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
           Schritt 1 · Wähle dein Thema
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
@@ -328,7 +328,7 @@ export default function ToolsPage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5 sm:p-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-700 dark:text-violet-300">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Orientierung
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">
@@ -382,9 +382,9 @@ export default function ToolsPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.14] via-white to-sky-500/[0.14] p-6 shadow-sm sm:p-8 dark:border-violet-400/25 dark:from-violet-500/20 dark:via-white/[0.04] dark:to-sky-500/15">
+      <section className="rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/[0.14] via-white to-amber-500/[0.14] p-6 shadow-sm sm:p-8 dark:border-violet-400/25 dark:from-violet-500/20 dark:via-white/[0.04] dark:to-amber-500/15">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-800 dark:text-violet-200">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
             Weiter geht&rsquo;s
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -398,7 +398,7 @@ export default function ToolsPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
               href="/freebie-auswahl"
-              className="group inline-flex h-12 items-center justify-center rounded-full bg-violet-700 px-5 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-violet-600 dark:bg-violet-600 dark:hover:bg-violet-500"
+              className="group inline-flex h-12 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition hover:-translate-y-0.5 hover:bg-gold-bright"
             >
               Kostenlosen Guide wählen
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">

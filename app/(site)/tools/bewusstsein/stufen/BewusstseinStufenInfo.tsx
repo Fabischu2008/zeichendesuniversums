@@ -14,13 +14,13 @@ export function BewusstseinStufenInfo() {
     <div className="mx-auto max-w-3xl space-y-10">
       <Link
         href="/tools/bewusstsein"
-        className="inline-block text-sm text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white"
+        className="inline-block text-sm text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
       >
         ← Zum Bewusstsein-Tool
       </Link>
 
       <header className="space-y-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-700 dark:text-violet-300">
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
           Infoseite
         </p>
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -74,7 +74,7 @@ export function BewusstseinStufenInfo() {
         </div>
 
         <div className="space-y-4">
-          <h3 className="text-sm font-semibold uppercase tracking-wide text-black/50 dark:text-white/50">
+          <h3 className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
             Die acht Stufen
           </h3>
           <ul className="space-y-3">
@@ -83,7 +83,7 @@ export function BewusstseinStufenInfo() {
                 key={st.stufe}
                 className="rounded-2xl border border-black/8 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
                   Stufe {st.stufe} · {st.kurz}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -95,7 +95,7 @@ export function BewusstseinStufenInfo() {
         </div>
       </section>
 
-      <p className="text-xs text-black/50 dark:text-white/50">
+      <p className="text-xs text-black/65 dark:text-white/50">
         Hinweis: Stufen beschreiben typische Ausprägungen – keine feste „Stufe fürs Leben“. Zum
         Einordnen mit Situationsfragen nutze das{" "}
         <Link

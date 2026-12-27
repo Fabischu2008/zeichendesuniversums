@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { backLink, eyebrow } from "@/lib/ui";
+import { btnPrimary, backLink, eyebrow } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -560,7 +560,7 @@ export default function AstroMapToolPage() {
           ) : null}
 
           {place ? (
-            <div className="mt-3 rounded-2xl border border-emerald-500/20 bg-emerald-500/10 p-4 text-sm text-emerald-900 dark:text-emerald-200">
+            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-4 text-sm text-violet-900 dark:text-violet-200">
               Ausgewählt: <span className="font-medium">{place.label}</span>
             </div>
           ) : null}
@@ -589,7 +589,7 @@ export default function AstroMapToolPage() {
           type="button"
           disabled={!canCalculate || loading}
           onClick={() => void calculateMap()}
-          className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-full border border-violet-500/30 bg-violet-500/10 px-6 text-sm font-semibold text-violet-900 hover:bg-violet-500/15 disabled:cursor-not-allowed disabled:border-violet-500/20 disabled:bg-violet-500/5 disabled:text-violet-900/60 dark:border-violet-400/30 dark:bg-violet-500/15 dark:text-violet-100 dark:hover:bg-violet-500/20 dark:disabled:border-violet-400/20 dark:disabled:bg-violet-500/10 dark:disabled:text-violet-100/60"
+          className={`${btnPrimary} mt-8 w-full`}
         >
           {loading ? "Berechne Landkarte…" : "Astro-Landkarte erstellen"}
         </button>
@@ -616,7 +616,7 @@ export default function AstroMapToolPage() {
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
                     activeAngles[angle]
                       ? "border-black/20 bg-black/10 text-black dark:border-white/30 dark:bg-white/20 dark:text-white"
-                      : "border-black/10 bg-transparent text-black/55 dark:border-white/15 dark:text-white/55"
+                      : "border-black/10 bg-transparent text-black/65 dark:border-white/15 dark:text-white/55"
                   }`}
                 >
                   {angle} ({angleCounts[angle]})
@@ -625,7 +625,7 @@ export default function AstroMapToolPage() {
             </div>
 
             <AstroMapSvg lines={visibleLines} focusedLineId={focusedLineId} />
-            <p className="text-xs text-black/55 dark:text-white/55">
+            <p className="text-xs text-black/65 dark:text-white/55">
               Ortszeit: {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr
               {result.meta?.tz ? ` (${result.meta.tz})` : ""}.
               {result.meta?.utc
@@ -775,7 +775,7 @@ export default function AstroMapToolPage() {
                       <p className="mt-2 text-sm text-black/75 dark:text-white/75">
                         {planet.summary}
                       </p>
-                      <p className="mt-1 text-xs text-black/55 dark:text-white/55">
+                      <p className="mt-1 text-xs text-black/65 dark:text-white/55">
                         {planet.activationHint}
                       </p>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
