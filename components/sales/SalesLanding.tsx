@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
 import { Hero } from "@/components/Hero";
+import { SignBookShelf } from "@/components/SignBookShelf";
 import type { ZodiacSign } from "@/lib/astro/signs";
 import { LEGAL_PROVIDER } from "@/lib/legal";
 import {
@@ -27,6 +28,7 @@ import {
   nightCard,
   sectionCard,
 } from "@/lib/ui";
+import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, signBookBySign } from "@/lib/sign-books";
 import { signFromSlug } from "@/lib/year-2027";
 
 function eur(n: number) {
@@ -130,8 +132,26 @@ function SalesLandingContent({ initialSign }: { initialSign: ZodiacSign | null }
  <Link href={BOOK_CHECKOUT_HREF} className={`${btnPrimary} mt-5`}>
               {bookCta} · {eur(BOOK_PRICE)}
             </Link>
+            <p className="mt-4 text-sm leading-6 text-black/70">
+              Du willst nur dein eigenes Zeichen, dafür ausführlicher?{" "}
+              <Link href={signBookBySign(sign).href} className={inlineLink}>
+                {sign} 2027 für {eur(PRICE_SIGN_BOOK)}
+              </Link>
+            </p>
           </div>
         ) : null}
+      </section>
+
+      <section className={nightCard}>
+        <p className={eyebrowOnNight}>Nur dein Zeichen</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Oder das Buch nur für dein Sternzeichen
+        </h2>
+        <p className="mb-6 mt-3 max-w-2xl text-base leading-7 text-white/85">
+          {SIGN_BOOK_PAGES} Seiten für ein einziges Zeichen, je{" "}
+          {eur(PRICE_SIGN_BOOK)}. Tippe auf deins.
+        </p>
+        <SignBookShelf />
       </section>
 
       <section className={sectionCard}>

@@ -6,9 +6,10 @@ import { EmailForm } from "@/components/EmailForm";
 import { SignPicker2027 } from "@/components/SignPicker2027";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS } from "@/lib/astro/signs";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
-import { BOOK_LANDING_PATH, BOOK_PRICE, SIGN_OPPOSITE } from "@/lib/sales-book";
+import { BOOK_LANDING_PATH, BOOK_PRICE } from "@/lib/sales-book";
+import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, signBookBySign } from "@/lib/sign-books";
 import { absoluteUrl } from "@/lib/site";
-import { btnOnNight, btnPrimary, card, inlineLink, nightCard, sectionCard } from "@/lib/ui";
+import { btnOnNight, btnPrimary, card, eyebrowOnNight, inlineLink, nightCard, sectionCard } from "@/lib/ui";
 import { signFromSlug, SIGN_SLUG, YEAR_2027, year2027Href } from "@/lib/year-2027";
 
 type Props = { params: Promise<{ sign: string }> };
@@ -45,13 +46,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(BOOK_PRICE);
+const eur = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" });
 
 export default async function SignYearPage({ params }: Props) {
   const sign = signFromSlug((await params).sign);
   if (!sign) notFound();
   const y = YEAR_2027[sign];
-  const bookHref = `${BOOK_LANDING_PATH}?zeichen=${SIGN_SLUG[sign]}`;
+  const book = signBookBySign(sign);
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 sm:gap-10">
@@ -108,38 +109,36 @@ export default async function SignYearPage({ params }: Props) {
       </section>
 
       <section className={nightCard}>
-        <div className="grid items-center gap-6 sm:grid-cols-[160px_1fr]">
+        <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-8">
           <Image
-            src="/images/book-preview/cover.jpg"
-            alt="Cover: Dein Sternzeichen in Balance"
-            width={320}
-            height={452}
-            sizes="160px"
-            className="mx-auto w-40 rounded-xl shadow-lg"
+            src={book.cover}
+            alt={`Buch ${sign} 2027: ${book.title}`}
+            width={638}
+            height={906}
+            sizes="180px"
+            className="mx-auto w-44 rounded-xl shadow-2xl shadow-black/60 sm:w-full"
           />
           <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
+            <p className={eyebrowOnNight}>Dein Buch</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">
               {sign}, das war nur der Anfang
             </h2>
             <p className="mt-3 text-base leading-7 text-white/85">
-              Im Buch „Dein Sternzeichen in Balance“ findest du dein Profil als{" "}
-              {sign}, deinen Gegenpol {SIGN_OPPOSITE[sign]}, dein Mantra, sieben
-              Tage Praxis und den ganzen kosmischen Kalender 2027.
+              „{book.title}“ ist nur für {sign} geschrieben: dein Muster, Liebe
+              und Geld, wie du mit den anderen elf Zeichen klarkommst, und
+              zwölf Monatsseiten für dein Jahr 2027.
             </p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link href={bookHref} className={btnPrimary}>
-                Buch ansehen · {price}
+              <Link href={book.href} className={btnPrimary}>
+                Mein Buch ansehen · {eur.format(PRICE_SIGN_BOOK)}
               </Link>
-              <a
-                href="/downloads/Leseprobe-Dein-Sternzeichen-in-Balance.pdf"
-                download
-                className={btnOnNight}
-              >
-                Kostenlose Leseprobe
-              </a>
+              <Link href={BOOK_LANDING_PATH} className={btnOnNight}>
+                Alle zwölf Zeichen · {eur.format(BOOK_PRICE)}
+              </Link>
             </div>
             <p className="mt-3 text-sm text-lilac">
-              76 Seiten, digital zum Lesen und Ausdrucken. Kein gedrucktes Buch.
+              {SIGN_BOOK_PAGES} Seiten, digital zum Lesen und Ausdrucken. Kein
+              gedrucktes Buch.
             </p>
           </div>
         </div>

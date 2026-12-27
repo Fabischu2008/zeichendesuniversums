@@ -2,6 +2,7 @@ import {
   PRODUCT_ID_BOOK_BALANCE,
   PRODUCT_ID_BOOK_BALANCE_CALL,
 } from "@/lib/cms";
+import { signBookById } from "@/lib/sign-books";
 
 /**
  * Wortlaut der Pflicht-Checkbox, angelehnt an die Widerrufsbelehrung
@@ -14,6 +15,7 @@ export const DIGITAL_WITHDRAWAL_CONSENT_TEXT =
 export function productNeedsDigitalWithdrawalConsent(productId: string): boolean {
   return (
     productId === PRODUCT_ID_BOOK_BALANCE ||
-    productId === PRODUCT_ID_BOOK_BALANCE_CALL
+    productId === PRODUCT_ID_BOOK_BALANCE_CALL ||
+    signBookById(productId) !== null
   );
 }

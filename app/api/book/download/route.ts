@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { verifyBookAccessToken } from "@/lib/book-access-token";
 import {
-  BOOK_BALANCE_DOWNLOAD_NAME,
-  readBookBalancePdf,
+  bookDownloadName,
+  readBookPdf,
 } from "@/lib/book-file";
 import { getPaidBookCheckoutSessionInfo } from "@/lib/stripe-checkout-session";
 
@@ -17,11 +17,11 @@ export async function GET(req: Request) {
   }
 
   const session = await getPaidBookCheckoutSessionInfo(verified.sessionId);
-  if (!session.ok) {
+  if (!session.ok || !session.productId) {
     return NextResponse.json({ error: "Kauf nicht bestätigt." }, { status: 403 });
   }
 
-  const file = await readBookBalancePdf();
+  const file = await readBookPdf(session.productId);
   if (!file.ok) {
     return NextResponse.json({ error: file.message }, { status: 404 });
   }
@@ -30,7 +30,7 @@ export async function GET(req: Request) {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",
-      "Content-Disposition": `attachment; filename="${BOOK_BALANCE_DOWNLOAD_NAME}"`,
+      "Content-Disposition": `attachment; filename="${bookDownloadName(session.productId)}"`,
       "Content-Length": String(file.buffer.byteLength),
       "Cache-Control": "private, no-store",
     },

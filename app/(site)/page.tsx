@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EmailForm } from "@/components/EmailForm";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { SignBookShelf } from "@/components/SignBookShelf";
 import { SignPicker2027 } from "@/components/SignPicker2027";
 import {
   SITE_DESCRIPTION,
@@ -12,6 +13,7 @@ import {
   SOCIAL_PREVIEW_IMAGE,
   SOCIAL_PREVIEW_IMAGE_SIZE,
 } from "@/lib/brand";
+import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES } from "@/lib/sign-books";
 import {
   BOOK_CHECKOUT_HREF,
   BOOK_LANDING_PATH,
@@ -227,6 +229,19 @@ export default function HomePage() {
       </section>
 
       <section className={nightCard}>
+        <p className={eyebrowOnNight}>Neu</p>
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
+          Dein Sternzeichen hat jetzt sein eigenes Buch
+        </h2>
+        <p className="mb-6 mt-3 max-w-2xl text-base leading-7 text-white/85">
+          {SIGN_BOOK_PAGES} Seiten, nur für dein Zeichen geschrieben. Dein
+          Muster, Liebe und Geld, und dein Jahr 2027 Monat für Monat. Je{" "}
+          {eur(PRICE_SIGN_BOOK)}.
+        </p>
+        <SignBookShelf />
+      </section>
+
+      <section className={nightCard}>
         <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-10">
           <Image
             src="/images/book-preview/cover.jpg"
@@ -238,7 +253,7 @@ export default function HomePage() {
             className="mx-auto w-44 rounded-lg shadow-2xl shadow-black/60 sm:w-full"
           />
           <div>
-            <p className={eyebrowOnNight}>Das Buch</p>
+            <p className={eyebrowOnNight}>Alle zwölf Zeichen in einem Buch</p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
               Dein Sternzeichen in Balance
             </h2>
