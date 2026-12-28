@@ -52,12 +52,12 @@ const faqs: FaqItem[] = [
   {
     question: "Was, wenn ich meine Geburtszeit nicht kenne?",
     answer:
-      "Sonne und Mond werden auch ohne exakte Uhrzeit ungefähr richtig. Der Aszendent braucht die Geburtszeit – ohne sie kannst du das Vollprofil ohne Aszendent erhalten oder zuerst die Geburtszeit aus deiner Geburtsurkunde nachreichen.",
+      "Setz im Formular den Haken bei „Ich kenne meine Geburtszeit nicht“. Dann siehst du Sonne und Mond. Für Aszendent und Häuser brauchst du die Uhrzeit. Sie steht oft in der Geburtsurkunde oder beim Standesamt.",
   },
   {
     question: "Was kostet das Geburtshoroskop?",
     answer:
-      "Die Berechnung im Tool ist kostenlos. Nur der ausführliche Vollreport ist kostenpflichtig.",
+      "Nichts. Berechnung und vollständiges Profil sind kostenlos. Geld kostet auf dieser Website nur das Buch zu deinem Sternzeichen.",
   },
 ];
 
@@ -70,9 +70,8 @@ export default function GeburtshoroskopLandingPage() {
         title="Sonne, Mond & Aszendent kostenlos berechnen"
       >
         <p>
-          Gib Datum, Uhrzeit und Geburtsort ein und starte direkt dein
-          vollständiges Geburtshoroskop. Ohne E-Mail, ohne Anmeldung, ohne
-          Zahlung.
+          Gib deine Geburtsdaten ein und lies sofort dein Horoskop. Ohne
+          E-Mail, ohne Anmeldung, ohne Zahlung.
         </p>
         <LandingHeroCtas />
       </PageIntro>

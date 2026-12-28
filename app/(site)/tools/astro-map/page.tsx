@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { btnPrimary } from "@/lib/ui";
+import { btnPrimary, inlineLink } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
@@ -174,18 +175,18 @@ function AstroMapSvg({
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      className="h-auto w-full rounded-2xl border border-black/10 bg-gradient-to-b from-violet-200 via-violet-100 to-violet-50 dark:border-white/15 dark:from-slate-900 dark:via-slate-900 dark:to-slate-950"
+      className="h-auto w-full rounded-2xl border border-gold/45 bg-night text-white"
       role="img"
       aria-label="Astro-Landkarte mit planetaren Linien"
     >
       <defs>
         <linearGradient id="oceanGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#dbeafe" />
-          <stop offset="100%" stopColor="#bfdbfe" />
+          <stop offset="0%" stopColor="#140b26" />
+          <stop offset="100%" stopColor="#221440" />
         </linearGradient>
         <linearGradient id="landGradient" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e5e7eb" />
-          <stop offset="100%" stopColor="#d1d5db" />
+          <stop offset="0%" stopColor="#4a3678" />
+          <stop offset="100%" stopColor="#3a2963" />
         </linearGradient>
       </defs>
 
@@ -231,7 +232,7 @@ function AstroMapSvg({
       <path
         d={landPath}
         fill="url(#landGradient)"
-        stroke="#94a3b8"
+        stroke="#8f7bbd"
         strokeOpacity="0.95"
         strokeWidth="0.9"
       />
@@ -241,7 +242,7 @@ function AstroMapSvg({
           key={`country-${idx}`}
           d={d}
           fill="none"
-          stroke="#64748b"
+          stroke="#c9bedf"
           strokeOpacity="0.28"
           strokeWidth="0.45"
         />
@@ -491,19 +492,18 @@ export default function AstroMapToolPage() {
  <div className="mx-auto max-w-5xl space-y-12">
  <PageIntro
  back={{ href:"/tools", label:"Zur Themenwahl" }}
- eyebrow="Tool · Astro-Landkarte"
- title="Deine planetaren Linien auf der Weltkarte"
+ eyebrow="Rechner · Astro-Karte"
+ title="Welche Orte tun dir gut?"
  >
  <p>
- Auf dieser Karte siehst du, wo deine Themen weltweit besonders aktiviert
- werden. MC/IC zeigen Orte für Karriere und Wurzeln, AC/DC zeigen
- persönliche Wirkung und Beziehungsdynamik.
+ Gib deine Geburtsdaten ein. Die Karte zeigt dir Orte, die in der
+ Astrologie für Beruf, Zuhause, Auftreten und Beziehung stehen.
  </p>
  </PageIntro>
 
  <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
  <h2 className="text-lg font-semibold tracking-tight">
- Schritt 2 · Geburtsdaten eingeben
+ Schritt 1 · Geburtsdaten eingeben
  </h2>
  <div className="mt-6 grid gap-6 md:grid-cols-2">
  <label className="space-y-2">
@@ -535,7 +535,7 @@ export default function AstroMapToolPage() {
 
  <div className="mt-6">
  <label className="space-y-2">
- <span className="text-sm font-medium">Geburtsort (DACH)</span>
+ <span className="text-sm font-medium">Geburtsort</span>
  <input
  value={query}
  onChange={(e) => {
@@ -580,6 +580,13 @@ export default function AstroMapToolPage() {
  </div>
  ) : null}
  </div>
+        <p className="mt-4 text-sm text-black/65">
+          Ohne Geburtszeit geht es hier leider nicht. Dein{" "}
+          <Link href="/tools/birth-chart" className={inlineLink}>
+            Horoskop
+          </Link>{" "}
+          kannst du aber auch ohne Uhrzeit berechnen.
+        </p>
 
  <button
  type="button"
@@ -596,7 +603,7 @@ export default function AstroMapToolPage() {
         className="scroll-mt-24 space-y-6 rounded-3xl border border-black/5 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-white/5"
       >
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Schritt 3 · Deine Kartenlinien
+          Schritt 2 · Deine Kartenlinien
         </h2>
 
         {error ? <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p> : null}

@@ -36,7 +36,7 @@ export function Hero({
       <section className="relative isolate -mx-4 -mt-8 overflow-hidden rounded-b-3xl bg-night sm:mx-0 sm:mt-0 sm:min-h-[min(520px,72vh)] sm:rounded-3xl sm:border sm:border-gold/30">
         {/* Handy: Bild oben, Text darunter auf ruhigem Grund. So bleibt das Motiv
             sichtbar. Ab `sm` liegt der Text auf dem Bild. */}
-        <div className="relative h-72 sm:absolute sm:inset-0 sm:h-auto">
+        <div className="relative h-44 sm:absolute sm:inset-0 sm:h-auto">
           {imageSrcMobile ? (
             <>
               <Image
@@ -79,7 +79,7 @@ export function Hero({
             className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent via-60% to-night sm:bg-gradient-to-r sm:from-night/80 sm:via-night/40 sm:via-50% sm:to-transparent"
           />
         </div>
-        <div className="relative z-10 max-w-2xl px-6 pb-8 pt-1 sm:p-10 lg:p-12">
+        <div className="relative z-10 max-w-2xl px-6 pb-7 pt-1 sm:p-10 lg:p-12">
           <p className="text-base font-medium text-gold sm:text-lg">
             {eyebrow}
           </p>

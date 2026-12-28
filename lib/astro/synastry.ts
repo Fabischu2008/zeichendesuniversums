@@ -236,7 +236,7 @@ export function buildSynastryReport(input: {
       ? `Aus astrologischer Sicht gibt es ${aspects.length} markante Winkel zwischen euren klassischen Paar-Planeten (Sonne bis Saturn) – die stärksten siehst du unten.`
       : "Zwischen den berechneten Planetenlagen gibt es in der gewählten Orb-Toleranz keine klassischen Hauptaspekte – das heißt nicht „weniger Paar-Potenzial“, sondern andere Schwerpunkte (z. B. Häuser, langsame Planeten).";
 
-  const summary = `Sonnenzeichen: **${sunA}** trifft auf **${sunB}**. Die folgende Auswertung basiert auf **Synastry**: echten Planetenpositionen zum Geburtszeitpunkt und -ort beider Personen, verglichen über Aspekte (Winkel) zwischen Sonne, Mond, Merkur, Venus, Mars, Jupiter und Saturn.`;
+  const summary = `Sonnenzeichen: **${sunA}** trifft auf **${sunB}**. Die folgende Auswertung vergleicht eure beiden Horoskope (**Synastrie**): mit echten Planetenpositionen zum Geburtszeitpunkt und -ort beider Personen und den Winkeln zwischen Sonne, Mond, Merkur, Venus, Mars, Jupiter und Saturn.`;
 
   const sections: { title: string; body: string }[] = [
     {
@@ -449,7 +449,7 @@ export function buildDeepCompatibilityReport(input: {
     { key: "trust", label: "Vertrauen", score: trustScore },
     { key: "conflict", label: "Konfliktkompetenz", score: conflictScore },
     { key: "growth", label: "Entwicklungspotenzial", score: growthScore },
-    { key: "purpose", label: "Vision/Meaning", score: purposeScore },
+    { key: "purpose", label: "Gemeinsamer Sinn", score: purposeScore },
     { key: "longterm", label: "Langfristigkeit", score: longTermScore },
   ];
 

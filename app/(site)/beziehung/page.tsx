@@ -43,7 +43,7 @@ const steps = [
   {
     step: "1",
     title: "Kurz eintragen",
-    body: "Vorname, Nachname und E‑Mail – Telefon nur, wenn du magst.",
+    body: "Nur deine E-Mail-Adresse, mehr nicht.",
   },
   {
     step: "2",
@@ -64,7 +64,7 @@ const relationshipFaqs = [
       "Ja. Du trägst dich kurz ein und bekommst danach direkten Zugriff auf das kostenlose PDF.",
   },
   {
-    question: "Für wen ist das Beziehungs-Freebie gedacht?",
+    question: "Für wen ist das Beziehungs-Guide gedacht?",
     answer:
       "Für Singles, Dating-Phasen und Partnerschaften - immer dann, wenn du eure Dynamik klarer verstehen willst.",
   },
@@ -242,7 +242,7 @@ export default function BeziehungLandingPage() {
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Häufige Fragen zum Beziehungs-Freebie
+            Häufige Fragen zum Beziehungs-Guide
           </h2>
         </div>
         <div className="mt-6 space-y-3">

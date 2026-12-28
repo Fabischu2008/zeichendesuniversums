@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { PageIntro } from "@/components/PageIntro";
+import { inlineLink } from "@/lib/ui";
 import { AstroProfileDisplay } from "@/components/AstroProfileDisplay";
 import {
   mergeAstroSession,
@@ -305,26 +308,23 @@ export default function BirthChartProfilePage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       {showReportOnly ? null : showVollLoading ? (
-        <section className="rounded-3xl border border-black/5 bg-white/60 p-8 text-center dark:border-white/10 dark:bg-white/5">
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            Dein astrologisches Profil
-          </h1>
-          <p className="mt-4 text-sm text-black/70 dark:text-white/70">
-            Profil wird geladen...
-          </p>
-        </section>
+        <PageIntro eyebrow="Rechner · Geburtshoroskop" title="Dein astrologisches Profil">
+          <p>Dein Profil wird geladen…</p>
+        </PageIntro>
       ) : (
-      <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Dein astrologisches Profil
-        </h1>
-        <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-          Vollständige Auswertung: Archetyp, Elemente, Häuser, Planeten, Knoten,
-          Lilith und Glückspunkt. Komplett kostenlos - Daten bleiben in diesem
-          Browser gespeichert.
+      <>
+      <PageIntro
+        back={{ href: "/tools/birth-chart", label: "Zum Rechner" }}
+        eyebrow="Rechner · Geburtshoroskop"
+        title="Dein astrologisches Profil"
+      >
+        <p>
+          Dein ganzes Horoskop mit allen Planeten und Häusern. Kostenlos, und
+          deine Daten bleiben in diesem Browser gespeichert.
         </p>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+      </PageIntro>
+      <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
+        <div className="grid gap-4 md:grid-cols-2">
           <label className="space-y-2">
             <span className="text-sm font-medium">Geburtsdatum</span>
             <input
@@ -393,12 +393,20 @@ export default function BirthChartProfilePage() {
             type="button"
             onClick={() => void calculateProfile()}
             disabled={!canCalculate || profileLoading}
-            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-2xl bg-gold px-5 text-sm font-medium text-night hover:bg-gold-bright disabled:opacity-60"
+            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright disabled:opacity-60"
           >
             {profileLoading ? "Erstelle Profil…" : "Profil berechnen & speichern"}
           </button>
         ) : null}
+        <p className="mt-4 text-sm text-black/65">
+          Du kennst deine Geburtszeit nicht?{" "}
+          <Link href="/tools/birth-chart" className={inlineLink}>
+            Hier geht es ohne Uhrzeit
+          </Link>
+          .
+        </p>
       </section>
+      </>
       )}
 
       {profileError ? (

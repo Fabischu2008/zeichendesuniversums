@@ -96,7 +96,7 @@ export default function FreebiePage() {
               <li>• Warum du unter Stress so reagierst wie du reagierst</li>
               <li>• Welche Beziehungsmuster dich wiederholen (und warum)</li>
               <li>• Wie du deine Stärken gezielt im Alltag nutzt</li>
-              <li>• 3 konkrete Next Steps, die du sofort umsetzen kannst</li>
+              <li>• 3 einfache Schritte, die du sofort umsetzen kannst</li>
             </ul>
           </div>
 
@@ -136,7 +136,7 @@ export default function FreebiePage() {
             />
           </div>
           <p className="mt-4 text-xs text-black/65 dark:text-white/50">
-            Vorname, Nachname, E-Mail und optional Telefonnummer.
+            Du brauchst nur deine E-Mail-Adresse.
           </p>
         </div>
       </div>
@@ -147,7 +147,7 @@ export default function FreebiePage() {
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Häufige Fragen zum Sternzeichen-Freebie
+            Häufige Fragen zum Sternzeichen-Guide
           </h2>
         </div>
         <div className="mt-6 space-y-3">

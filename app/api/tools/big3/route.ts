@@ -36,6 +36,28 @@ export async function POST(req: Request) {
         { status: 400 },
       );
     }
+    // Ohne Geburtszeit: Sonne und Mond über den ganzen Tag. Wechselt das Zeichen
+    // an diesem Tag, nennen wir beide statt eines zu raten.
+    if (!time) {
+      const start = DateTime.fromISO(date, { zone: "Europe/Berlin" });
+      if (!start.isValid) {
+        return NextResponse.json({ message: "Ungültiges Datum." }, { status: 400 });
+      }
+      const ends = [start.startOf("day"), start.endOf("day")].map((d) => d.toJSDate());
+      const suns = ends.map((d) =>
+        signFromEclipticLongitude(Astronomy.SunPosition(new Astronomy.AstroTime(d)).elon),
+      );
+      const moons = ends.map((d) =>
+        signFromEclipticLongitude(
+          Astronomy.Ecliptic(Astronomy.GeoVector(Astronomy.Body.Moon, d, true)).elon,
+        ),
+      );
+      return NextResponse.json({
+        sun: [...new Set(suns)].join(" oder "),
+        moon: [...new Set(moons)].join(" oder "),
+        ascendant: null,
+      });
+    }
     if (!/^\d{2}:\d{2}$/.test(time)) {
       return NextResponse.json({ message: "Ungültige Zeit." }, { status: 400 });
     }

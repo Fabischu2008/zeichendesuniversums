@@ -3,10 +3,10 @@ import { ELEMENT_BY_SIGN, type Element } from "@/lib/astro/profile";
 import type { ZodiacSign } from "@/lib/astro/signs";
 
 const ELEMENT_BAR: Record<Element, string> = {
-  Feuer: "bg-orange-500/85",
-  Erde: "bg-amber-800/75",
-  Luft: "bg-sky-500/75",
-  Wasser: "bg-blue-600/75",
+  Feuer: "bg-gold",
+  Erde: "bg-gold-ink",
+  Luft: "bg-lilac",
+  Wasser: "bg-[#3b6fd4]",
 };
 
 function elementMixFromBig3(sun: ZodiacSign, moon: ZodiacSign, asc: ZodiacSign) {

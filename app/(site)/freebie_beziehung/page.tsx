@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 
 const freebieBeziehungFaqs = [
   {
-    question: "Ist das Beziehungs-Freebie kostenlos?",
+    question: "Ist das Beziehungs-Guide kostenlos?",
     answer:
       "Ja. Du trägst dich kurz ein und kannst das PDF danach direkt herunterladen.",
   },
@@ -63,7 +63,7 @@ const freebieBeziehungFaqs = [
   {
     question: "Was ist ein sinnvoller nächster Schritt danach?",
     answer:
-      "Nach dem Freebie kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch für dein Sternzeichen tiefer einsteigen.",
+      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch für dein Sternzeichen tiefer einsteigen.",
   },
 ] as const;
 
@@ -111,7 +111,7 @@ export default function FreebieBeziehungPage() {
           </div>
 
           <div className="rounded-3xl border border-black/5 bg-white p-5 text-sm sm:p-6 dark:border-white/10 dark:bg-white/5">
-            <p className="text-sm font-semibold tracking-tight">Quick Preview</p>
+            <p className="text-sm font-semibold tracking-tight">Kurzer Einblick</p>
             <p className="mt-2 text-sm text-black/70 dark:text-white/70">
               Beispiel‑Ausschnitt:
             </p>
@@ -144,7 +144,7 @@ export default function FreebieBeziehungPage() {
             />
           </div>
           <p className="mt-4 text-xs text-black/65 dark:text-white/50">
-            Vorname, Nachname, E-Mail und optional Telefonnummer.
+            Du brauchst nur deine E-Mail-Adresse.
           </p>
         </div>
       </div>
@@ -155,7 +155,7 @@ export default function FreebieBeziehungPage() {
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
-            Häufige Fragen zum Beziehungs-Freebie
+            Häufige Fragen zum Beziehungs-Guide
           </h2>
         </div>
         <div className="mt-6 space-y-3">
