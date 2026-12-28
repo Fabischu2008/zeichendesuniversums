@@ -67,6 +67,9 @@ export default function LinksPage() {
             <Link href={BOOK_LANDING_PATH} className={btnOnNight}>
               Mein Sternzeichen-Buch
             </Link>
+            <Link href="/liebes-test" className={btnOnNight}>
+              Liebes-Test machen
+            </Link>
             <Link href="/tools/birth-chart" className={btnOnNight}>
               Aszendent kostenlos berechnen
             </Link>

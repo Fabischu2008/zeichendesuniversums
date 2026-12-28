@@ -76,6 +76,11 @@ const freebies = [
     href: "/tools/compatibility",
   },
   {
+    title: "Der Liebes-Test",
+    body: "Warum gerätst du immer an dieselben? Finde dein Muster.",
+    href: "/liebes-test",
+  },
+  {
     title: "Kostenloser Guide",
     body: "Ein kurzer Guide zu dir und deinem Horoskop.",
     href: "/freebie",
@@ -175,7 +180,7 @@ export default function HomePage() {
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Kostenlos ausprobieren
         </h2>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-3 sm:gap-4">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4">
           {freebies.map((item) => (
             <li key={item.href}>
               <Link
