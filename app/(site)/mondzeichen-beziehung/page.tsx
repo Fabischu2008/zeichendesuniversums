@@ -118,10 +118,10 @@ export default function MondzeichenBeziehungPage() {
             Mondzeichen jetzt berechnen
           </Link>
           <Link
-            href="/beziehung"
+            href="/astrologie-beziehungstipps"
             className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
           >
-            Zum Beziehungs-Guide
+            7 Beziehungstipps lesen
           </Link>
         </div>
       </section>
