@@ -38,8 +38,7 @@ const columns = [
     heading: "Angebot",
     links: [
       { href: BOOK_LANDING_PATH, label: "Dein Sternzeichen-Buch" },
-      { href: "/freebie-auswahl", label: "Kostenlose Guides" },
-      { href: "/beziehung", label: "Beziehung & Paaranalyse" },
+      { href: "/freebie", label: "Kostenloser Guide" },
     ],
   },
 ] as const;

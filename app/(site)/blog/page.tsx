@@ -61,7 +61,7 @@ export default function BlogPage() {
           Artikel zu Sternzeichen, Horoskop und Beziehung. Du willst gleich
           rechnen? Hier geht es zum{" "}
           <Link href="/geburtshoroskop-erstellen">Geburtshoroskop</Link> und zur{" "}
-          <Link href="/beziehung">Paaranalyse</Link>.
+          <Link href="/tools/compatibility">Paaranalyse</Link>.
         </p>
       </PageIntro>
 
@@ -85,10 +85,10 @@ export default function BlogPage() {
           </p>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
-              href="/freebie-auswahl"
+              href="/freebie"
               className="group inline-flex h-12 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition hover:-translate-y-0.5 hover:bg-gold-bright"
             >
-              Kostenlos mit Guides starten
+              Kostenlosen Guide holen
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">
                 →
               </span>

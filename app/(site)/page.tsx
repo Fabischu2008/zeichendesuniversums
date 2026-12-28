@@ -77,8 +77,8 @@ const freebies = [
   },
   {
     title: "Kostenloser Guide",
-    body: "Ein kurzer Guide zu dir oder zu deiner Beziehung.",
-    href: "/freebie-auswahl",
+    body: "Ein kurzer Guide zu dir und deinem Horoskop.",
+    href: "/freebie",
   },
 ] as const;
 
@@ -96,7 +96,7 @@ const homeFaqs = [
   {
     question: "Was ist hier kostenlos?",
     answer:
-      "Dein Wort für 2027, alle Rechner und die Guides. Nur das Buch kostet etwas.",
+      "Dein Wort für 2027, alle Rechner und der Guide. Nur das Buch kostet etwas.",
   },
 ] as const;
 

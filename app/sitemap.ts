@@ -22,22 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: absoluteUrl("/freebie"), lastModified: now, changeFrequency: "monthly" },
     {
-      url: absoluteUrl("/freebie-auswahl"),
-      lastModified: now,
-      changeFrequency: "monthly",
-    },
-    {
       url: absoluteUrl("/sternzeichen"),
-      lastModified: now,
-      changeFrequency: "monthly",
-    },
-    {
-      url: absoluteUrl("/beziehung"),
-      lastModified: now,
-      changeFrequency: "monthly",
-    },
-    {
-      url: absoluteUrl("/freebie_beziehung"),
       lastModified: now,
       changeFrequency: "monthly",
     },

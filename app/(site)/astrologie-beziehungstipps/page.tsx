@@ -21,7 +21,7 @@ const faqs: FaqItem[] = [
   {
     question: "Was ist der nächste Schritt nach den Tipps?",
     answer:
-      "Für mehr Tiefe kannst du den Beziehungs-Guide nutzen oder direkt eine astrologische Paaranalyse starten.",
+      "Für mehr Tiefe kannst du eine kostenlose astrologische Paaranalyse starten.",
   },
 ];
 
@@ -119,10 +119,7 @@ export default function AstrologieBeziehungstippsPage() {
           <li>• Du setzt konkrete Schritte um statt nur weiter zu grübeln.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/beziehung" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
-            Kostenloses Beziehungs-PDF
-          </Link>
-          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10">
+          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
             Paaranalyse starten
           </Link>
         </div>

@@ -26,16 +26,20 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      {
-        source: "/partnerschaft",
-        destination: "/freebie_beziehung",
-        permanent: true,
-      },
-      {
-        source: "/partnerschaft/download",
-        destination: "/freebie_beziehung/download",
-        permanent: true,
-      },
+      // Das Beziehungs-Freebie gibt es nicht mehr. Alte Links führen zur Paaranalyse.
+      ...[
+        "/partnerschaft",
+        "/partnerschaft/download",
+        "/beziehung",
+        "/freebie_beziehung",
+        "/freebie_beziehung/download",
+        "/downloads/Partnerschaft_Freebie.pdf",
+      ].map((source) => ({
+        source,
+        destination: "/tools/compatibility",
+        permanent: false,
+      })),
+      { source: "/freebie-auswahl", destination: "/freebie", permanent: false },
       {
         source: "/test",
         destination: "/",
