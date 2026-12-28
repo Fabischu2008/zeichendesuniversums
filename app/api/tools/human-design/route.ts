@@ -21,6 +21,7 @@ export async function POST(req: Request) {
           date?: unknown;
           time?: unknown;
           location?: unknown;
+          clock?: unknown;
         }
       | null;
 
@@ -44,13 +45,24 @@ export async function POST(req: Request) {
     }
 
     const tz = tzLookup(location.lat, location.lon);
-    const local = DateTime.fromISO(`${date}T${time}`, { zone: tz });
-    if (!local.isValid) {
+    const parsed = DateTime.fromISO(`${date}T${time}`, { zone: tz });
+    if (!parsed.isValid) {
       return NextResponse.json(
         { message: "Zeit konnte nicht verarbeitet werden." },
         { status: 400 },
       );
     }
+
+    // Bei der Umstellung auf Winterzeit gibt es eine Stunde doppelt. Frühere
+    // Uhrzeit = Sommerzeit, spätere = Winterzeit. Ohne Wahl gilt Winterzeit.
+    const options = parsed
+      .getPossibleOffsets()
+      .sort((a, b) => a.toMillis() - b.toMillis());
+    const ambiguous = options.length > 1;
+    const clock = body?.clock === "summer" ? "summer" : "winter";
+    const local = ambiguous
+      ? options[clock === "summer" ? 0 : options.length - 1]!
+      : parsed;
 
     const utc = local.toUTC();
     const utcIso = utc.toISO();
@@ -67,7 +79,12 @@ export async function POST(req: Request) {
     return NextResponse.json({
       ok: true,
       result,
-      meta: { tz, utc: utcIso, place: location.name },
+      meta: {
+        tz,
+        utc: utcIso,
+        place: location.name,
+        doubledHour: ambiguous ? clock : null,
+      },
     });
   } catch (e) {
     const message =

@@ -12,7 +12,7 @@ import {
   type HumanDesignResult,
   type HumanDesignType,
 } from "@/lib/tools/human-design";
-import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight, inlineLink } from "@/lib/ui";
+import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight, inlineLink, choiceButton } from "@/lib/ui";
 
 type Place = {
   id: string;
@@ -129,6 +129,8 @@ const DEFINITION_COPY: Record<string, string> = {
   "Quadruple Split Definition":
     "Deine definierten Bereiche bilden vier Gruppen. Du brauchst Zeit, bis alle Teile zusammenfinden.",
 };
+
+type Clock = "summer" | "winter";
 
 function profileCopy(profile: string): { title: string; text: string } {
   const [rawA, rawB] = profile.split("/");
@@ -301,14 +303,14 @@ function ResultView({
           Tor und Linie. Persönlichkeit ist die bewusste Seite, Design die unbewusste.
         </p>
         <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[18rem] border-separate border-spacing-0 text-left text-sm">
+          <table className="w-full border-separate border-spacing-0 text-left text-sm">
             <thead>
-              <tr className="text-xs uppercase tracking-[0.14em] text-black/65">
-                <th className="border-b border-black/10 px-3 py-2 font-semibold">Planet</th>
-                <th className="border-b border-black/10 px-3 py-2 font-semibold text-violet-700">
+              <tr className="text-[11px] uppercase tracking-normal text-black/65 sm:text-xs sm:tracking-[0.14em]">
+                <th className="border-b border-black/10 px-1.5 py-2 sm:px-3 font-semibold">Planet</th>
+                <th className="border-b border-black/10 px-1.5 py-2 sm:px-3 font-semibold text-violet-700">
                   Persönlichkeit
                 </th>
-                <th className="border-b border-black/10 px-3 py-2 font-semibold text-[#241338]">
+                <th className="border-b border-black/10 px-1.5 py-2 sm:px-3 font-semibold text-[#241338]">
                   Design
                 </th>
               </tr>
@@ -318,11 +320,11 @@ function ResultView({
                 const designRow = design[index];
                 return (
                   <tr key={row.name}>
-                    <th className="border-b border-black/5 px-3 py-2.5 font-medium">{row.name}</th>
-                    <td className="border-b border-black/5 px-3 py-2.5 tabular-nums text-violet-800">
+                    <th className="border-b border-black/5 px-1.5 py-2.5 sm:px-3 font-medium">{row.name}</th>
+                    <td className="border-b border-black/5 px-1.5 py-2.5 sm:px-3 tabular-nums text-violet-800">
                       {row.gate}.{row.line}
                     </td>
-                    <td className="border-b border-black/5 px-3 py-2.5 tabular-nums">
+                    <td className="border-b border-black/5 px-1.5 py-2.5 sm:px-3 tabular-nums">
                       {designRow ? `${designRow.gate}.${designRow.line}` : "–"}
                     </td>
                   </tr>
@@ -403,6 +405,8 @@ export default function HumanDesignToolPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<HumanDesignResult | null>(null);
+  /** Gesetzt, wenn es die Uhrzeit wegen der Zeitumstellung zweimal gab. */
+  const [doubledHour, setDoubledHour] = useState<Clock | null>(null);
   const resultRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
@@ -462,11 +466,11 @@ export default function HumanDesignToolPage() {
     [birthdate, birthtime, place],
   );
 
-  async function calculate() {
+  async function calculate(clock?: Clock) {
     if (!place) return;
     setLoading(true);
     setError(null);
-    setResult(null);
+    if (!clock) setResult(null);
 
     try {
       const res = await fetch("/api/tools/human-design", {
@@ -475,6 +479,7 @@ export default function HumanDesignToolPage() {
         body: JSON.stringify({
           date: birthdate,
           time: birthtime,
+          ...(clock ? { clock } : {}),
           location: {
             name: place.city || place.label,
             lat: place.lat,
@@ -487,12 +492,14 @@ export default function HumanDesignToolPage() {
       const parsed = safeJsonParse(raw);
       const data = (parsed && typeof parsed === "object" ? parsed : {}) as {
         result?: HumanDesignResult;
+        meta?: { doubledHour?: Clock | null };
         message?: string;
       };
       if (!res.ok || !data.result) {
         throw new Error(data.message || `Berechnung fehlgeschlagen (HTTP ${res.status}).`);
       }
       setResult(data.result);
+      setDoubledHour(data.meta?.doubledHour ?? null);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Unbekannter Fehler");
     } finally {
@@ -626,12 +633,48 @@ export default function HumanDesignToolPage() {
         ) : null}
 
         {result ? (
-          <ResultView
-            result={result}
-            birthdate={birthdate}
-            birthtime={birthtime}
-            placeLabel={selectedLabel}
-          />
+          <div className="space-y-8">
+            {doubledHour ? (
+              <div className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6">
+                <p className="font-heading text-lg font-semibold">
+                  Diese Uhrzeit gab es zweimal
+                </p>
+                <p className="mt-2 text-base leading-7 text-black/75">
+                  In dieser Nacht wurde die Uhr zurückgestellt. Gerade rechnen
+                  wir mit der{" "}
+                  {doubledHour === "summer"
+                    ? "Sommerzeit, also vor der Umstellung"
+                    : "Winterzeit, also nach der Umstellung"}
+                  . Du weißt es genauer? Dann wähle hier.
+                </p>
+                <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                  {(
+                    [
+                      ["summer", "Vor der Umstellung"],
+                      ["winter", "Nach der Umstellung"],
+                    ] as const
+                  ).map(([clock, label]) => (
+                    <button
+                      key={clock}
+                      type="button"
+                      aria-pressed={doubledHour === clock}
+                      disabled={loading}
+                      onClick={() => void calculate(clock)}
+                      className={`${choiceButton(doubledHour === clock)} text-base font-semibold`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            <ResultView
+              result={result}
+              birthdate={birthdate}
+              birthtime={birthtime}
+              placeLabel={selectedLabel}
+            />
+          </div>
         ) : (
           <p className="rounded-2xl border border-black/10 bg-white/80 p-5 text-sm text-black/65 dark:border-white/10 dark:bg-white/5 dark:text-white/65">
             Trag deine Geburtsdaten ein und berechne dein Design, um den
