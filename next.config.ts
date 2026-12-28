@@ -26,7 +26,7 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
-      // Das Beziehungs-Freebie gibt es nicht mehr. Alte Links führen zur Paaranalyse.
+      // Das Beziehungs-Freebie gibt es nicht mehr. Alte Links führen zum Liebes-Test.
       ...[
         "/partnerschaft",
         "/partnerschaft/download",
@@ -36,7 +36,7 @@ const nextConfig: NextConfig = {
         "/downloads/Partnerschaft_Freebie.pdf",
       ].map((source) => ({
         source,
-        destination: "/tools/compatibility",
+        destination: "/liebes-test",
         permanent: false,
       })),
       { source: "/freebie-auswahl", destination: "/freebie", permanent: false },

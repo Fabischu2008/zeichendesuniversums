@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly" as const,
     })),
+    { url: absoluteUrl("/liebes-test"), lastModified: now, changeFrequency: "monthly" },
     { url: absoluteUrl("/freebie"), lastModified: now, changeFrequency: "monthly" },
     {
       url: absoluteUrl("/sternzeichen"),

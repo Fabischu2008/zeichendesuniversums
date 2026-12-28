@@ -122,6 +122,9 @@ export default function AstrologieBeziehungstippsPage() {
           <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
             Paaranalyse starten
           </Link>
+          <Link href="/liebes-test" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5">
+            Liebes-Test machen
+          </Link>
         </div>
       </section>
 
