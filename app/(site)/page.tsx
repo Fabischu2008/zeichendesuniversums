@@ -118,7 +118,7 @@ const sampleBooks = [
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-10 sm:gap-14">
+    <div className="flex flex-col gap-6 sm:gap-14">
       <JsonLd id="jsonld-home-faq" data={homeFaqJsonLd} />
       <Hero
         eyebrow="Kostenlos, ohne Anmeldung"
@@ -226,7 +226,6 @@ export default function HomePage() {
               source="homepage_newsletter"
               redirectTo={null}
               submitLabel="Kostenlos eintragen"
-              emailOnly
             />
           </div>
         </div>

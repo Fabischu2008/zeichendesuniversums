@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
+import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { isZodiacSign } from "@/lib/astro/signs";
 import { btnPrimary } from "@/lib/ui";
-import { year2027Href } from "@/lib/year-2027";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
@@ -35,6 +34,7 @@ export default function BirthChartToolPage() {
   const [birthdate, setBirthdate] = useState("");
   const [birthtime, setBirthtime] = useState("");
 
+  const [noTime, setNoTime] = useState(false);
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
   const [place, setPlace] = useState<Place | null>(null);
@@ -46,7 +46,7 @@ export default function BirthChartToolPage() {
   const [big3, setBig3] = useState<null | {
     sun: string;
     moon: string;
-    ascendant: string;
+    ascendant: string | null;
     meta?: { tz?: string; utc?: string };
   }>(null);
 
@@ -56,6 +56,7 @@ export default function BirthChartToolPage() {
   function resetInputs() {
     setBirthdate("");
     setBirthtime("");
+    setNoTime(false);
     setQuery("");
     setPlaces([]);
     setPlace(null);
@@ -127,13 +128,12 @@ export default function BirthChartToolPage() {
   const canCalculate = useMemo(() => {
     return Boolean(
       /^\d{4}-\d{2}-\d{2}$/.test(birthdate) &&
-        /^\d{2}:\d{2}$/.test(birthtime) &&
-        place,
+        (noTime || (/^\d{2}:\d{2}$/.test(birthtime) && place)),
     );
-  }, [birthdate, birthtime, place]);
+  }, [birthdate, birthtime, noTime, place]);
 
   async function calculate() {
-    if (!place) return;
+    if (!noTime && !place) return;
     setCalcLoading(true);
     setCalcError(null);
     setBig3(null);
@@ -143,13 +143,17 @@ export default function BirthChartToolPage() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           date: birthdate,
-          time: birthtime,
-          location: {
-            name: place.city || place.label,
-            lat: place.lat,
-            lon: place.lon,
-            countryCode: place.countryCode,
-          },
+          ...(noTime || !place
+            ? {}
+            : {
+                time: birthtime,
+                location: {
+                  name: place.city || place.label,
+                  lat: place.lat,
+                  lon: place.lon,
+                  countryCode: place.countryCode,
+                },
+              }),
         }),
       });
       const raw = await res.text();
@@ -158,7 +162,7 @@ export default function BirthChartToolPage() {
         | {
             sun: string;
             moon: string;
-            ascendant: string;
+            ascendant: string | null;
             meta?: { tz?: string; utc?: string };
           }
         | { message?: string; raw?: string; _nonJson?: boolean };
@@ -175,12 +179,14 @@ export default function BirthChartToolPage() {
         throw new Error("Unerwartete Antwort vom Server.");
       }
       setBig3(data);
-      mergeAstroSession({
-        birthdate,
-        birthtime,
-        place,
-        big3: data,
-      });
+      if (!noTime && place && data.ascendant) {
+        mergeAstroSession({
+          birthdate,
+          birthtime,
+          place,
+          big3: { ...data, ascendant: data.ascendant },
+        });
+      }
     } catch (e) {
       setCalcError(e instanceof Error ? e.message : "Unbekannter Fehler");
     } finally {
@@ -192,21 +198,21 @@ export default function BirthChartToolPage() {
     <div className="mx-auto w-full max-w-3xl space-y-8">
       <PageIntro
         back={{ href: "/tools", label: "Zur Themenwahl" }}
-        eyebrow="Tool · Geburtshoroskop"
-        title="Dein Geburtshoroskop – direkt zum vollen Profil"
+        eyebrow="Rechner · Geburtshoroskop"
+        title="Dein Geburtshoroskop"
       >
         <p>
-          Gib deine Geburtsdaten ein und berechne dein kostenloses Gesamtprofil
-          – ohne Vorschau-Schritt.
+          Gib deine Geburtsdaten ein und lies sofort dein Horoskop. Kostenlos und
+          ohne Anmeldung.
         </p>
       </PageIntro>
 
       <section className="rounded-2xl border border-black/5 bg-white/60 p-4 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-lg font-semibold tracking-tight">
-          Schritt 2 · Geburtsdaten
+          Schritt 1 · Geburtsdaten
         </h2>
         <p className="mt-1 text-sm text-black/60 dark:text-white/60">
-          Für exakte Berechnung brauchen wir Datum, Uhrzeit und Ort weltweit.
+          Je genauer die Uhrzeit, desto genauer dein Aszendent.
         </p>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <label className="min-w-0 space-y-2">
@@ -222,6 +228,7 @@ export default function BirthChartToolPage() {
             />
           </label>
 
+          {noTime ? null : (
           <label className="min-w-0 space-y-2">
             <span className="text-sm font-medium">Geburtszeit</span>
             <input
@@ -234,8 +241,30 @@ export default function BirthChartToolPage() {
               className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm box-border dark:border-white/15 dark:bg-black/20"
             />
           </label>
+          )}
         </div>
 
+        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-base">
+          <input
+            type="checkbox"
+            checked={noTime}
+            onChange={(e) => {
+              setNoTime(e.target.checked);
+              setBig3(null);
+              setCalcError(null);
+            }}
+            className="h-5 w-5 shrink-0 accent-[#80590d]"
+          />
+          Ich kenne meine Geburtszeit nicht
+        </label>
+        {noTime ? (
+          <p className="text-sm leading-6 text-black/70">
+            Kein Problem. Dein Geburtsdatum reicht für Sonne und Mond. Nur der
+            Aszendent braucht die Uhrzeit.
+          </p>
+        ) : null}
+
+        {noTime ? null : (
         <div className="mt-6">
           <label className="min-w-0 space-y-2">
             <span className="text-sm font-medium">Geburtsort</span>
@@ -288,6 +317,7 @@ export default function BirthChartToolPage() {
             </div>
           ) : null}
         </div>
+        )}
 
         <div className="mt-8">
           <button
@@ -296,11 +326,8 @@ export default function BirthChartToolPage() {
             onClick={() => void calculate()}
             className={`${btnPrimary} w-full`}
           >
-            {calcLoading ? "Berechne..." : "Profil jetzt berechnen"}
+            {calcLoading ? "Berechne..." : "Horoskop berechnen"}
           </button>
-          <p className="mt-3 text-center text-xs text-black/65 dark:text-white/45">
-            Nach diesem Schritt kannst du dein vollständiges Profil kostenlos laden.
-          </p>
           <button
             type="button"
             onClick={resetInputs}
@@ -317,20 +344,20 @@ export default function BirthChartToolPage() {
         className="scroll-mt-24 space-y-6 rounded-2xl border border-black/5 bg-white p-4 sm:space-y-8 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5"
       >
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Schritt 3 · Profil öffnen
+          Schritt 2 · Dein Ergebnis
         </h2>
         {calcError ? (
           <p role="alert" className="text-sm text-red-600 dark:text-red-400">{calcError}</p>
         ) : null}
 
         {big3 ? (
-          <div className="space-y-2">
+          <div className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-3">
               {(
                 [
                   ["Sonne", big3.sun],
                   ["Mond", big3.moon],
-                  ["Aszendent", big3.ascendant],
+                  ["Aszendent", big3.ascendant ?? "nur mit Uhrzeit"],
                 ] as const
               ).map(([label, value]) => (
                 <div
@@ -344,52 +371,30 @@ export default function BirthChartToolPage() {
                 </div>
               ))}
             </div>
-            <p className="text-sm text-black/70 dark:text-white/70">
-              Deine Daten sind berechnet und gespeichert. Jetzt kannst du direkt
-              dein vollständiges Profil öffnen.
-            </p>
-
-            {big3.meta?.tz ? (
-              <p className="text-xs text-black/65 dark:text-white/50">
-                {birthtime} Uhr Ortszeit ({big3.meta.tz})
-                {big3.meta.utc
-                  ? ` · ${new Intl.DateTimeFormat("de-DE", {
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      timeZone: "UTC",
-                    }).format(new Date(big3.meta.utc))} UTC`
-                  : ""}
-              </p>
-            ) : null}
-            <div className="mt-5 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:border-violet-500/30 dark:bg-violet-500/10">
-              <p className="text-sm text-black/75 dark:text-white/75">
-                Öffne jetzt dein vollständiges Profil – kostenlos.
-              </p>
-              <Link
-                href="/tools/birth-chart/profile#vollreport"
-                className="mt-3 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
-              >
-                Vollprofil jetzt kostenlos öffnen
-              </Link>
-            </div>
-            {isZodiacSign(big3.sun) ? (
-              <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4">
-                <p className="text-sm text-black/75">
-                  Deine Sonne steht in {big3.sun}. Was bringt dir 2027?
+            {big3.ascendant ? (
+              <div className="mt-5 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4">
+                <p className="text-base text-black/75">
+                  Das war erst der Anfang. In deinem Profil findest du alle
+                  Planeten und Häuser. Kostenlos.
                 </p>
-                <Link href={year2027Href(big3.sun)} className={`${btnPrimary} mt-3`}>
-                  Mein Wort für 2027 ansehen
+                <Link href="/tools/birth-chart/profile#vollreport" className={`${btnPrimary} mt-3`}>
+                  Mein ganzes Profil öffnen
                 </Link>
               </div>
-            ) : null}
+            ) : (
+              <p className="text-base leading-7 text-black/75">
+                {big3.sun.includes(" oder ") || big3.moon.includes(" oder ")
+                  ? "An deinem Geburtstag wechselte ein Zeichen. Welches der beiden stimmt, hängt von der Uhrzeit ab. "
+                  : ""}
+                Deine Geburtszeit steht oft in der Geburtsurkunde. Sonst hilft
+                das Standesamt an deinem Geburtsort.
+              </p>
+            )}
+            <VollreportCoachingCta sign={big3.sun} />
           </div>
         ) : (
           <p className="text-sm text-black/65 dark:text-white/65">
-            Sobald die Berechnung abgeschlossen ist, kannst du hier direkt ins
-            vollständige Profil wechseln.
+            Hier erscheint gleich dein Ergebnis.
           </p>
         )}
       </section>

@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { notFound } from "next/navigation";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { RichText } from "@/components/RichText";
 import {
   getPostBySlug,
@@ -152,6 +153,8 @@ export default async function BlogPostPage({
       </div>
 
       <CTA {...(post.footerCta ?? DEFAULT_POST_FOOTER_CTA)} />
+
+      <VollreportCoachingCta context="blog" />
 
       <Link
         href="/blog"

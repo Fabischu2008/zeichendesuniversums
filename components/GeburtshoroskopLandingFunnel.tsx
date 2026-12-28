@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
+import { btnPrimary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
@@ -29,6 +31,7 @@ function safeJsonParse(raw: string): unknown {
 export function GeburtshoroskopLandingFunnel() {
   const [birthdate, setBirthdate] = useState("");
   const [birthtime, setBirthtime] = useState("");
+  const [noTime, setNoTime] = useState(false);
   const [query, setQuery] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
   const [place, setPlace] = useState<Place | null>(null);
@@ -39,7 +42,7 @@ export function GeburtshoroskopLandingFunnel() {
   const [big3, setBig3] = useState<null | {
     sun: string;
     moon: string;
-    ascendant: string;
+    ascendant: string | null;
     meta?: { tz?: string; utc?: string };
   }>(null);
 
@@ -48,6 +51,7 @@ export function GeburtshoroskopLandingFunnel() {
   function resetInputs() {
     setBirthdate("");
     setBirthtime("");
+    setNoTime(false);
     setQuery("");
     setPlaces([]);
     setPlace(null);
@@ -112,13 +116,12 @@ export function GeburtshoroskopLandingFunnel() {
   const canCalculate = useMemo(() => {
     return Boolean(
       /^\d{4}-\d{2}-\d{2}$/.test(birthdate) &&
-        /^\d{2}:\d{2}$/.test(birthtime) &&
-        place,
+        (noTime || (/^\d{2}:\d{2}$/.test(birthtime) && place)),
     );
-  }, [birthdate, birthtime, place]);
+  }, [birthdate, birthtime, noTime, place]);
 
   async function calculate() {
-    if (!place) return;
+    if (!noTime && !place) return;
     setCalcLoading(true);
     setCalcError(null);
     setBig3(null);
@@ -128,13 +131,17 @@ export function GeburtshoroskopLandingFunnel() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           date: birthdate,
-          time: birthtime,
-          location: {
-            name: place.city || place.label,
-            lat: place.lat,
-            lon: place.lon,
-            countryCode: place.countryCode,
-          },
+          ...(noTime || !place
+            ? {}
+            : {
+                time: birthtime,
+                location: {
+                  name: place.city || place.label,
+                  lat: place.lat,
+                  lon: place.lon,
+                  countryCode: place.countryCode,
+                },
+              }),
         }),
       });
       const raw = await res.text();
@@ -143,7 +150,7 @@ export function GeburtshoroskopLandingFunnel() {
         | {
             sun: string;
             moon: string;
-            ascendant: string;
+            ascendant: string | null;
             meta?: { tz?: string; utc?: string };
           }
         | { message?: string; raw?: string; _nonJson?: boolean };
@@ -160,12 +167,14 @@ export function GeburtshoroskopLandingFunnel() {
         throw new Error("Unerwartete Antwort vom Server.");
       }
       setBig3(data);
-      mergeAstroSession({
-        birthdate,
-        birthtime,
-        place,
-        big3: data,
-      });
+      if (!noTime && place && data.ascendant) {
+        mergeAstroSession({
+          birthdate,
+          birthtime,
+          place,
+          big3: { ...data, ascendant: data.ascendant },
+        });
+      }
     } catch (e) {
       setCalcError(e instanceof Error ? e.message : "Unbekannter Fehler");
     } finally {
@@ -179,15 +188,11 @@ export function GeburtshoroskopLandingFunnel() {
         id="daten-eingeben"
         className="overflow-hidden scroll-mt-24 rounded-3xl border border-black/5 bg-white/70 p-6 ring-1 ring-violet-500/0 transition focus-within:ring-violet-500/40 dark:border-white/10 dark:bg-white/5"
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
-          Schritt 01
-        </p>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
           Gib deine Geburtsdaten ein
         </h2>
         <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-          Datum, Uhrzeit &amp; Ort eingeben - danach geht es direkt in dein
-          vollständiges Profil.
+          Danach siehst du sofort dein Ergebnis.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -205,6 +210,7 @@ export function GeburtshoroskopLandingFunnel() {
             />
           </label>
 
+          {noTime ? null : (
           <label className="min-w-0 space-y-2">
             <span className="text-sm font-medium">Geburtszeit</span>
             <input
@@ -217,8 +223,30 @@ export function GeburtshoroskopLandingFunnel() {
               className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm [appearance:textfield] dark:border-white/15 dark:bg-black/20"
             />
           </label>
+          )}
         </div>
 
+        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-base">
+          <input
+            type="checkbox"
+            checked={noTime}
+            onChange={(e) => {
+              setNoTime(e.target.checked);
+              setBig3(null);
+              setCalcError(null);
+            }}
+            className="h-5 w-5 shrink-0 accent-[#80590d]"
+          />
+          Ich kenne meine Geburtszeit nicht
+        </label>
+        {noTime ? (
+          <p className="text-sm leading-6 text-black/70">
+            Kein Problem. Dein Geburtsdatum reicht für Sonne und Mond. Nur der
+            Aszendent braucht die Uhrzeit.
+          </p>
+        ) : null}
+
+        {noTime ? null : (
         <div className="mt-4">
           <label className="min-w-0 space-y-2">
             <span className="text-sm font-medium">Geburtsort</span>
@@ -265,6 +293,7 @@ export function GeburtshoroskopLandingFunnel() {
             </div>
           ) : null}
         </div>
+        )}
 
         <button
           type="button"
@@ -272,7 +301,7 @@ export function GeburtshoroskopLandingFunnel() {
           onClick={() => void calculate()}
           className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {calcLoading ? "Berechne..." : "Profil jetzt öffnen"}
+          {calcLoading ? "Berechne..." : "Horoskop berechnen"}
         </button>
         <button
           type="button"
@@ -295,7 +324,7 @@ export function GeburtshoroskopLandingFunnel() {
                 [
                   ["Sonne", big3.sun],
                   ["Mond", big3.moon],
-                  ["Aszendent", big3.ascendant],
+                  ["Aszendent", big3.ascendant ?? "nur mit Uhrzeit"],
                 ] as const
               ).map(([label, value]) => (
                 <div
@@ -309,21 +338,24 @@ export function GeburtshoroskopLandingFunnel() {
                 </div>
               ))}
             </div>
-            <p className="text-sm text-black/75 dark:text-white/75">
-              {birthtime} Uhr ist Ortszeit
-              {big3.meta?.tz ? ` (${big3.meta.tz})` : ""}. Öffne jetzt dein
-              vollständiges Profil mit allen Planeten, Häusern und Aspekten.
-            </p>
-            <Link
-              href="/tools/birth-chart/profile#vollreport"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
-            >
-              Vollständiges Profil kostenlos öffnen
-            </Link>
+            {big3.ascendant ? (
+              <Link href="/tools/birth-chart/profile#vollreport" className={`${btnPrimary} w-full sm:w-auto`}>
+                Mein ganzes Profil kostenlos öffnen
+              </Link>
+            ) : (
+              <p className="text-base leading-7 text-black/75">
+                {big3.sun.includes(" oder ") || big3.moon.includes(" oder ")
+                  ? "An deinem Geburtstag wechselte ein Zeichen. Welches der beiden stimmt, hängt von der Uhrzeit ab. "
+                  : ""}
+                Deine Geburtszeit steht oft in der Geburtsurkunde. Sonst hilft
+                das Standesamt an deinem Geburtsort.
+              </p>
+            )}
+            <VollreportCoachingCta sign={big3.sun} />
           </div>
         ) : (
           <p className="text-sm text-black/65 dark:text-white/65">
-            Berechne zuerst mit deinen Geburtsdaten dein kostenloses Profil.
+            Hier erscheint gleich dein Ergebnis.
           </p>
         )}
       </section>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Dispatch, SetStateAction } from "react";
@@ -14,7 +15,7 @@ import { useGeoPlaces, type GeoPlace } from "@/hooks/useGeoPlaces";
 import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
-import { btnPrimary } from "@/lib/ui";
+import { btnPrimary, inlineLink } from "@/lib/ui";
 
 function safeJsonParse(raw: string): unknown {
   if (!raw) return {};
@@ -57,10 +58,10 @@ const SIGN_ICON_BY_SIGN: Record<string, string> = {
 };
 
 const ELEMENT_COLORS: Record<Element, string> = {
-  Luft: "#facc15",
-  Wasser: "#3b82f6",
-  Erde: "#22c55e",
-  Feuer: "#ef4444",
+  Luft: "#c9bedf",
+  Wasser: "#3b6fd4",
+  Erde: "#80590d",
+  Feuer: "#f2c14e",
 };
 
 function signIconPath(sign: string): string | null {
@@ -235,8 +236,7 @@ function PersonFields({
     <section className="rounded-3xl border border-black/5 bg-white/60 p-5 sm:p-6 dark:border-white/10 dark:bg-white/5">
       <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
       <p className="mt-1 text-xs text-black/65 dark:text-white/55">
-        Geburtsdatum, -zeit und -ort für exakte Planetenlagen (wie beim Birth
-        Chart).
+        Die Uhrzeit steht oft in der Geburtsurkunde.
       </p>
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <label className="space-y-2">
@@ -264,7 +264,7 @@ function PersonFields({
       </div>
       <div className="mt-5">
         <label className="space-y-2">
-          <span className="text-sm font-medium">Geburtsort (DACH)</span>
+          <span className="text-sm font-medium">Geburtsort</span>
           <input
             value={form.query}
             onChange={(e) =>
@@ -361,7 +361,7 @@ function CompatibilityOctagon({
     { key: "trust", label: "Vertrauen", score: 50 },
     { key: "conflict", label: "Konfliktkompetenz", score: 50 },
     { key: "growth", label: "Entwicklungspotenzial", score: 50 },
-    { key: "purpose", label: "Vision/Meaning", score: 50 },
+    { key: "purpose", label: "Gemeinsamer Sinn", score: 50 },
     { key: "longterm", label: "Langfristigkeit", score: 50 },
   ];
   const axes =
@@ -555,7 +555,7 @@ function dimensionAnalysisText(
       };
     case "purpose":
       return {
-        headline: "Vision/Meaning",
+        headline: "Gemeinsamer Sinn",
         text: `${base} Eine kurze Werte-Klärung pro Quartal hilft, Sinn und konkrete Umsetzung synchron zu halten.`,
       };
     case "longterm":
@@ -687,13 +687,12 @@ export default function CompatibilityToolPage() {
     <div className="mx-auto w-full max-w-[1200px] space-y-8">
       <PageIntro
         back={{ href: "/tools", label: "Zur Themenwahl" }}
-        eyebrow="Tool · Paaranalyse"
-        title="Eure vollständige Synastrie"
+        eyebrow="Rechner · Paaranalyse"
+        title="Passt ihr zusammen?"
       >
         <p>
-          Für Partnerschaft, Dating oder enge Freundschaft: gib beide
-          Geburtsprofile ein und berechne eure komplette Paaranalyse – kostenlos,
-          ohne Vorschau- oder Bezahl-Schritt.
+          Gib die Geburtsdaten von euch beiden ein und lies, was euch verbindet
+          und wo es knirscht. Kostenlos und ohne Anmeldung.
         </p>
       </PageIntro>
 
@@ -702,7 +701,7 @@ export default function CompatibilityToolPage() {
         <>
           <div className="grid gap-6 lg:grid-cols-1">
             <PersonFields
-              title="Person A"
+              title="Person A (du)"
               form={a}
               setForm={setA}
               places={geoA.places}
@@ -710,7 +709,7 @@ export default function CompatibilityToolPage() {
               placesError={geoA.error}
             />
             <PersonFields
-              title="Person B"
+              title="Person B (die andere Person)"
               form={b}
               setForm={setB}
               places={geoB.places}
@@ -718,6 +717,14 @@ export default function CompatibilityToolPage() {
               placesError={geoB.error}
             />
           </div>
+
+        <p className="text-sm text-black/65">
+          Ohne Geburtszeit geht es hier leider nicht. Dein{" "}
+          <Link href="/tools/birth-chart" className={inlineLink}>
+            Horoskop
+          </Link>{" "}
+          kannst du aber auch ohne Uhrzeit berechnen.
+        </p>
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
@@ -752,8 +759,7 @@ export default function CompatibilityToolPage() {
               Eure Vollprofile im Überblick
             </h2>
             <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-              Genau wie im ersten Tool: erst beide Profile sichtbar, dann daraus die
-              Vergleichsanalyse.
+              Erst seht ihr eure beiden Horoskope, danach den Vergleich.
             </p>
             <p className="mt-2 text-xs leading-relaxed text-black/60 dark:text-white/60">
               Warum diese Übersicht: Big 3 für Grundmuster, Venus/Mars für
@@ -907,8 +913,7 @@ export default function CompatibilityToolPage() {
  {report.deepComparison.headline}
  </h2>
  <p className="mt-2 text-sm text-black/70 dark:text-white/70">
- Matrix aus Profilkern (Archetyp, Elemente, Hausfokus) + Synastry
- Aspektnetz.
+ So gut ergänzt ihr euch in acht Bereichen.
  </p>
  </div>
  </div>
@@ -1048,7 +1053,7 @@ export default function CompatibilityToolPage() {
                       </>
                     )}
                     <p>
-                      <strong>Synastry-Basis:</strong> {report.synastry.aspects.length} markante
+                      <strong>Grundlage:</strong> {report.synastry.aspects.length} markante
                       Hauptaspekte zwischen Sonne, Mond, Merkur, Venus, Mars, Jupiter und Saturn.
                       {` `}Die stärksten Dynamiken seht ihr in den Vergleichsblöcken darunter.
                     </p>
@@ -1059,7 +1064,7 @@ export default function CompatibilityToolPage() {
             })()}
           </section>
 
-          <VollreportCoachingCta context="relationship" />
+          <VollreportCoachingCta context="relationship" sign={report.a.big3.sun} />
         </div>
       ) : null}
 

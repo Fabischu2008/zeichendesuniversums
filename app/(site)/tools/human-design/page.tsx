@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageIntro } from "@/components/PageIntro";
 import { HumanDesignBodygraph } from "@/components/HumanDesignBodygraph";
@@ -11,7 +12,7 @@ import {
   type HumanDesignResult,
   type HumanDesignType,
 } from "@/lib/tools/human-design";
-import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight } from "@/lib/ui";
+import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight, inlineLink } from "@/lib/ui";
 
 type Place = {
   id: string;
@@ -251,8 +252,8 @@ function ResultView({
       <section className={sectionCard}>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Bodygraph</h2>
         <p className="mt-1 max-w-2xl text-sm leading-6 text-black/65">
-          Definierte Zentren sind in den klassischen Farben gefüllt, offene bleiben
-          weiß. Schwarz ist die Persönlichkeit, Rot das Design. Ein gestreiftes Tor
+          Definierte Zentren sind farbig gefüllt, offene bleiben
+          weiß. Dunkel ist die Persönlichkeit, Gold das Design. Ein gestreiftes Tor
           trägt beide Seiten.
         </p>
         <div className="mt-6">
@@ -307,7 +308,7 @@ function ResultView({
                 <th className="border-b border-black/10 px-3 py-2 font-semibold text-violet-700">
                   Persönlichkeit
                 </th>
-                <th className="border-b border-black/10 px-3 py-2 font-semibold text-[#1e1b4b]">
+                <th className="border-b border-black/10 px-3 py-2 font-semibold text-[#241338]">
                   Design
                 </th>
               </tr>
@@ -507,18 +508,18 @@ export default function HumanDesignToolPage() {
     <div className="mx-auto max-w-5xl space-y-8">
       <PageIntro
         back={{ href: "/tools", label: "Zur Themenwahl" }}
-        eyebrow="Tool · Human Design"
-        title="Dein Human Design Profil"
+        eyebrow="Rechner · Human Design"
+        title="Dein Human Design"
       >
         <p>
-          Typ, Autorität, Profil und Zentren – berechnet aus Datum, Uhrzeit und
-          Geburtsort. Ergänzt dein Geburtshoroskop um eine zweite Perspektive.
+          Human Design zeigt dir, wie du gute Entscheidungen triffst und woher du
+          deine Kraft nimmst. Du brauchst Datum, Uhrzeit und Ort deiner Geburt.
         </p>
       </PageIntro>
 
       <section className={sectionCard}>
         <h2 className="text-lg font-semibold tracking-tight">
-          Schritt 2 · Geburtsdaten
+          Geburtsdaten
         </h2>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -550,7 +551,7 @@ export default function HumanDesignToolPage() {
 
         <div className="mt-5">
           <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsort (DACH)</span>
+            <span className="text-sm font-medium">Geburtsort</span>
             <input
               value={query}
               onChange={(e) => {
@@ -595,6 +596,13 @@ export default function HumanDesignToolPage() {
             </div>
           ) : null}
         </div>
+        <p className="mt-4 text-sm text-black/65">
+          Ohne Geburtszeit geht es hier leider nicht. Dein{" "}
+          <Link href="/tools/birth-chart" className={inlineLink}>
+            Horoskop
+          </Link>{" "}
+          kannst du aber auch ohne Uhrzeit berechnen.
+        </p>
 
         <button
           type="button"

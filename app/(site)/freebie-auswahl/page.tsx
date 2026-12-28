@@ -13,7 +13,7 @@ const path = "/freebie-auswahl";
 export const metadata: Metadata = {
   title: "Kostenlose Guides auswählen",
   description:
-    "Wähle zwischen Sternzeichen-Guide und Beziehungs-PDF. Beide Freebies sind kostenlos und sofort verfügbar.",
+    "Wähle zwischen Sternzeichen-Guide und Beziehungs-PDF. Beide Guides sind kostenlos und sofort verfügbar.",
   keywords: [
     "kostenlose Guides",
     "Sternzeichen Guide kostenlos",
@@ -41,18 +41,18 @@ export const metadata: Metadata = {
 
 const freebies = [
   {
-    title: "Sternzeichen-Freebie",
+    title: "Sternzeichen-Guide",
     body: "Dein kompakter Guide zu Persönlichkeit, Stärken und Mustern im Alltag.",
     href: "/sternzeichen",
-    cta: "Sternzeichen-Landingpage öffnen",
+    cta: "Guide ansehen",
     imageDesktop: "/images/freebie_hintergrund.jpg",
     imageMobile: "/images/freebie_handy.jpg",
   },
   {
-    title: "Beziehungs-Freebie",
+    title: "Beziehungs-Guide",
     body: "Impulse zu Nähe, Kommunikation und Dynamik für Dating und Partnerschaft.",
     href: "/beziehung",
-    cta: "Beziehungs-Freebie öffnen",
+    cta: "Guide ansehen",
     imageDesktop: "/images/beziehung_hintergrund.jpg",
     imageMobile: "/images/beziehung_handy.jpg",
   },

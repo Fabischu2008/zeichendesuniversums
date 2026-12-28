@@ -200,15 +200,15 @@ const CENTERS: Array<{ id: CenterId; keys: string[]; points: Point[]; radius: nu
 ];
 
 const DEFINED_FILL: Record<CenterId, { fill: string; stroke: string }> = {
-  head: { fill: "#f3e2ae", stroke: "#b0893e" },
-  ajna: { fill: "#c9deb4", stroke: "#6d9454" },
-  throat: { fill: "#e6d2b3", stroke: "#a68455" },
-  g: { fill: "#f3e2ae", stroke: "#b0893e" },
-  heart: { fill: "#f0b7ae", stroke: "#c2685c" },
-  spleen: { fill: "#e6d2b3", stroke: "#a68455" },
-  sacral: { fill: "#f0b7ae", stroke: "#c2685c" },
-  "solar-plexus": { fill: "#e6d2b3", stroke: "#a68455" },
-  root: { fill: "#e6d2b3", stroke: "#a68455" },
+  head: { fill: "#f7dc95", stroke: "#a97a1c" },
+  ajna: { fill: "#b9cdf5", stroke: "#3b6fd4" },
+  throat: { fill: "#ddd3ef", stroke: "#7a63ad" },
+  g: { fill: "#f7dc95", stroke: "#a97a1c" },
+  heart: { fill: "#c5a6f5", stroke: "#6d28d9" },
+  spleen: { fill: "#ddd3ef", stroke: "#7a63ad" },
+  sacral: { fill: "#c5a6f5", stroke: "#6d28d9" },
+  "solar-plexus": { fill: "#ddd3ef", stroke: "#7a63ad" },
+  root: { fill: "#ddd3ef", stroke: "#7a63ad" },
 };
 
 const CHANNELS: Array<[number, number]> = [
@@ -250,8 +250,8 @@ const CHANNELS: Array<[number, number]> = [
   [37, 40],
 ];
 
-const PERSONALITY = "#241c18";
-const DESIGN = "#c23b32";
+const PERSONALITY = "#140b26";
+const DESIGN = "#a87412";
 const CHANNEL_WIDTH = 5.25;
 
 const SILHOUETTE = bodySilhouette();
@@ -431,7 +431,7 @@ export function HumanDesignBodygraph({
           aria-label="Bodygraph mit neun Zentren, 36 Kanälen und Toren"
           shapeRendering="geometricPrecision"
         >
-          <path d={SILHOUETTE} fill="#f4efe8" />
+          <path d={SILHOUETTE} fill="#f1ebf9" />
           {CHANNELS.map(([a, b]) => {
             const from = GATES[a];
             const to = GATES[b];
@@ -442,7 +442,7 @@ export function HumanDesignBodygraph({
                 y1={from.y}
                 x2={to.x}
                 y2={to.y}
-                stroke="#d9d3cb"
+                stroke="#d8cfe8"
                 strokeWidth={CHANNEL_WIDTH}
                 strokeLinecap="round"
               />
@@ -515,7 +515,7 @@ export function HumanDesignBodygraph({
                 key={center.id}
                 d={roundedPolygon(center.points, center.radius)}
                 fill={on ? paint.fill : "#ffffff"}
-                stroke={on ? paint.stroke : "#c9c2b8"}
+                stroke={on ? paint.stroke : "#bcb0d2"}
                 strokeWidth={on ? 1.8 : 1.35}
                 strokeLinejoin="round"
               />
@@ -540,7 +540,7 @@ export function HumanDesignBodygraph({
                     fill={
                       side === "design" ? DESIGN : side === "personality" ? PERSONALITY : "#ffffff"
                     }
-                    stroke={on ? "none" : "#d5cfc7"}
+                    stroke={on ? "none" : "#d0c6e2"}
                     strokeWidth={0.8}
                   />
                 )}
@@ -549,7 +549,7 @@ export function HumanDesignBodygraph({
                   y={point.y}
                   textAnchor="middle"
                   dominantBaseline="central"
-                  fill={on ? "#ffffff" : "#6f675f"}
+                  fill={on ? "#ffffff" : "#5d5075"}
                   fontSize={7.35}
                   fontWeight={650}
                   fontFamily="inherit"
@@ -579,7 +579,7 @@ export function HumanDesignBodygraph({
           Design
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full border border-[#c9c2b8] bg-white" />
+          <span className="h-2.5 w-2.5 rounded-full border border-[#bcb0d2] bg-white" />
           Zentrum offen
         </span>
       </figcaption>

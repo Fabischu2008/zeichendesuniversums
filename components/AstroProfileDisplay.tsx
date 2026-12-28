@@ -9,10 +9,10 @@ import {
 } from "@/lib/astro/signs";
 
 const ELEMENT_BAR: Record<string, string> = {
-  Feuer: "bg-orange-500/85",
-  Erde: "bg-amber-800/75",
-  Luft: "bg-sky-500/75",
-  Wasser: "bg-blue-600/75",
+  Feuer: "bg-gold",
+  Erde: "bg-gold-ink",
+  Luft: "bg-lilac",
+  Wasser: "bg-[#3b6fd4]",
 };
 
 function formatLongitudeDms(longitude: number) {
@@ -704,7 +704,7 @@ export function AstroProfileDisplay({
         </p>
       </section>
 
-      <VollreportCoachingCta context="astro" />
+      <VollreportCoachingCta context="astro" sign={sun?.sign} />
     </div>
   );
 }

@@ -278,7 +278,7 @@ const posts: Post[] = [
       "## Was du mit dem kostenlosen Tool bekommst",
       "- Eingabe von Datum, Uhrzeit und Ort\n- Berechnung von Sonne, Mond und Aszendent\n- Klartext-Einordnung, wie sich das im Alltag anfühlen kann – ohne verschwommenes Esoterik-Vokabular",
       "## Nächster Schritt",
-      "Trag deine Daten im [Geburtshoroskop-Tool](/tools/birth-chart) ein. Wenn du danach in Planeten, Häuser und Profil einsteigen willst, gibt es optional den Vollreport – der erste Schritt bleibt bewusst niederschwellig.",
+      "Trag deine Daten im [Geburtshoroskop-Tool](/tools/birth-chart) ein. Danach öffnest du dein vollständiges Profil mit Planeten und Häusern, ebenfalls kostenlos.",
     ].join("\n\n"),
     footerCta: {
       title: "Big Three jetzt berechnen",

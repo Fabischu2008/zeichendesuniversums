@@ -56,7 +56,7 @@ export default async function SignYearPage({ params }: Props) {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-8 sm:gap-10">
-      <section className="relative isolate overflow-hidden rounded-3xl px-6 py-14 text-center text-white sm:py-20">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-gold/30 px-6 py-14 text-center text-white sm:py-20">
         <Image
           src="/images/freebie_handy.jpg"
           alt=""
@@ -66,7 +66,8 @@ export default async function SignYearPage({ params }: Props) {
           sizes="(max-width: 768px) calc(100vw - 2rem), 768px"
           className="-z-20 object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-black/60" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[#43306b] mix-blend-color" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-night/60" />
         <p className="text-base font-medium text-white/90">
           <span aria-hidden>{ZODIAC_SYMBOLS[sign]}{"\uFE0E"} </span>
           {sign} · 2027
@@ -155,7 +156,6 @@ export default async function SignYearPage({ params }: Props) {
           source={`2027_${SIGN_SLUG[sign]}`}
           redirectTo={null}
           submitLabel="Kostenlos eintragen"
-          emailOnly
         />
       </section>
 

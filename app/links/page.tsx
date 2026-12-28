@@ -79,28 +79,18 @@ export default function LinksPage() {
           <div className="mt-4 space-y-3">
             {LINKS.map((l) => {
               const isExternal = /^https?:\/\//.test(l.href);
-              const colorClasses =
-                l.key === "instagram"
-                  ? "bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
-                  : l.key === "youtube"
-                    ? "bg-[#FF0000]"
-                    : l.key === "tiktok"
-                      ? "bg-black"
-                    : l.key === "facebook"
-                      ? "bg-[#1877F2]"
-                      : "border border-white/35 bg-transparent";
               return (
                 <Link
                   key={l.href}
                   href={l.href}
                   {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
-                  className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-2xl px-5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60 dark:text-white ${colorClasses}`}
+                  className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-gold/45 bg-night-soft px-5 text-sm font-semibold text-white transition hover:border-gold hover:bg-white/10`}
                 >
                   <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center">
                     {l.key === "instagram" && (
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-6 w-6 text-white dark:text-black"
+                        className="h-6 w-6 text-gold"
                       >
                         <rect
                           x="3"
@@ -124,7 +114,7 @@ export default function LinksPage() {
                     {l.key === "youtube" && (
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-6 w-6 text-white dark:text-black"
+                        className="h-6 w-6 text-gold"
                       >
                         <rect
                           x="3.2"
@@ -144,7 +134,7 @@ export default function LinksPage() {
                     {l.key === "tiktok" && (
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-6 w-6 text-white dark:text-black"
+                        className="h-6 w-6 text-gold"
                       >
                         <path
                           className="fill-current"
@@ -160,7 +150,7 @@ export default function LinksPage() {
                     {l.key === "facebook" && (
                       <svg
                         viewBox="0 0 24 24"
-                        className="h-6 w-6 text-white dark:text-black"
+                        className="h-6 w-6 text-gold"
                       >
                         <path
                           className="fill-current"

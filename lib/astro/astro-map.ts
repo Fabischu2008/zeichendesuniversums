@@ -59,7 +59,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "☉",
     body: Astronomy.Body.Sun,
     theme: "Sichtbarkeit, Selbstvertrauen, Führung",
-    color: "#f59e0b",
+    color: "#f2c14e",
   },
   {
     key: "moon",
@@ -67,7 +67,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "☾",
     body: Astronomy.Body.Moon,
     theme: "Emotionale Sicherheit, Zuhause, Intuition",
-    color: "#60a5fa",
+    color: "#bfa8ef",
   },
   {
     key: "mercury",
@@ -75,7 +75,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "☿",
     body: Astronomy.Body.Mercury,
     theme: "Denken, Sprache, Lernen, Handel",
-    color: "#14b8a6",
+    color: "#4fc3e8",
   },
   {
     key: "venus",
@@ -83,7 +83,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♀",
     body: Astronomy.Body.Venus,
     theme: "Liebe, Harmonie, Beziehungsqualität",
-    color: "#ec4899",
+    color: "#ee82c4",
   },
   {
     key: "mars",
@@ -91,7 +91,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♂",
     body: Astronomy.Body.Mars,
     theme: "Antrieb, Durchsetzung, körperliche Energie",
-    color: "#ef4444",
+    color: "#ff7a59",
   },
   {
     key: "jupiter",
@@ -99,7 +99,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♃",
     body: Astronomy.Body.Jupiter,
     theme: "Wachstum, Chancen, Weitblick",
-    color: "#22c55e",
+    color: "#a56bff",
   },
   {
     key: "saturn",
@@ -107,7 +107,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♄",
     body: Astronomy.Body.Saturn,
     theme: "Verantwortung, Struktur, Langfristigkeit",
-    color: "#8b5cf6",
+    color: "#b08a3e",
   },
   {
     key: "uranus",
@@ -115,7 +115,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♅",
     body: Astronomy.Body.Uranus,
     theme: "Freiheit, Innovation, Brüche, Erwachen",
-    color: "#06b6d4",
+    color: "#49a0ff",
   },
   {
     key: "neptune",
@@ -123,7 +123,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♆",
     body: Astronomy.Body.Neptune,
     theme: "Spiritualität, Vision, Kunst, Auflösung",
-    color: "#6366f1",
+    color: "#5d7cf0",
   },
   {
     key: "pluto",
@@ -131,7 +131,7 @@ const PLANETS: PlanetConfig[] = [
     glyph: "♇",
     body: Astronomy.Body.Pluto,
     theme: "Tiefe Transformation, Macht, Regeneration",
-    color: "#7c3aed",
+    color: "#d14fb0",
   },
 ];
 

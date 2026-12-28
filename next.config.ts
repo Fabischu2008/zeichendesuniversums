@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
         destination: "/freebie/download",
         permanent: true,
       },
+      // Interner Entwurf, nicht für Besucher gedacht.
+      { source: "/dashboard-prototype", destination: "/", permanent: false },
       {
         source: "/start",
         destination: "/",
