@@ -15,12 +15,12 @@ const path = "/geburtshoroskop-erstellen";
 export const metadata: Metadata = {
   title: "Kostenloses Geburtshoroskop berechnen – vollständiges Profil",
   description:
-    "Gib Geburtsdatum, Uhrzeit und Ort ein und öffne dein vollständiges astrologisches Profil kostenlos.",
+    "Gib Geburtsdatum, Uhrzeit und Ort ein. Sonne, Mond und Aszendent siehst du sofort, dein ganzes Horoskop kommt kostenlos per E-Mail.",
   alternates: { canonical: path },
   openGraph: {
     title: `Kostenloses Geburtshoroskop · ${SITE_NAME}`,
     description:
-      "Kostenlos berechnen und direkt das vollständige Profil mit Planeten, Häusern und Aspekten öffnen.",
+      "Sonne, Mond und Aszendent sofort sehen, das ganze Horoskop kostenlos per E-Mail bekommen.",
     url: absoluteUrl(path),
     images: socialOpenGraphImages(),
   },
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Kostenloses Geburtshoroskop · ${SITE_NAME}`,
     description:
-      "Geburtsdatum, Uhrzeit, Ort – vollständiges Profil kostenlos öffnen.",
+      "Geburtsdatum, Uhrzeit, Ort: dein ganzes Horoskop kostenlos per E-Mail.",
     images: socialTwitterImages(),
   },
 };
@@ -42,12 +42,12 @@ const faqs: FaqItem[] = [
   {
     question: "Was bekomme ich nach der Berechnung?",
     answer:
-      "Du wirst direkt zum vollständigen astrologischen Profil geführt: mit Big 3, Planeten, Häusern, Aspekten und ausformulierten Deutungen.",
+      "Sonne, Mond und Aszendent siehst du sofort. Dein ganzes Horoskop mit allen Planeten, Häusern und Deutungen schicken wir dir auf Wunsch kostenlos per E-Mail, auch zum Herunterladen.",
   },
   {
     question: "Muss ich zahlen oder mich anmelden?",
     answer:
-      "Nein. Die Berechnung und das vollständige Profil sind kostenlos und ohne Anmeldung nutzbar.",
+      "Nein. Du zahlst nichts und brauchst kein Konto. Nur für das ganze Horoskop gibst du deine E-Mail-Adresse an, damit es bei dir ankommt.",
   },
   {
     question: "Was, wenn ich meine Geburtszeit nicht kenne?",
@@ -57,7 +57,7 @@ const faqs: FaqItem[] = [
   {
     question: "Was kostet das Geburtshoroskop?",
     answer:
-      "Nichts. Berechnung und vollständiges Profil sind kostenlos. Geld kostet auf dieser Website nur das Buch zu deinem Sternzeichen.",
+      "Nichts. Die Berechnung und das ganze Horoskop per E-Mail sind kostenlos. Geld kostet auf dieser Website nur das Buch zu deinem Sternzeichen.",
   },
 ];
 

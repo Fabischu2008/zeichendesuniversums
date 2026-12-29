@@ -1,13 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
+import { ProfileUnlockQueryHandler } from "@/components/ProfileUnlockQueryHandler";
 import { PageIntro } from "@/components/PageIntro";
-import { inlineLink } from "@/lib/ui";
+import { btnPrimary, inlineLink } from "@/lib/ui";
+import { readUnlockTokenFromBrowser } from "@/lib/profile-unlock-url";
 import { AstroProfileDisplay } from "@/components/AstroProfileDisplay";
 import {
+  hasVollreportUnlocked,
   mergeAstroSession,
   readAstroSession,
+  VOLLREPORT_UNLOCK_STORAGE_EVENT,
   type StoredAstroSessionV1,
 } from "@/lib/astro/profile-client-storage";
 import type { AstroProfileResult } from "@/lib/astro/profile";
@@ -91,7 +96,9 @@ export default function BirthChartProfilePage() {
   const [profileError, setProfileError] = useState<string | null>(null);
   const [profile, setProfile] = useState<AstroProfileResult | null>(null);
 
-  const [vollreportAccess] = useState<boolean>(true);
+  /** null = noch nicht geprüft, false = E-Mail-Schritt fehlt noch. */
+  const [vollreportAccess, setVollreportAccess] = useState<boolean | null>(null);
+  const [lockedSession, setLockedSession] = useState<StoredAstroSessionV1 | null>(null);
   const restoredRef = useRef(false);
   const autoFetchDone = useRef(false);
 
@@ -158,6 +165,35 @@ export default function BirthChartProfilePage() {
         setProfile(s.profile);
       }
     }
+    // Mit Link aus der E-Mail entscheidet der ProfileUnlockQueryHandler.
+    if (readUnlockTokenFromBrowser()) return;
+    // Wer sein Profil vor dem E-Mail-Schritt schon geöffnet hatte, behält es.
+    const allowed = hasVollreportUnlocked() || Boolean(s?.profile);
+    setLockedSession(allowed ? null : s);
+    setVollreportAccess(allowed);
+  }, []);
+
+  useEffect(() => {
+    function onUnlock(e: Event) {
+      const s = readAstroSession();
+      const unlocked = (e as CustomEvent<{ unlocked?: boolean }>).detail?.unlocked === true;
+      if (!unlocked) {
+        setLockedSession(s);
+        setVollreportAccess(hasVollreportUnlocked());
+        return;
+      }
+      setVollreportAccess(true);
+      if (s && sessionCanCalculate(s)) {
+        setBirthdate(s.birthdate);
+        setBirthtime(s.birthtime);
+        setQuery(s.place.label);
+        setPlace(s.place as Place);
+        autoFetchDone.current = true;
+        void fetchProfileFromSession(s);
+      }
+    }
+    window.addEventListener(VOLLREPORT_UNLOCK_STORAGE_EVENT, onUnlock);
+    return () => window.removeEventListener(VOLLREPORT_UNLOCK_STORAGE_EVENT, onUnlock);
   }, []);
 
   useEffect(() => {
@@ -303,11 +339,36 @@ export default function BirthChartProfilePage() {
 
   const showReportOnly = vollreportAccess === true && profile !== null;
   const showVollLoading =
-    vollreportAccess === true && !profile && profileLoading;
+    vollreportAccess === null ||
+    (vollreportAccess === true && !profile && profileLoading);
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
-      {showReportOnly ? null : showVollLoading ? (
+      <Suspense fallback={null}>
+        <ProfileUnlockQueryHandler />
+      </Suspense>
+      {vollreportAccess === false ? (
+        <>
+          <PageIntro
+            back={{ href: "/tools/birth-chart", label: "Zum Rechner" }}
+            eyebrow="Rechner · Geburtshoroskop"
+            title="Dein ganzes Horoskop"
+          >
+            <p>Alle Planeten und Häuser, kostenlos per E-Mail.</p>
+          </PageIntro>
+          {lockedSession && sessionCanCalculate(lockedSession) ? (
+            <HoroscopeEmailCard
+              birthdate={lockedSession.birthdate}
+              birthtime={lockedSession.birthtime}
+              place={lockedSession.place}
+            />
+          ) : (
+            <Link href="/tools/birth-chart" className={btnPrimary}>
+              Zuerst Geburtsdaten eingeben
+            </Link>
+          )}
+        </>
+      ) : showReportOnly ? null : showVollLoading ? (
         <PageIntro eyebrow="Rechner · Geburtshoroskop" title="Dein astrologisches Profil">
           <p>Dein Profil wird geladen…</p>
         </PageIntro>
