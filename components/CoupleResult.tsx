@@ -55,9 +55,9 @@ export function CoupleResult({
             >
               <p className="text-sm font-medium text-gold">{row.name}</p>
               <h3 className="mt-1 text-xl font-bold">{row.theme}</h3>
-              <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-end gap-2">
                 <Sign who={nameA} sign={row.signA} />
-                <span aria-hidden className="text-2xl text-gold/70">✦</span>
+                <span aria-hidden className="mb-10 text-2xl text-gold/70">✦</span>
                 <Sign who={nameB} sign={row.signB} />
               </div>
               <p className="mt-5 text-base leading-7 text-white/85">{row.text}</p>

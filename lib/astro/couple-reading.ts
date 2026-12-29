@@ -96,7 +96,7 @@ const ROWS: Array<{ key: RowKey; name: string; theme: string; text: Record<Bond,
       ],
       ergaenzend: [
         "Der eine öffnet Türen, der andere hält sie offen. Zusammen kommt ihr gut an.",
-        "Wo der eine zögert, geht der andere voran. Neben dir wirkt dein Gegenüber noch ein Stück lebendiger.",
+        "Wo der eine zögert, geht der andere voran. Nebeneinander wirkt ihr beide noch ein Stück lebendiger.",
         "Ihr zieht verschiedene Menschen an. Euer Freundeskreis wird dadurch bunt.",
       ],
       gegensaetzlich: [
@@ -124,7 +124,7 @@ const ROWS: Array<{ key: RowKey; name: string; theme: string; text: Record<Bond,
       ergaenzend: [
         "Ihr liebt verschieden, und das macht es spannend. Jeder lernt eine neue Art, Liebe zu zeigen.",
         "Der eine bringt Wärme, der andere Leichtigkeit oder Ruhe. So bleibt eure Liebe lebendig.",
-        "Ihr überrascht euch gegenseitig. Was dir fehlt, bringt oft dein Gegenüber mit.",
+        "Ihr überrascht euch gegenseitig. Was dem einen fehlt, bringt oft der andere mit.",
       ],
       gegensaetzlich: [
         "Ihr zeigt Liebe so unterschiedlich, dass sie leicht übersehen wird. Sagt euch, was euch guttut.",
