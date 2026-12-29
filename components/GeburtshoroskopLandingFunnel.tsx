@@ -1,6 +1,7 @@
 "use client";
 
 import { Big3Cards } from "@/components/Big3Cards";
+import { PosterTeaser } from "@/components/PosterTeaser";
 import type { Big3Decans } from "@/lib/astro/simple-reading";
 import { BirthDataForm } from "@/components/BirthDataForm";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
@@ -239,7 +240,10 @@ export function GeburtshoroskopLandingFunnel() {
           <div className="space-y-4">
             <Big3Cards sun={big3.sun} moon={big3.moon} ascendant={big3.ascendant} decans={big3.decans} />
             {big3.ascendant && place ? (
-              <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
+              <>
+                <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
+                <PosterTeaser birthdate={birthdate} birthtime={birthtime} place={place} />
+              </>
             ) : (
               <p className="text-base leading-7 text-black/75">
                 {big3.sun.includes(" oder ") || big3.moon.includes(" oder ")

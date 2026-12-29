@@ -7,8 +7,6 @@ export const metadata: Metadata = {
   title: "Dein Himmel als Poster",
   description: "Dein persönliches Geburtshoroskop als Poster: mit deinem Namen und allen Planeten, sofort zum Herunterladen.",
   alternates: { canonical: "/poster" },
-  // Entwurf: erst mit dem Verkaufsstart für Suchmaschinen freigeben.
-  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

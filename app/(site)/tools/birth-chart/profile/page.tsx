@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { BirthDataForm } from "@/components/BirthDataForm";
+import { PosterTeaser } from "@/components/PosterTeaser";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { ProfileUnlockQueryHandler } from "@/components/ProfileUnlockQueryHandler";
 import { PageIntro } from "@/components/PageIntro";
@@ -420,7 +421,13 @@ export default function BirthChartProfilePage() {
       ) : null}
 
       {profile && vollreportAccess === true ? (
-        <AstroProfileDisplay profile={profile} variant="page" />
+        <AstroProfileDisplay
+          profile={profile}
+          variant="page"
+          posterOffer={
+            place ? <PosterTeaser birthdate={birthdate} birthtime={birthtime} place={place} /> : null
+          }
+        />
       ) : null}
     </div>
   );

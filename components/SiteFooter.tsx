@@ -38,6 +38,7 @@ const columns = [
     heading: "Angebot",
     links: [
       { href: BOOK_LANDING_PATH, label: "Dein Sternzeichen-Buch" },
+      { href: "/poster", label: "Dein Himmel als Poster" },
       { href: "/liebes-test", label: "Liebes-Test" },
       { href: "/freebie", label: "Kostenloser Guide" },
     ],
