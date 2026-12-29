@@ -1,5 +1,5 @@
 export const PRODUCT_ID_POSTER = "p_poster_download";
-export const POSTER_NAME = "Dein Himmelsposter zum Herunterladen";
+export const POSTER_NAME = "Himmelsposter als Datei zum Selbstausdrucken";
 export const PRICE_POSTER = 14.9;
 export const POSTER_NAME_MAX = 24;
 

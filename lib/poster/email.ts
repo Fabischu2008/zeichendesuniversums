@@ -23,7 +23,7 @@ export async function sendPosterEmail(params: {
   const consent =
     "Du hast zugestimmt, dass wir den digitalen Inhalt sofort bereitstellen, und zur Kenntnis genommen, dass dein Widerrufsrecht für diesen digitalen Inhalt damit erlischt.";
   const print =
-    "Zum Drucken: Das Poster ist 30 x 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken. Für kleinere Rahmen geht auch 21 x 28 cm.";
+    "Zum Drucken: Das Poster ist 30 x 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken. Zu Hause passt es etwas kleiner auch auf A4 (21 x 28 cm).";
   const text = ["Dein Himmelsposter ist da.", "", "Hier herunterladen:", url, "", print, "", "Im Anhang liegt es zusätzlich.", "", consent, "", `${SITE_NAME} · ${site}/widerruf · ${site}/impressum`].join("\n");
   const p = (t: string, size = 16, color = "#c9bedf") =>
     `<p style="margin:0 0 18px 0;font-family:${SANS};font-size:${size}px;line-height:1.6;color:${color};">${t}</p>`;

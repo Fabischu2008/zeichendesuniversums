@@ -5,7 +5,7 @@ import { posterSaleOpen } from "@/lib/poster/product";
 
 export const metadata: Metadata = {
   title: "Dein Himmel als Poster",
-  description: "Dein persönliches Geburtshoroskop als Poster: mit deinem Namen und allen Planeten, sofort zum Herunterladen.",
+  description: "Dein persönliches Geburtshoroskop als Poster: mit deinem Namen und allen Planeten, sofort zum Herunterladen und Selbstausdrucken.",
   alternates: { canonical: "/poster" },
 };
 
@@ -19,7 +19,7 @@ export default function PosterPage() {
         eyebrow="Dein persönliches Poster"
         title="Dein Himmel an deiner Wand"
       >
-        <p>So standen Sonne, Mond und Planeten, als du geboren wurdest. Dieser Moment gehört dir.</p>
+        <p>So standen Sonne, Mond und Planeten, als du geboren wurdest. Lade deinen Himmel als Poster herunter und druck ihn aus.</p>
       </PageIntro>
       <PosterStudio saleOpen={posterSaleOpen()} />
     </div>

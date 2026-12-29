@@ -147,14 +147,20 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
             <div>
               <p className="font-heading text-4xl font-bold">{price}</p>
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
-                {["Sofort zum Herunterladen", "30 × 40 cm, passt in Standardrahmen", "Gestochen scharf zum Ausdrucken", "Kommt zusätzlich per E-Mail"].map((t) => (
+                {["Mit deinem Namen und allen Planeten", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen", "Beliebig oft ausdrucken"].map((t) => (
                   <li key={t} className="flex gap-2">
                     <span aria-hidden className="text-gold">✓</span>
                     {t}
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-base text-white/80">Du bekommst eine Datei, kein gedrucktes Poster.</p>
+              <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
+                <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
+                <p className="mt-1 text-base leading-7 text-white/90">
+                  Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
+                  dann etwas kleiner.
+                </p>
+              </div>
             </div>
             {saleOpen ? (
               <form
