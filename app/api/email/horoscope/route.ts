@@ -6,6 +6,7 @@ import { CANONICAL_SITE_ORIGIN } from "@/lib/brand";
 import { isValidProfileEmail } from "@/lib/email-profile-access";
 import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
+import { cleanFirstName } from "@/lib/first-name";
 import { buildHoroscopeEmail } from "@/lib/horoscope-email";
 import { buildHoroscopePdf } from "@/lib/horoscope-pdf";
 import { createNewsletterToken } from "@/lib/newsletter-token";
@@ -40,6 +41,7 @@ function bad(message: string, status = 400) {
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
   const email = str(body?.email, 200).toLowerCase();
+  const firstName = cleanFirstName(body?.firstName);
   const date = str(body?.birthdate, 10);
   const time = str(body?.birthtime, 5);
   const newsletter = body?.newsletter === true;
@@ -84,6 +86,7 @@ export async function POST(req: Request) {
   const saved = await saveLead({
     source: newsletter ? "horoskop_newsletter_offen" : "horoskop",
     email,
+    firstName,
     page: "/tools/birth-chart",
     notify: true,
   });
@@ -111,6 +114,7 @@ export async function POST(req: Request) {
   }
 
   const mail = buildHoroscopeEmail({
+    firstName,
     reading,
     profileUrl: buildProfileAccessWithUnlockUrl(site, token),
     assetBase: site,

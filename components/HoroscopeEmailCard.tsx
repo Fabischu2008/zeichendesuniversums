@@ -21,6 +21,7 @@ export function HoroscopeEmailCard({
   birthtime: string;
   place: StoredPlace;
 }) {
+  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [newsletter, setNewsletter] = useState(false);
@@ -48,7 +49,7 @@ export function HoroscopeEmailCard({
       const res = await fetch("/api/email/horoscope", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, website, newsletter, birthdate, birthtime, place }),
+        body: JSON.stringify({ email, firstName, website, newsletter, birthdate, birthtime, place }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         ok?: boolean;
@@ -112,6 +113,18 @@ export function HoroscopeEmailCard({
         zum Lesen und zum Herunterladen.
       </p>
       <form onSubmit={onSubmit} className="mt-5 space-y-4">
+        <label className="block">
+          <span className="text-base font-medium">Wie heißt du? (freiwillig)</span>
+          <input
+            name="given-name"
+            autoComplete="given-name"
+            maxLength={24}
+            placeholder="Dein Vorname"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            className="mt-2 h-13 w-full rounded-2xl border border-white/20 bg-white px-4 text-base text-black outline-none placeholder:text-black/45 focus:border-gold"
+          />
+        </label>
         <label className="block">
           <span className="text-base font-medium">Wohin darf es gehen?</span>
           <input

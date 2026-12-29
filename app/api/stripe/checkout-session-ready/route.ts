@@ -3,6 +3,8 @@ import {
   PRODUCT_ID_ASTRO_VOLLPROFIL,
   PRODUCT_ID_COMPAT_PAARANALYSE,
 } from "@/lib/cms";
+import { getPaidPosterOrder } from "@/lib/poster/order";
+import { PRODUCT_ID_POSTER } from "@/lib/poster/product";
 import {
   getPaidCompatibilityCheckoutSessionInfo,
   getPaidProfileCheckoutSessionInfo,
@@ -30,6 +32,10 @@ export async function GET(req: Request) {
   if (productId === PRODUCT_ID_COMPAT_PAARANALYSE) {
     const info = await getPaidCompatibilityCheckoutSessionInfo(sessionId);
     return NextResponse.json({ ready: info.ok });
+  }
+
+  if (productId === PRODUCT_ID_POSTER) {
+    return NextResponse.json({ ready: (await getPaidPosterOrder(sessionId)) !== null });
   }
 
   return NextResponse.json({ ready: false }, { status: 400 });

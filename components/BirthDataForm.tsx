@@ -110,6 +110,7 @@ export function BirthDataForm<P extends Option>({
   onSubmit,
   onReset,
   footer,
+  submitLabel = "Mein Horoskop berechnen",
 }: {
   id?: string;
   /** Ziel für Knöpfe, die direkt ins erste Feld springen. */
@@ -135,6 +136,7 @@ export function BirthDataForm<P extends Option>({
   onSubmit: () => void;
   onReset?: () => void;
   footer?: ReactNode;
+  submitLabel?: string;
 }) {
   return (
     <section
@@ -211,7 +213,7 @@ export function BirthDataForm<P extends Option>({
         )}
 
         <button type="submit" disabled={!canSubmit || loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
-          {loading ? "Der Himmel wird berechnet…" : "Mein Horoskop berechnen"}
+          {loading ? "Der Himmel wird berechnet…" : submitLabel}
         </button>
       </form>
 

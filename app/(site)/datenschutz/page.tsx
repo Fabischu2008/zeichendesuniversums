@@ -96,7 +96,8 @@ export default function DatenschutzPage() {
       </p>
       <p>
         Wenn du dir dein Horoskop schicken lässt, verarbeiten wir deine
-        E-Mail-Adresse und deine Geburtsdaten, um es zu berechnen und
+        E-Mail-Adresse, deine Geburtsdaten und, wenn du ihn angibst, deinen
+        Vornamen, um es zu berechnen und
         zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Die Geburtsdaten speichern wir
         nicht in einer Datenbank, sie sind Teil deines persönlichen Links und des
         Anhangs der E-Mail. Neuigkeiten und Angebote bekommst du nur, wenn du das
@@ -150,6 +151,12 @@ export default function DatenschutzPage() {
         . Stripe kann Daten in Drittländer (insbesondere die USA) übermitteln;
         dies erfolgt auf Basis der von Stripe bereitgestellten
         Datenschutzgarantien, insbesondere Standardvertragsklauseln.
+      </p>
+      <p>
+        Bestellst du ein Himmelsposter, speichern wir zusätzlich den Namen auf
+        dem Poster und die eingegebenen Geburtsdaten bei der Bestellung in
+        Stripe, damit wir dein Poster erstellen und dir erneut bereitstellen
+        können (Art. 6 Abs. 1 lit. b DSGVO).
       </p>
 
       <h2>7. Terminbuchung (Calendly)</h2>

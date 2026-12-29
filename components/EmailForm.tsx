@@ -23,6 +23,7 @@ export function EmailForm({
   submitLabel?: string;
 }) {
   const router = useRouter();
+  const [firstName, setFirstName] = useState("");
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle",
@@ -40,6 +41,7 @@ export function EmailForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           email,
+          first_name: firstName,
           source,
         }),
       });
@@ -81,6 +83,17 @@ export function EmailForm({
 
   return (
     <form onSubmit={onSubmit} className="space-y-3">
+      <label className="block">
+        <span className="text-sm font-medium">Dein Vorname (freiwillig)</span>
+        <input
+          value={firstName}
+          onChange={(e) => setFirstName(e.target.value)}
+          name="given-name"
+          autoComplete="given-name"
+          maxLength={24}
+          className="mt-2 h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-base outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
+        />
+      </label>
       <label className="block">
         <span className="text-sm font-medium">E‑Mail</span>
         <input

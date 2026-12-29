@@ -56,6 +56,8 @@ function placementRow(row: ReadingRow, assetBase: string) {
 
 /** E-Mail mit dem persönlichen Horoskop, im Stil der Website. */
 export function buildHoroscopeEmail(params: {
+  /** Freiwillig, bereits bereinigt. */
+  firstName?: string;
   reading: ReadingRow[];
   profileUrl: string;
   assetBase: string;
@@ -63,9 +65,10 @@ export function buildHoroscopeEmail(params: {
   /** Nur gesetzt, wenn das freiwillige Häkchen aktiv war. */
   confirmUrl?: string | null;
 }) {
-  const { reading, profileUrl, assetBase, hasAttachment, confirmUrl } = params;
+  const { firstName = "", reading, profileUrl, assetBase, hasAttachment, confirmUrl } = params;
   const big3 = reading.slice(0, 3);
-  const subject = "Dein Horoskop ist da ✨";
+  const title = firstName ? `${firstName}, dein Horoskop ist da` : "Dein Horoskop ist da";
+  const subject = `${title} ✨`;
   const preview = `${big3.map((r) => `${r.name} in ${r.sign}`).join(", ")}. Und das ist erst der Anfang.`;
   const site = assetBase.replace(/^https?:\/\//, "");
   const attachmentText = hasAttachment
@@ -73,7 +76,7 @@ export function buildHoroscopeEmail(params: {
     : "";
 
   const text = [
-    "Dein Horoskop ist da.",
+    `${title}.`,
     "",
     "So stand der Himmel, als du geboren wurdest:",
     "",
@@ -103,7 +106,7 @@ export function buildHoroscopeEmail(params: {
   <tr><td><a href="${esc(assetBase)}"><img src="${esc(`${assetBase}/images/email/kopf.jpg`)}" width="600" alt="${esc(SITE_NAME)}" style="display:block;width:100%;height:auto;border:0;color:${GOLD};font-family:${SERIF};font-size:24px;"/></a></td></tr>
   <tr><td align="center" style="padding:4px 28px 0 28px;">
     <p style="margin:0;font-family:${SERIF};font-size:18px;color:${GOLD};">${esc(SITE_NAME)}</p>
-    <h1 style="margin:12px 0 0 0;font-family:${SERIF};font-size:34px;line-height:1.2;color:#ffffff;">Dein Horoskop ist da</h1>
+    <h1 style="margin:12px 0 0 0;font-family:${SERIF};font-size:34px;line-height:1.2;color:#ffffff;">${esc(title)}</h1>
     <p style="margin:14px 0 26px 0;font-family:${SANS};font-size:17px;line-height:1.6;color:${LILAC};">In dem Moment, als du geboren wurdest, stand der Himmel genau so. Schau, was er über dich erzählt.</p>
   </td></tr>
   ${big3.map((r) => placementRow(r, assetBase)).join("")}
