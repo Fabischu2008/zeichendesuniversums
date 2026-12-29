@@ -8,10 +8,10 @@ import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
 import { buildHoroscopeEmail } from "@/lib/horoscope-email";
 import { buildHoroscopePdf } from "@/lib/horoscope-pdf";
-import { sendLeadToSheet } from "@/lib/leads-sheet";
 import { createNewsletterToken } from "@/lib/newsletter-token";
 import { createProfileAccessToken } from "@/lib/profile-access-token";
 import { buildProfileAccessWithUnlockUrl } from "@/lib/profile-unlock-url";
+import { saveLead } from "@/lib/save-lead";
 import { getSiteUrl } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -81,13 +81,12 @@ export async function POST(req: Request) {
   });
   if (!token) return bad("Gerade klappt der Versand nicht. Bitte versuch es später.", 500);
 
-  await sendLeadToSheet({
+  const saved = await saveLead({
     source: newsletter ? "horoskop_newsletter_offen" : "horoskop",
-    first_name: "",
-    last_name: "",
     email,
     page: "/tools/birth-chart",
   });
+  if (!saved) console.error("[email/horoscope] Adresse konnte nicht gesichert werden.");
 
   const apiKey = getResendApiKeyForProfileMail();
   if (!apiKey) {
