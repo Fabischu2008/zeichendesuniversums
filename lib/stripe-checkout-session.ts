@@ -40,7 +40,7 @@ function numish(v: unknown): number {
   return Number.NaN;
 }
 
-function parseBirthFromStripeMetadataKey(
+export function parseBirthFromStripeMetadataKey(
   meta: Record<string, string | undefined>,
   key: "zd_astro" | "zd_astro_a" | "zd_astro_b",
 ): ProfileTokenBirthPayload | null {

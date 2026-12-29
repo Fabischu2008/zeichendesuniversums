@@ -1,0 +1,315 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
+import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
+import { GiftBadge } from "@/components/GiftBadge";
+import { PhotoCropper } from "@/components/PhotoCropper";
+import { PosterCanvas } from "@/components/PosterPreview";
+import { PosterTextChoice } from "@/components/PosterTextChoice";
+import type { AstroProfileResult } from "@/lib/astro/profile";
+import { DIGITAL_WITHDRAWAL_CONSENT_TEXT } from "@/lib/digital-withdrawal-consent";
+import { readCoupleDraft, readCouplePhoto, writeCoupleDraft, writeCouplePhoto } from "@/lib/poster/couple-draft";
+import { coupleGiftLabel } from "@/lib/poster/gift";
+import { buildCoupleShapes, posterSinceLine } from "@/lib/poster/layout";
+import {
+  cleanPosterName,
+  cleanPosterText,
+  PHOTO_KEEP_DAYS,
+  POSTER_NAME_MAX,
+  PRICE_COUPLE_POSTER,
+  type PosterTextMode,
+} from "@/lib/poster/product";
+import { coupleTextLines } from "@/lib/poster/texts";
+import { btnPrimary } from "@/lib/ui";
+
+const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
+
+type Profiles = { a: AstroProfileResult; b: AstroProfileResult };
+
+export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean; photoReady: boolean }) {
+  const [a, setA] = useState<PersonForm>(emptyPerson);
+  const [b, setB] = useState<PersonForm>(emptyPerson);
+  const [profiles, setProfiles] = useState<Profiles | null>(null);
+  const [photo, setPhoto] = useState<string | null>(null);
+  const [withPhoto, setWithPhoto] = useState(photoReady);
+  const [since, setSince] = useState("");
+  const [textMode, setTextMode] = useState<PosterTextMode>("vorschlag");
+  const [customText, setCustomText] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [photoConsent, setPhotoConsent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const topRef = useRef<HTMLDivElement | null>(null);
+
+  const load = useCallback(async (personA: PersonForm, personB: PersonForm, scroll: boolean) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/tools/synastry", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ a: toRequest(personA), b: toRequest(personB) }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        a?: { profile?: AstroProfileResult };
+        b?: { profile?: AstroProfileResult };
+      };
+      if (!res.ok || !data.a?.profile || !data.b?.profile) throw new Error();
+      setProfiles({ a: data.a.profile, b: data.b.profile });
+      if (scroll) {
+        requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      }
+    } catch {
+      setError("Das hat nicht geklappt. Bitte prüf die Angaben und versuch es noch einmal.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  // Aus der Paaranalyse oder nach abgebrochener Bezahlung geht es ohne neue Eingabe weiter.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const draft = readCoupleDraft();
+      if (!draft) return;
+      setA(draft.a);
+      setB(draft.b);
+      setSince(draft.since);
+      setTextMode(draft.textMode);
+      setCustomText(draft.customText);
+      if (photoReady) setPhoto(readCouplePhoto());
+      if (isComplete(draft.a) && isComplete(draft.b)) void load(draft.a, draft.b, false);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [load, photoReady]);
+
+  useEffect(() => {
+    if (profiles) writeCoupleDraft({ a, b, since, textMode, customText });
+  }, [profiles, a, b, since, textMode, customText]);
+
+  function changePhoto(next: string | null) {
+    setPhoto(next);
+    setWithPhoto(next !== null);
+    setPhotoConsent(false);
+    setError(null);
+    writeCouplePhoto(next);
+  }
+
+  const names = Boolean(cleanPosterName(a.name) && cleanPosterName(b.name));
+
+  async function buy() {
+    setLoading(true);
+    setError(null);
+    try {
+      const birth = (p: PersonForm) => ({ birthdate: p.birthdate, birthtime: p.birthtime, place: p.place });
+      const res = await fetch("/api/poster/paar", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          a: birth(a),
+          b: birth(b),
+          nameA: a.name,
+          nameB: b.name,
+          since,
+          textMode,
+          customText,
+          photo,
+          photoConsent,
+          consent,
+        }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { url?: string; message?: string };
+      if (!res.ok || !data.url) throw new Error(data.message);
+      window.location.assign(data.url);
+    } catch (e) {
+      setError((e instanceof Error && e.message) || "Bitte versuch es noch einmal.");
+      setLoading(false);
+    }
+  }
+
+  if (!profiles) {
+    const ready = isComplete(a) && isComplete(b) && names;
+    return (
+      <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-4 pt-6 text-white sm:p-10">
+        <StarBackdrop />
+        <div className="px-2 sm:px-0">
+          <h2 className="text-balance text-3xl font-semibold tracking-tight">Für wen ist das Poster?</h2>
+          <p className="mt-2 text-base leading-7 text-white/85">
+            Für euch zwei oder für ein Paar, das ihr beschenken möchtet.
+          </p>
+        </div>
+        <form
+          className="mt-7 space-y-6"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (ready && !loading) void load(a, b, true);
+          }}
+        >
+          <div className="grid items-start gap-6 md:grid-cols-2">
+            <PersonFields legend="Person 1" form={a} setForm={setA} nameRequired />
+            <PersonFields legend="Person 2" form={b} setForm={setB} nameRequired />
+          </div>
+          <button type="submit" disabled={!ready || loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
+            {loading ? "Der Himmel wird berechnet…" : "Unser Poster ansehen"}
+          </button>
+          {error ? <p role="alert" className="text-base text-red-300">{error}</p> : null}
+        </form>
+      </section>
+    );
+  }
+
+  const nameInput = (label: string, form: PersonForm, setForm: typeof setA) => (
+    <label className="block min-w-0">
+      <span className={nightLabel}>{label}</span>
+      <input
+        value={form.name}
+        onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+        maxLength={POSTER_NAME_MAX}
+        autoComplete="off"
+        className={nightField}
+      />
+    </label>
+  );
+
+  return (
+    <div ref={topRef} className="scroll-mt-32">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-5 text-white sm:p-10">
+        <StarBackdrop />
+        <div className="grid gap-8 md:grid-cols-2 md:items-start">
+          <PosterCanvas
+            label={`Vorschau: Paarposter für ${cleanPosterName(a.name)} und ${cleanPosterName(b.name)}`}
+            photo={photo}
+            shapes={buildCoupleShapes({
+              a: { profile: profiles.a, name: cleanPosterName(a.name) },
+              b: { profile: profiles.b, name: cleanPosterName(b.name) },
+              withPhoto,
+              text: coupleTextLines(textMode, cleanPosterText(customText), profiles.a, profiles.b),
+              sinceLine: posterSinceLine(since),
+            })}
+          />
+          <div className="space-y-7">
+            {photoReady ? (
+              <div>
+                <p className={nightLabel}>Euer Foto (freiwillig)</p>
+                <PhotoCropper photo={photo} onPhoto={changePhoto} />
+                {photo ? null : (
+                  <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-3 text-base">
+                    <input
+                      type="checkbox"
+                      checked={!withPhoto}
+                      onChange={(e) => setWithPhoto(!e.target.checked)}
+                      className="h-6 w-6 shrink-0 accent-[#f2c14e]"
+                    />
+                    Lieber ohne Foto
+                  </label>
+                )}
+              </div>
+            ) : null}
+            <div className="grid grid-cols-2 gap-3">
+              {nameInput("Name 1", a, setA)}
+              {nameInput("Name 2", b, setB)}
+            </div>
+            <label className="block">
+              <span className={nightLabel}>Zusammen seit (freiwillig)</span>
+              <input type="date" value={since} onChange={(e) => setSince(e.target.value)} className={nightField} />
+            </label>
+            <PosterTextChoice
+              mode={textMode}
+              onMode={setTextMode}
+              text={customText}
+              onText={setCustomText}
+              couple
+            />
+            <div>
+              <GiftBadge>{coupleGiftLabel()}</GiftBadge>
+              <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
+              <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
+                {["Mit eurem Foto und euren Namen", "Beide Geburtshimmel auf einem Bild", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen"].map((t) => (
+                  <li key={t} className="flex gap-2">
+                    <span aria-hidden className="text-gold">✓</span>
+                    {t}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
+                <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
+                <p className="mt-1 text-base leading-7 text-white/90">
+                  Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
+                  dann etwas kleiner.
+                </p>
+              </div>
+            </div>
+            {saleOpen ? (
+              <form
+                className="space-y-5"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!names) setError("Bitte gib beide Namen ein.");
+                  else if (withPhoto && !photo) setError("Wähle noch euer Foto aus oder setz das Häkchen bei „Lieber ohne Foto“.");
+                  else void buy();
+                }}
+              >
+                {photo ? (
+                  <label className="flex items-start gap-3 text-sm leading-6 text-white/85">
+                    <input
+                      type="checkbox"
+                      required
+                      checked={photoConsent}
+                      onChange={(e) => setPhotoConsent(e.target.checked)}
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
+                    />
+                    <span>
+                      Ich darf dieses Foto verwenden, und die Menschen darauf sind einverstanden. Es wird nur für dieses
+                      Poster gespeichert und nach {PHOTO_KEEP_DAYS} Tagen automatisch gelöscht.
+                    </span>
+                  </label>
+                ) : null}
+                <label className="flex items-start gap-3 text-sm leading-6 text-white/85">
+                  <input
+                    type="checkbox"
+                    required
+                    checked={consent}
+                    onChange={(e) => setConsent(e.target.checked)}
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
+                  />
+                  <span>{DIGITAL_WITHDRAWAL_CONSENT_TEXT}</span>
+                </label>
+                <button type="submit" disabled={loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
+                  {loading ? "Einen Moment…" : "Weiter zur Zahlung"}
+                </button>
+                <p className="text-sm leading-6 text-white/70">
+                  Endpreis. Als Kleinunternehmer im Sinne von §&nbsp;19 UStG wird keine Umsatzsteuer ausgewiesen. Es
+                  gelten die <Link href="/agb" className="text-gold underline underline-offset-4">AGB</Link>. Mehr zum{" "}
+                  <Link href="/widerruf" className="text-gold underline underline-offset-4">Widerruf</Link> und zum{" "}
+                  <Link href="/datenschutz" className="text-gold underline underline-offset-4">Datenschutz</Link>.
+                </p>
+              </form>
+            ) : (
+              <p className="rounded-2xl border border-gold/45 bg-night/70 p-5 text-base leading-7">
+                Bald könnt ihr euer Poster hier bestellen.
+              </p>
+            )}
+            {error ? <p role="alert" className="text-base text-red-300">{error}</p> : null}
+            <button
+              type="button"
+              onClick={() => {
+                writeCoupleDraft(null);
+                changePhoto(null);
+                setWithPhoto(photoReady);
+                setA(emptyPerson);
+                setB(emptyPerson);
+                setSince("");
+                setCustomText("");
+                setProfiles(null);
+              }}
+              className="min-h-11 text-left text-base font-medium text-gold underline underline-offset-4"
+            >
+              Poster für ein anderes Paar
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

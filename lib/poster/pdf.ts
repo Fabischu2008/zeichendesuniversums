@@ -1,8 +1,19 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { PDFDocument, rgb } from "pdf-lib";
-import type { AstroProfileResult } from "@/lib/astro/profile";
-import { buildPosterShapes, POSTER_H, POSTER_W } from "@/lib/poster/layout";
+import {
+  appendBezierCurve,
+  clip,
+  closePath,
+  endPath,
+  moveTo,
+  PDFDocument,
+  popGraphicsState,
+  pushGraphicsState,
+  rgb,
+  type PDFImage,
+  type PDFPage,
+} from "pdf-lib";
+import { POSTER_H, POSTER_W, type PosterShape } from "@/lib/poster/layout";
 import glyphData from "@/lib/poster/pagella-glyphs.json";
 
 /** 30 x 40 cm in Punkt. */
@@ -17,25 +28,44 @@ function color(hex: string) {
   return rgb(((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255);
 }
 
+/** Zeichnet ein quadratisches Bild in einen Kreis. */
+function drawRoundPhoto(page: PDFPage, image: PDFImage, cx: number, cy: number, r: number) {
+  const k = r * 0.5523;
+  page.pushOperators(
+    pushGraphicsState(),
+    moveTo(cx + r, cy),
+    appendBezierCurve(cx + r, cy + k, cx + k, cy + r, cx, cy + r),
+    appendBezierCurve(cx - k, cy + r, cx - r, cy + k, cx - r, cy),
+    appendBezierCurve(cx - r, cy - k, cx - k, cy - r, cx, cy - r),
+    appendBezierCurve(cx + k, cy - r, cx + r, cy - k, cx + r, cy),
+    closePath(),
+    clip(),
+    endPath(),
+  );
+  page.drawImage(image, { x: cx - r, y: cy - r, width: 2 * r, height: 2 * r });
+  page.pushOperators(popGraphicsState());
+}
+
 /** Druckfertiges Poster. Schrift und Zeichen sind Pfade, bleiben also in jeder Größe scharf. */
 export async function buildPosterPdf(params: {
-  profile: AstroProfileResult;
-  name: string;
-  birthLine: string;
-  text?: string[];
+  title: string;
+  shapes: PosterShape[];
+  photo?: Uint8Array;
 }): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
-  pdf.setTitle(params.name ? `Der Himmel von ${params.name}` : "Dein Himmel");
+  pdf.setTitle(params.title);
   pdf.setAuthor("Zeichen des Universums");
   pdf.setLanguage("de-DE");
   const page = pdf.addPage([PAGE_W, PAGE_H]);
   const sky = await pdf.embedJpg(await readFile(path.join(process.cwd(), "private/poster/himmel.jpg")));
   page.drawImage(sky, { x: 0, y: 0, width: PAGE_W, height: PAGE_H });
 
+  const photo = params.photo ? await pdf.embedJpg(params.photo) : null;
+
   const X = (x: number) => x * K;
   const Y = (y: number) => PAGE_H - y * K;
 
-  for (const s of buildPosterShapes(params)) {
+  for (const s of params.shapes) {
     switch (s.kind) {
       case "line":
         page.drawLine({ start: { x: X(s.x1), y: Y(s.y1) }, end: { x: X(s.x2), y: Y(s.y2) }, thickness: s.width * K, color: color(s.color), opacity: s.opacity ?? 1 });
@@ -57,6 +87,9 @@ export async function buildPosterPdf(params: {
         break;
       case "path":
         page.drawSvgPath(s.d, { x: X(s.x), y: Y(s.y), scale: s.scale * K, color: color(s.color), borderWidth: 0 });
+        break;
+      case "photo":
+        if (photo) drawRoundPhoto(page, photo, X(s.x), Y(s.y), s.r * K);
         break;
       case "text": {
         const font = GLYPHS[s.bold ? "bold" : "regular"];

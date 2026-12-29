@@ -157,6 +157,10 @@ export default function DatenschutzPage() {
         einen eigenen Text auf dem Poster sowie die eingegebenen Geburtsdaten bei der Bestellung in
         Stripe, damit wir dein Poster erstellen und dir erneut bereitstellen
         können (Art. 6 Abs. 1 lit. b DSGVO).
+        Lädst du für ein Paarposter ein Foto hoch, schneiden wir es in deinem
+        Browser zu und speichern den Ausschnitt in einem nicht öffentlichen
+        Speicher unseres Hosting-Anbieters Vercel. Wir verwenden ihn nur für dein
+        Poster und löschen ihn nach 30 Tagen automatisch.
       </p>
 
       <h2>7. Terminbuchung (Calendly)</h2>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BirthDataForm, nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
+import { GiftBadge } from "@/components/GiftBadge";
 import { PosterPreview } from "@/components/PosterPreview";
 import { useGeoPlaces } from "@/hooks/useGeoPlaces";
 import type { AstroProfileResult } from "@/lib/astro/profile";
@@ -188,7 +189,8 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
             </label>
             <PosterTextChoice mode={textMode} onMode={setTextMode} text={customText} onText={setCustomText} />
             <div>
-              <p className="font-heading text-4xl font-bold">{price}</p>
+              <GiftBadge>Ideal als Geschenk</GiftBadge>
+              <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
                 {["Mit deinem Namen, allen Planeten und deinem Text", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen", "Beliebig oft ausdrucken"].map((t) => (
                   <li key={t} className="flex gap-2">

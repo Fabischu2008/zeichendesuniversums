@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { GiftBadge } from "@/components/GiftBadge";
 import { PosterPreview } from "@/components/PosterPreview";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import type { StoredPlace } from "@/lib/astro/profile-client-storage";
 import { posterBirthLine } from "@/lib/poster/layout";
 import { PRICE_POSTER } from "@/lib/poster/product";
-import { btnPrimary, eyebrowOnNight, nightCard } from "@/lib/ui";
+import { btnPrimary, nightCard } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
 
@@ -50,11 +51,11 @@ export function PosterTeaser({
           </div>
         ) : null}
         <div className="w-full">
-          <p className={eyebrowOnNight}>Dein persönliches Poster</p>
-          <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight">Häng dir deinen Himmel an die Wand</h2>
+          <GiftBadge>Ideal als Geschenk</GiftBadge>
+          <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight">Häng dir deinen Himmel an die Wand</h2>
           <p className="mt-3 text-base leading-7 text-white/85">
-            Genau so standen Sonne, Mond und Planeten, als du auf die Welt kamst. Jetzt als Poster mit deinem Namen. Auch
-            ein Geschenk, das sonst niemand hat.
+            Genau so standen Sonne, Mond und Planeten, als du auf die Welt kamst. Jetzt als Poster mit deinem Namen und
+            einem Text nur für dich. Oder für jemanden, den du liebst.
           </p>
           <p className="mt-3 text-base font-semibold leading-7 text-gold">
             Zum Herunterladen und Selbstausdrucken (kein Versand per Post)

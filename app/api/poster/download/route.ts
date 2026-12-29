@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyBookAccessToken } from "@/lib/book-access-token";
-import { getPaidPosterOrder, renderPosterForOrder } from "@/lib/poster/order";
+import { getPaidPosterOrder, PosterPhotoGoneError, renderPosterForOrder } from "@/lib/poster/order";
 
 export const runtime = "nodejs";
 
@@ -11,7 +11,16 @@ export async function GET(req: Request) {
   }
   const order = await getPaidPosterOrder(verified.sessionId);
   if (!order) return NextResponse.json({ error: "Kauf nicht bestätigt." }, { status: 403 });
-  const pdf = await renderPosterForOrder(order);
+  let pdf: Uint8Array;
+  try {
+    pdf = await renderPosterForOrder(order);
+  } catch (e) {
+    if (!(e instanceof PosterPhotoGoneError)) throw e;
+    return new NextResponse(
+      "Euer Foto wurde wie angekündigt automatisch gelöscht. Dein fertiges Poster findest du im Anhang deiner Kauf-E-Mail.",
+      { status: 410, headers: { "Content-Type": "text/plain; charset=utf-8" } },
+    );
+  }
   return new NextResponse(Buffer.from(pdf), {
     headers: {
       "Content-Type": "application/pdf",

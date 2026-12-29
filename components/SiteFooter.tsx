@@ -39,6 +39,7 @@ const columns = [
     links: [
       { href: BOOK_LANDING_PATH, label: "Dein Sternzeichen-Buch" },
       { href: "/poster", label: "Dein Himmel als Poster" },
+      { href: "/poster/paar", label: "Paarposter mit Foto" },
       { href: "/liebes-test", label: "Liebes-Test" },
       { href: "/freebie", label: "Kostenloser Guide" },
     ],

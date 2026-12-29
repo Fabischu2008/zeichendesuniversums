@@ -4,9 +4,9 @@ import type { ZodiacSign } from "@/lib/astro/signs";
 import { ascendantSign } from "@/lib/astro/simple-reading";
 
 /** Wie zwei Zeichen zueinander stehen, nach den vier Elementen. */
-type Bond = "gleich" | "vertraut" | "ergaenzend" | "gegensaetzlich";
+export type Bond = "gleich" | "vertraut" | "ergaenzend" | "gegensaetzlich";
 
-function bondOf(a: ZodiacSign, b: ZodiacSign): Bond {
+export function bondOf(a: ZodiacSign, b: ZodiacSign): Bond {
   if (a === b) return "gleich";
   const ea = ELEMENT_BY_SIGN[a];
   const eb = ELEMENT_BY_SIGN[b];
@@ -16,7 +16,7 @@ function bondOf(a: ZodiacSign, b: ZodiacSign): Bond {
 }
 
 /** Verteilt Zeichenpaare gleichmäßig auf drei Textfassungen. */
-function variantOf(a: number, b: number): number {
+export function variantOf(a: number, b: number): number {
   const low = Math.min(a, b);
   const high = Math.max(a, b);
   return (low + Math.floor((high - low) / 2)) % 3;

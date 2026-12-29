@@ -19,6 +19,7 @@ export type PosterShape =
   | { kind: "circle"; x: number; y: number; r: number; fill?: string; fillOpacity?: number; stroke?: string; width?: number; opacity?: number }
   | { kind: "rect"; x: number; y: number; w: number; h: number; stroke: string; width: number; opacity?: number }
   | { kind: "path"; d: string; x: number; y: number; scale: number; color: string }
+  | { kind: "photo"; x: number; y: number; r: number }
   | { kind: "text"; text: string; x: number; y: number; size: number; bold?: boolean; color: string };
 
 const CX = 600;
@@ -168,6 +169,106 @@ export function buildPosterShapes(params: {
   return shapes;
 }
 
+/** Paarposter: Foto oder Verbindungslinien in der Mitte, ein Himmel innen in Gold, einer außen in Flieder. */
+export function buildCoupleShapes(params: {
+  a: { profile: AstroProfileResult; name: string };
+  b: { profile: AstroProfileResult; name: string };
+  withPhoto: boolean;
+  text: string[];
+  /** z. B. „Zusammen seit dem 14. Februar 2001“, sonst leer. */
+  sinceLine: string;
+}): PosterShape[] {
+  const { a, b, withPhoto, text, sinceLine } = params;
+  const cy = 652;
+  const outer = 380;
+  const inner = 318;
+  const core = 208;
+  const dot = 17.5;
+  const asc = a.profile.chart.ascendantLongitude;
+  const at = (lon: number, r: number) => {
+    const angle = ((180 + lon - asc) * Math.PI) / 180;
+    return { x: CX + r * Math.cos(angle), y: cy - r * Math.sin(angle) };
+  };
+  const shapes: PosterShape[] = [
+    { kind: "rect", x: 38, y: 38, w: POSTER_W - 76, h: POSTER_H - 76, stroke: GOLD, width: 2 },
+    { kind: "rect", x: 50, y: 50, w: POSTER_W - 100, h: POSTER_H - 100, stroke: GOLD, width: 0.8, opacity: 0.6 },
+    titleShape([a.name, b.name].filter(Boolean).join(" & ") || "Euer Himmel", 152, 74),
+    { kind: "circle", x: CX, y: cy, r: outer, fill: NIGHT, fillOpacity: 0.72, stroke: GOLD, width: 3 },
+    { kind: "circle", x: CX, y: cy, r: inner, fill: DEEP, fillOpacity: 0.6, stroke: GOLD, width: 1.6 },
+  ];
+  const sign = (s: ZodiacSign, x: number, y: number, size: number, color = GOLD) => {
+    const { size: box, d } = SIGN_PATHS[s];
+    shapes.push({ kind: "path", d, x: x - size / 2, y: y - size / 2, scale: size / box, color });
+  };
+  ZODIAC_SIGNS.forEach((s, i) => {
+    const p = at(i * 30, inner);
+    const q = at(i * 30, outer);
+    shapes.push({ kind: "line", x1: p.x, y1: p.y, x2: q.x, y2: q.y, color: GOLD, width: 1.6 });
+    const c = at(i * 30 + 15, (inner + outer) / 2);
+    sign(s, c.x, c.y, 35);
+  });
+
+  if (withPhoto) {
+    shapes.push({ kind: "photo", x: CX, y: cy, r: core });
+  } else {
+    for (const p of a.profile.planets) {
+      for (const q of b.profile.planets) {
+        const raw = Math.abs(p.longitude - q.longitude);
+        const gap = Math.min(raw, 360 - raw);
+        if (!ASPECTS.some(([angle, orb]) => Math.abs(gap - angle) <= orb - 1)) continue;
+        const from = at(p.longitude, core);
+        const to = at(q.longitude, core);
+        shapes.push({ kind: "line", x1: from.x, y1: from.y, x2: to.x, y2: to.y, color: GOLD, width: 1.2, opacity: 0.6 });
+      }
+    }
+  }
+  shapes.push({ kind: "circle", x: CX, y: cy, r: core, stroke: GOLD, width: withPhoto ? 4 : 1.6 });
+
+  const planets = (profile: AstroProfileResult, radius: number, step: number, color: string) => {
+    const sorted = [...profile.planets].sort((x, y) => x.longitude - y.longitude);
+    const spots = placePlanets(sorted.map((p) => p.longitude), at, { radius, step, gap: dot * 2.15, rings: 2 });
+    sorted.forEach((p, i) => {
+      const { x, y } = spots[i]!;
+      shapes.push(
+        { kind: "circle", x, y, r: dot, fill: color },
+        { kind: "path", d: PLANET_PATHS[p.key], x, y, scale: dot * 0.0118, color: NIGHT },
+      );
+    });
+  };
+  planets(a.profile, inner - 30, -37, GOLD);
+  planets(b.profile, outer + 32, 37, LILAC);
+
+  const person = (x: number, name: string, profile: AstroProfileResult, color: string) => {
+    const size = Math.min(32, Math.floor((32 * 330) / Math.max(textWidth(name, 32, true), 1)));
+    const width = textWidth(name, size, true);
+    shapes.push(
+      { kind: "circle", x: x - width / 2 - 20, y: 1163, r: 7, fill: color },
+      { kind: "text", text: name, x, y: 1173, size, bold: true, color: WHITE },
+    );
+    const signs: Array<[string, ZodiacSign]> = [
+      ["Sonne", profile.planets.find((p) => p.key === "sun")!.sign],
+      ["Mond", profile.planets.find((p) => p.key === "moon")!.sign],
+      ["Aszendent", signFromEclipticLongitude(profile.chart.ascendantLongitude)],
+    ];
+    signs.forEach(([label, s], i) => {
+      const sx = x + (i - 1) * 146;
+      sign(s, sx, 1220, 34, color);
+      shapes.push(
+        { kind: "text", text: label, x: sx, y: 1268, size: 20, color: LILAC },
+        { kind: "text", text: s, x: sx, y: 1295, size: 23, bold: true, color: WHITE },
+      );
+    });
+  };
+  person(325, a.name, a.profile, GOLD);
+  person(875, b.name, b.profile, LILAC);
+
+  const lines = text.length > 0 ? text : ["So stand der Himmel für euch beide."];
+  shapes.push(...textBlock(lines, sinceLine ? 1392 : 1410, 124, GOLD));
+  if (sinceLine) shapes.push({ kind: "text", text: sinceLine, x: CX, y: 1484, size: 24, color: LILAC });
+  shapes.push({ kind: "text", text: "Zeichen des Universums", x: CX, y: 1528, size: 19, color: GOLD });
+  return shapes;
+}
+
 /** Feine Linie mit Stern als Trenner. */
 function ornament(y: number): PosterShape[] {
   return [
@@ -189,6 +290,12 @@ function textBlock(paragraphs: string[], centerY: number, maxHeight: number, col
 }
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+
+export function posterSinceLine(date: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return "";
+  const [y, m, d] = date.split("-").map(Number);
+  return `Zusammen seit dem ${d}. ${MONTHS[(m ?? 1) - 1]} ${y}`;
+}
 
 export function posterBirthLine(date: string, time: string, city: string): string {
   const [y, m, d] = date.split("-").map(Number);
