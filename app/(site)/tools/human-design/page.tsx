@@ -1,5 +1,6 @@
 "use client";
 
+import { DateField } from "@/components/DateField";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageIntro } from "@/components/PageIntro";
@@ -530,18 +531,16 @@ export default function HumanDesignToolPage() {
         </h2>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsdatum</span>
-            <input
-              value={birthdate}
-              onChange={(e) => {
-                setBirthdate(e.target.value);
-                setResult(null);
-              }}
-              type="date"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
+          <DateField
+            label="Geburtsdatum"
+            value={birthdate}
+            onChange={(value) => {
+              setBirthdate(value);
+              setResult(null);
+            }}
+            fieldClassName="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
+            labelClassName="mb-2 block text-sm font-medium"
+          />
           <label className="space-y-2">
             <span className="text-sm font-medium">Geburtszeit</span>
             <input

@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { DateField } from "@/components/DateField";
 import { btnPrimary } from "@/lib/ui";
 
 export const nightField =
@@ -138,6 +139,8 @@ export function BirthDataForm<P extends Option>({
   footer?: ReactNode;
   submitLabel?: string;
 }) {
+  // Leert beim Zurücksetzen auch ein halb ausgefülltes Datum.
+  const [resets, setResets] = useState(0);
   return (
     <section
       id={id}
@@ -156,16 +159,15 @@ export function BirthDataForm<P extends Option>({
         }}
       >
         <div className="grid gap-6 md:grid-cols-2">
-          <label className="min-w-0">
-            <span className={nightLabel}>Dein Geburtstag</span>
-            <input
-              id={dateInputId}
-              type="date"
-              value={birthdate}
-              onChange={(e) => onBirthdate(e.target.value)}
-              className={nightField}
-            />
-          </label>
+          <DateField
+            key={resets}
+            id={dateInputId}
+            label="Dein Geburtstag"
+            value={birthdate}
+            onChange={onBirthdate}
+            fieldClassName={nightField}
+            labelClassName={nightLabel}
+          />
           {noTime ? null : (
             <label className="min-w-0">
               <span className={nightLabel}>Deine Geburtszeit</span>
@@ -220,7 +222,10 @@ export function BirthDataForm<P extends Option>({
       {onReset ? (
         <button
           type="button"
-          onClick={onReset}
+          onClick={() => {
+            setResets((n) => n + 1);
+            onReset();
+          }}
           className="mx-auto mt-3 block min-h-11 px-4 text-base text-lilac underline underline-offset-4 hover:text-white"
         >
           Eingaben löschen
