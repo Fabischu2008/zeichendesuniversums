@@ -41,7 +41,8 @@ function derivedSecretFromSite(): string {
     .digest("hex");
 }
 
-function getSecret(): string {
+/** Gemeinsames Server-Secret für alle signierten Links. */
+export function getSecret(): string {
   const explicit = process.env.PROFILE_ACCESS_SECRET?.trim();
   if (explicit) return explicit;
   if (process.env.NODE_ENV === "development") {

@@ -95,6 +95,15 @@ export default function DatenschutzPage() {
         Garantien (insbesondere EU-Standardvertragsklauseln).
       </p>
       <p>
+        Wenn du dir dein Horoskop schicken lässt, verarbeiten wir deine
+        E-Mail-Adresse und deine Geburtsdaten, um es zu berechnen und
+        zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Die Geburtsdaten speichern wir
+        nicht in einer Datenbank, sie sind Teil deines persönlichen Links und des
+        Anhangs der E-Mail. Neuigkeiten und Angebote bekommst du nur, wenn du das
+        freiwillige Häkchen setzt und deine Adresse über den Link in der E-Mail
+        bestätigst (Art. 6 Abs. 1 lit. a DSGVO).
+      </p>
+      <p>
         Zur internen Organisation können Anmeldungen zusätzlich über einen
         automatisierten Webhook an <strong>Make (Integromat)</strong> und von
         dort in eine <strong>Google Sheets</strong>-Tabelle übermittelt werden.

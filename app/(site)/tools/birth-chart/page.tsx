@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { PageIntro } from "@/components/PageIntro";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
@@ -202,8 +202,8 @@ export default function BirthChartToolPage() {
         title="Dein Geburtshoroskop"
       >
         <p>
-          Gib deine Geburtsdaten ein und lies sofort dein Horoskop. Kostenlos und
-          ohne Anmeldung.
+          Sonne, Mond und Aszendent siehst du sofort. Dein ganzes Horoskop bekommst
+          du kostenlos per E-Mail.
         </p>
       </PageIntro>
 
@@ -371,16 +371,8 @@ export default function BirthChartToolPage() {
                 </div>
               ))}
             </div>
-            {big3.ascendant ? (
-              <div className="mt-5 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4">
-                <p className="text-base text-black/75">
-                  Das war erst der Anfang. In deinem Profil findest du alle
-                  Planeten und Häuser. Kostenlos.
-                </p>
-                <Link href="/tools/birth-chart/profile#vollreport" className={`${btnPrimary} mt-3`}>
-                  Mein ganzes Profil öffnen
-                </Link>
-              </div>
+            {big3.ascendant && place ? (
+              <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
             ) : (
               <p className="text-base leading-7 text-black/75">
                 {big3.sun.includes(" oder ") || big3.moon.includes(" oder ")

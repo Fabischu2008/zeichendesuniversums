@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { buildLeadEmailBodies, leadEmailSubject } from "@/lib/email-lead";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
+import { sendLeadToSheet } from "@/lib/leads-sheet";
 
 export const runtime = "nodejs";
 
@@ -11,44 +12,6 @@ function isValidEmail(addr: string) {
 
 /** Standard-Empfänger; per LEAD_TO_EMAIL in .env überschreiben. */
 const DEFAULT_LEAD_TO_EMAIL = "zeichendesuniversums.info@gmail.com";
-
-type SheetLeadPayload = {
-  source: string;
-  first_name: string;
-  last_name: string;
-  email: string;
-  phone?: string;
-  page?: string;
-};
-
-async function sendLeadToSheet(payload: SheetLeadPayload) {
-  /** Read at request time — top-level `process.env.*` can be inlined empty at build on Vercel. */
-  const webhookUrl = process.env.LEADS_WEBHOOK_URL?.trim() || "";
-  if (!webhookUrl) return;
-  try {
-    const res = await fetch(webhookUrl, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        created_at: new Date().toISOString(),
-        ...payload,
-      }),
-      cache: "no-store",
-    });
-    if (!res.ok) {
-      console.warn(
-        "[email/subscribe] LEADS_WEBHOOK_URL HTTP",
-        res.status,
-        await res.text().catch(() => ""),
-      );
-    } else {
-      console.info("[email/subscribe] Lead webhook OK", res.status);
-    }
-  } catch (e) {
-    // Ein fehlgeschlagenes Sheet-Logging darf niemals den Formularfluss blockieren.
-    console.error("[email/subscribe] Google Sheets Webhook fehlgeschlagen:", e);
-  }
-}
 
 /**
  * Leads per E-Mail (Resend).

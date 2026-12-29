@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
-import { btnPrimary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
@@ -338,10 +337,8 @@ export function GeburtshoroskopLandingFunnel() {
                 </div>
               ))}
             </div>
-            {big3.ascendant ? (
-              <Link href="/tools/birth-chart/profile#vollreport" className={`${btnPrimary} w-full sm:w-auto`}>
-                Mein ganzes Profil kostenlos öffnen
-              </Link>
+            {big3.ascendant && place ? (
+              <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
             ) : (
               <p className="text-base leading-7 text-black/75">
                 {big3.sun.includes(" oder ") || big3.moon.includes(" oder ")
