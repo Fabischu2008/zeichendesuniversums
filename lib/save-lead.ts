@@ -22,24 +22,25 @@ export async function saveLead(params: {
   source: string;
   email: string;
   page: string;
+  firstName?: string;
   notify?: boolean;
 }): Promise<boolean> {
-  const { source, email, page, notify = false } = params;
-  const toSheet = sendLeadToSheet({ source, first_name: "", last_name: "", email, page });
+  const { source, email, page, firstName = "", notify = false } = params;
+  const toSheet = sendLeadToSheet({ source, first_name: firstName, last_name: "", email, page });
   if (notify) {
-    const [inSheet, mailed] = await Promise.all([toSheet, sendLeadMail(source, email)]);
+    const [inSheet, mailed] = await Promise.all([toSheet, sendLeadMail(source, email, firstName)]);
     return inSheet || mailed;
   }
-  return (await toSheet) || sendLeadMail(source, email);
+  return (await toSheet) || sendLeadMail(source, email, firstName);
 }
 
-async function sendLeadMail(source: string, email: string): Promise<boolean> {
+async function sendLeadMail(source: string, email: string, firstName: string): Promise<boolean> {
   const apiKey = getResendApiKeyForProfileMail();
   if (!apiKey) return false;
   const label = SOURCE_LABEL[source] ?? source;
   const { textBody, htmlBody } = buildLeadEmailBodies({
     resolvedSource: label,
-    firstName: "",
+    firstName,
     lastName: "",
     email,
     phoneRaw: "",
@@ -48,7 +49,7 @@ async function sendLeadMail(source: string, email: string): Promise<boolean> {
     const result = await new Resend(apiKey).emails.send({
       from: getResendFromForProfileMail(),
       to: [process.env.LEAD_TO_EMAIL?.trim() || DEFAULT_LEAD_TO_EMAIL],
-      subject: `Neue Adresse: ${email} (${label})`,
+      subject: `Neue Adresse: ${firstName || email} (${label})`,
       text: textBody,
       html: htmlBody,
       replyTo: email,

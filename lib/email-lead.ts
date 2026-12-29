@@ -9,21 +9,35 @@ function escapeHtml(text: string) {
     .replace(/"/g, "&quot;");
 }
 
-/** Der Newsletter fragt nur die E-Mail ab, dann gibt es keinen Namen. */
 function leadName(firstName: string, lastName: string) {
-  return `${firstName} ${lastName}`.trim() || "ohne Namen";
+  return `${firstName} ${lastName}`.trim();
+}
+
+const SOURCE_LABELS: Record<string, string> = {
+  freebie: "Kostenloser Guide",
+  freebie_homepage: "Kostenloser Guide",
+  homepage_newsletter: "Newsletter auf der Startseite",
+  liebes_test: "Liebes-Test",
+};
+
+/** Lesbare Herkunft statt interner Kürzel wie „2027_stier“. */
+export function sourceLabel(source: string): string {
+  const year = /^2027_([a-z]+)$/.exec(source);
+  if (year) {
+    const sign = year[1]!.replace("oe", "ö").replace("ue", "ü");
+    return `Wort für 2027, ${sign[0]!.toUpperCase()}${sign.slice(1)}`;
+  }
+  return SOURCE_LABELS[source || "freebie"] ?? source;
 }
 
 export function leadEmailSubject(
   firstName: string,
   lastName: string,
-  resolvedSource?: string,
+  resolvedSource = "",
+  email = "",
 ) {
-  const tag =
-    resolvedSource && resolvedSource !== "freebie"
-      ? ` · ${resolvedSource}`
-      : "";
-  return `[${SITE_NAME}] Neuer Lead${tag}: ${leadName(firstName, lastName)}`;
+  // Der Name ist freiwillig. Fehlt er, steht die Adresse im Betreff.
+  return `Neue Adresse: ${leadName(firstName, lastName) || email} (${sourceLabel(resolvedSource)})`;
 }
 
 export function buildLeadEmailBodies(params: {
@@ -33,16 +47,17 @@ export function buildLeadEmailBodies(params: {
   email: string;
   phoneRaw: string;
 }) {
-  const { resolvedSource, firstName, lastName, email, phoneRaw } = params;
+  const { firstName, lastName, email, phoneRaw } = params;
+  const resolvedSource = sourceLabel(params.resolvedSource);
   const name = leadName(firstName, lastName);
-  const previewText = `Neuer Lead: ${name} (${resolvedSource}).`;
+  const previewText = `Neue Adresse: ${name || email} (${resolvedSource}).`;
   const lines = [
     previewText,
     "",
     `${SITE_NAME} - Lead Eingang`,
     "------------------------------",
     `Quelle: ${resolvedSource}`,
-    `Name: ${name}`,
+    name ? `Name: ${name}` : null,
     `E-Mail: ${email}`,
     phoneRaw ? `Telefon: ${phoneRaw}` : null,
   ].filter(Boolean) as string[];
@@ -53,7 +68,7 @@ export function buildLeadEmailBodies(params: {
 
   const rows = [
     ["Quelle", resolvedSource],
-    ["Name", name],
+    ...(name ? ([["Name", name]] as const) : []),
     ["E-Mail", email],
     ...(phoneRaw ? ([["Telefon", phoneRaw]] as const) : []),
   ];
