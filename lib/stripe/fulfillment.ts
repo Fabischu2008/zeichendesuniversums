@@ -48,8 +48,10 @@ async function claimAccessMailSend(
   if (!stripe) return { claimed: false, reason: "Stripe nicht konfiguriert." };
 
   let paymentIntentId: string | null = null;
+  let sessionMetadata: Stripe.Metadata = {};
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
+    sessionMetadata = session.metadata ?? {};
     paymentIntentId =
       typeof session.payment_intent === "string"
         ? session.payment_intent
@@ -59,9 +61,17 @@ async function claimAccessMailSend(
     return { claimed: false, reason: "Session nicht abrufbar." };
   }
 
-  // Ohne PaymentIntent (z. B. 0-Euro-Session) gibt es nichts zu markieren.
-  // Dann lieber ausliefern als den Kunden leer ausgehen lassen.
-  if (!paymentIntentId) return { claimed: true };
+  // Ohne PaymentIntent (Gratis-Code) liegt der Marker an der Session selbst.
+  // Klappt das nicht, lieber doppelt ausliefern als gar nicht.
+  if (!paymentIntentId) {
+    if (sessionMetadata[SENT_FLAG]) return { claimed: false, reason: "Zugang wurde bereits versendet." };
+    try {
+      await stripe.checkout.sessions.update(sessionId, { metadata: { [SENT_FLAG]: new Date().toISOString() } });
+    } catch (e) {
+      console.error("[stripe] claim: sessions.update", sessionId, e);
+    }
+    return { claimed: true };
+  }
 
   try {
     const intent = await stripe.paymentIntents.retrieve(paymentIntentId);
@@ -91,7 +101,10 @@ async function releaseAccessMailClaim(sessionId: string): Promise<void> {
       typeof session.payment_intent === "string"
         ? session.payment_intent
         : (session.payment_intent?.id ?? null);
-    if (!paymentIntentId) return;
+    if (!paymentIntentId) {
+      await stripe.checkout.sessions.update(sessionId, { metadata: { [SENT_FLAG]: "" } });
+      return;
+    }
     await stripe.paymentIntents.update(paymentIntentId, {
       metadata: { [SENT_FLAG]: "" },
     });

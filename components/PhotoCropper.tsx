@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { btnOnNight, btnPrimary } from "@/lib/ui";
 
 const OUTPUT = 1400;
+const MAX_ZOOM = 4;
 
 type View = { zoom: number; x: number; y: number };
 
@@ -48,11 +49,62 @@ export function PhotoCropper({
   const [error, setError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const dragRef = useRef<{ id: number; x: number; y: number } | null>(null);
+  /** Finger, die gerade auf dem Bild liegen. */
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
 
   useEffect(() => {
     if (image && canvasRef.current) draw(canvasRef.current, image, view);
   }, [image, view]);
+
+  /** Vergrößert um einen Punkt; `at` ist sein Abstand zur Bildmitte als Anteil der Kantenlänge. */
+  const zoomBy = useCallback(
+    (factor: number, at = { x: 0, y: 0 }, move = { x: 0, y: 0 }) => {
+      if (!image) return;
+      setView((v) => {
+        const zoom = Math.max(1, Math.min(MAX_ZOOM, v.zoom * factor));
+        const k = zoom / v.zoom;
+        return clampView(
+          { zoom, x: at.x + move.x - (at.x - v.x) * k, y: at.y + move.y - (at.y - v.y) * k },
+          image,
+        );
+      });
+    },
+    [image],
+  );
+
+  function onMove(e: React.PointerEvent<HTMLCanvasElement>) {
+    const pointers = pointersRef.current;
+    const before = pointers.get(e.pointerId);
+    if (!before) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const now = { x: e.clientX, y: e.clientY };
+    const other = [...pointers].find(([id]) => id !== e.pointerId)?.[1];
+    pointers.set(e.pointerId, now);
+    if (!other) {
+      zoomBy(1, undefined, { x: (now.x - before.x) / box.width, y: (now.y - before.y) / box.width });
+      return;
+    }
+    const distance = (p: { x: number; y: number }) => Math.max(20, Math.hypot(p.x - other.x, p.y - other.y));
+    const center = (p: { x: number; y: number }) => ({
+      x: ((p.x + other.x) / 2 - box.left) / box.width - 0.5,
+      y: ((p.y + other.y) / 2 - box.top) / box.width - 0.5,
+    });
+    const from = center(before);
+    const to = center(now);
+    zoomBy(distance(now) / distance(before), from, { x: to.x - from.x, y: to.y - from.y });
+  }
+
+  // Am Computer vergrößert das Mausrad, ohne dass die Seite mitscrollt.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!image || !canvas) return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      zoomBy(e.deltaY < 0 ? 1.08 : 1 / 1.08);
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    return () => canvas.removeEventListener("wheel", onWheel);
+  }, [image, zoomBy]);
 
   function pick(file: File | undefined) {
     if (!file) return;
@@ -65,6 +117,7 @@ export function PhotoCropper({
         setError("Dieses Foto ist zu klein und würde unscharf gedruckt. Bitte wähle ein größeres.");
         return;
       }
+      pointersRef.current.clear();
       setView({ zoom: 1, x: 0, y: 0 });
       setImage(next);
     };
@@ -104,41 +157,37 @@ export function PhotoCropper({
             ref={canvasRef}
             width={640}
             height={640}
-            aria-label="Foto mit dem Finger verschieben"
+            aria-label="Foto verschieben und vergrößern"
             className="mx-auto block aspect-square w-full max-w-xs cursor-grab touch-none rounded-full border-4 border-gold active:cursor-grabbing"
             onPointerDown={(e) => {
               e.currentTarget.setPointerCapture(e.pointerId);
-              dragRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
+              pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
             }}
-            onPointerMove={(e) => {
-              const last = dragRef.current;
-              if (!last || last.id !== e.pointerId) return;
-              const width = e.currentTarget.clientWidth || 1;
-              const dx = (e.clientX - last.x) / width;
-              const dy = (e.clientY - last.y) / width;
-              dragRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY };
-              setView((v) => clampView({ ...v, x: v.x + dx, y: v.y + dy }, image));
-            }}
-            onPointerUp={() => {
-              dragRef.current = null;
-            }}
-            onPointerCancel={() => {
-              dragRef.current = null;
-            }}
+            onPointerMove={onMove}
+            onPointerUp={(e) => pointersRef.current.delete(e.pointerId)}
+            onPointerCancel={(e) => pointersRef.current.delete(e.pointerId)}
           />
-          <p className="text-center text-base text-white/85">Schieb euch mit dem Finger in die Mitte.</p>
-          <label className="block">
-            <span className="text-base font-medium">Größer oder kleiner</span>
-            <input
-              type="range"
-              min={1}
-              max={3}
-              step={0.01}
-              value={view.zoom}
-              onChange={(e) => setView((v) => clampView({ ...v, zoom: Number(e.target.value) }, image))}
-              className="mt-2 h-8 w-full accent-[#f2c14e]"
-            />
-          </label>
+          <p className="text-center text-base leading-7 text-white/85">
+            Mit einem Finger verschieben, mit zwei Fingern größer oder kleiner ziehen.
+          </p>
+          <div className="flex justify-center gap-4">
+            {(
+              [
+                ["Kleiner", "−", 1 / 1.2],
+                ["Größer", "+", 1.2],
+              ] as const
+            ).map(([label, symbol, factor]) => (
+              <button
+                key={label}
+                type="button"
+                aria-label={label}
+                onClick={() => zoomBy(factor)}
+                className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-night/60 text-3xl leading-none text-gold transition hover:border-gold"
+              >
+                {symbol}
+              </button>
+            ))}
+          </div>
           <button type="button" onClick={apply} className={`${btnPrimary} w-full`}>
             So passt es
           </button>
