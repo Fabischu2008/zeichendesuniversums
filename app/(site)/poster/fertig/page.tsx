@@ -3,8 +3,8 @@ import Link from "next/link";
 import { AsyncCheckoutPaymentPoller } from "@/components/AsyncCheckoutPaymentPoller";
 import { StripeProfileEmailOnce } from "@/components/StripeProfileEmailOnce";
 import { LEGAL_PROVIDER } from "@/lib/legal";
-import { getPaidPosterOrder, posterDownloadUrl } from "@/lib/poster/order";
-import { PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import { getPaidPosterOrder, posterDownloadUrl, posterTitle } from "@/lib/poster/order";
+import { PHOTO_KEEP_DAYS, PRODUCT_ID_COUPLE_POSTER, PRODUCT_ID_POSTER } from "@/lib/poster/product";
 import { asyncPaymentPendingForProduct } from "@/lib/stripe-checkout-session";
 import { btnPrimary, nightCard } from "@/lib/ui";
 
@@ -20,7 +20,12 @@ export default async function PosterReadyPage({
   const sessionId = typeof raw === "string" ? raw.trim() : "";
   const order = sessionId ? await getPaidPosterOrder(sessionId) : null;
   const url = order ? posterDownloadUrl(sessionId) : null;
-  const pending = !order && sessionId ? await asyncPaymentPendingForProduct(sessionId, PRODUCT_ID_POSTER) : false;
+  let pending: string | null = null;
+  if (!order && sessionId) {
+    for (const id of [PRODUCT_ID_POSTER, PRODUCT_ID_COUPLE_POSTER]) {
+      if (await asyncPaymentPendingForProduct(sessionId, id)) pending = id;
+    }
+  }
 
   return (
     <div className="mx-auto w-full max-w-xl">
@@ -28,7 +33,7 @@ export default async function PosterReadyPage({
         {order && url ? (
           <>
             <h1 className="text-balance text-3xl font-semibold tracking-tight">
-              {order.name ? `Der Himmel von ${order.name} ist fertig` : "Dein Himmel ist fertig"}
+              {`${posterTitle(order)} ist fertig`}
             </h1>
             <p className="mt-3 text-base leading-7 text-white/85">Danke für deinen Kauf. Lade dein Poster jetzt herunter.</p>
             <a href={url} download className={`${btnPrimary} mt-6 h-14 w-full text-lg!`}>
@@ -37,6 +42,11 @@ export default async function PosterReadyPage({
             <p className="mt-6 text-base leading-7 text-white/85">
               Es ist 30 × 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken. Auf deinem Drucker zu Hause passt es etwas kleiner auf A4.
             </p>
+            {order.kind === "paar" && order.photo ? (
+              <p className="mt-4 text-base leading-7 text-white/85">
+                Euer Foto löschen wir nach {PHOTO_KEEP_DAYS} Tagen automatisch. Speicher dein Poster deshalb gleich ab.
+              </p>
+            ) : null}
             {order.customerEmail ? (
               <>
                 <StripeProfileEmailOnce sessionId={sessionId} />
@@ -55,7 +65,7 @@ export default async function PosterReadyPage({
           <>
             <h1 className="text-3xl font-semibold tracking-tight">Deine Zahlung wird bestätigt</h1>
             <div className="mt-4 rounded-2xl bg-white p-4 text-black">
-              <AsyncCheckoutPaymentPoller sessionId={sessionId} productId={PRODUCT_ID_POSTER} />
+              <AsyncCheckoutPaymentPoller sessionId={sessionId} productId={pending} />
             </div>
           </>
         ) : (

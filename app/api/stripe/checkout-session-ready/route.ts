@@ -4,7 +4,7 @@ import {
   PRODUCT_ID_COMPAT_PAARANALYSE,
 } from "@/lib/cms";
 import { getPaidPosterOrder } from "@/lib/poster/order";
-import { PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import { PRODUCT_ID_COUPLE_POSTER, PRODUCT_ID_POSTER } from "@/lib/poster/product";
 import {
   getPaidCompatibilityCheckoutSessionInfo,
   getPaidProfileCheckoutSessionInfo,
@@ -34,7 +34,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ ready: info.ok });
   }
 
-  if (productId === PRODUCT_ID_POSTER) {
+  if (productId === PRODUCT_ID_POSTER || productId === PRODUCT_ID_COUPLE_POSTER) {
     return NextResponse.json({ ready: (await getPaidPosterOrder(sessionId)) !== null });
   }
 

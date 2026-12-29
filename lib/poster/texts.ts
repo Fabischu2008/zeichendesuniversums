@@ -1,4 +1,5 @@
 import type { AstroProfileResult } from "@/lib/astro/profile";
+import { bondOf, variantOf, type Bond } from "@/lib/astro/couple-reading";
 import { signIndex } from "@/lib/astro/sign-texts";
 import { ascendantSign } from "@/lib/astro/simple-reading";
 import type { PosterTextMode } from "@/lib/poster/product";
@@ -59,4 +60,35 @@ export function posterTextLines(mode: PosterTextMode, customText: string, profil
   const sun = profile.planets.find((p) => p.key === "sun")!.sign;
   const moon = profile.planets.find((p) => p.key === "moon")!.sign;
   return [SUN[signIndex(sun)]!, MOON[signIndex(moon)]!, ASCENDANT[signIndex(ascendantSign(profile))]!];
+}
+
+const COUPLE_SUN: Record<Bond, [string, string]> = {
+  gleich: ["Zwei aus demselben Holz, die sich ohne Worte verstehen.", "Ihr habt einander gefunden und euch selbst wiedererkannt."],
+  vertraut: ["Ihr versteht euch, ohne viel erklären zu müssen.", "Zwei, die in dieselbe Richtung träumen."],
+  ergaenzend: ["Ihr seid verschieden und bringt das Beste im anderen hervor.", "Was der eine beginnt, bringt der andere zum Blühen."],
+  gegensaetzlich: ["Zwei Welten, die sich gefunden haben.", "Verschieden wie Tag und Nacht, und zusammen ein ganzer Himmel."],
+};
+
+const COUPLE_MOON: Record<Bond, [string, string]> = {
+  gleich: ["Eure Herzen schlagen im selben Takt.", "Ein Blick genügt, und ihr wisst Bescheid."],
+  vertraut: ["Eure Gefühle sprechen dieselbe Sprache.", "Beieinander seid ihr zu Hause."],
+  ergaenzend: ["Euer Glück liegt darin, dass ihr euch ergänzt.", "Was dem einen fehlt, schenkt ihm der andere."],
+  gegensaetzlich: ["Eure Herzen sind verschieden, eure Liebe ist eine.", "Ihr entdeckt einander jeden Tag neu."],
+};
+
+/** Zwei Sätze über das Paar aus Sonne und Mond, unabhängig von der Reihenfolge der Personen. */
+export function coupleTextLines(
+  mode: PosterTextMode,
+  customText: string,
+  a: AstroProfileResult,
+  b: AstroProfileResult,
+): string[] {
+  if (mode === "eigen") return customText ? [customText] : [];
+  if (mode === "ohne") return [];
+  return (["sun", "moon"] as const).map((key) => {
+    const signA = a.planets.find((p) => p.key === key)!.sign;
+    const signB = b.planets.find((p) => p.key === key)!.sign;
+    const variant = variantOf(signIndex(signA), signIndex(signB)) % 2;
+    return (key === "sun" ? COUPLE_SUN : COUPLE_MOON)[bondOf(signA, signB)][variant]!;
+  });
 }
