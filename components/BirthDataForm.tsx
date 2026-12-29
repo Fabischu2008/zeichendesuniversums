@@ -54,7 +54,7 @@ export function PlaceField<P extends Option>({
           value={query}
           onChange={(e) => onQuery(e.target.value)}
           autoComplete="off"
-          placeholder="z. B. Kaiserslautern"
+          placeholder="z. B. Berlin"
           className={nightField}
         />
       </label>
