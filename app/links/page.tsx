@@ -157,7 +157,7 @@ export default function LinksPage() {
               Sonne, Mond und Aszendent siehst du sofort. Dein ganzes Horoskop bekommst du per
               E-Mail.
             </p>
-            <Link href="/tools/birth-chart" className={`${btnPrimary} mt-5 w-full text-base`}>
+            <Link href="/tools/birth-chart" className={`${btnPrimary} mt-5 w-full text-base!`}>
               Aszendent kostenlos berechnen
             </Link>
           </section>
