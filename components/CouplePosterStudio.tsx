@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
 import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
+import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { GiftBadge } from "@/components/GiftBadge";
 import { PhotoCropper } from "@/components/PhotoCropper";
 import { PosterCanvas } from "@/components/PosterPreview";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
+import { useBackToForm } from "@/hooks/useBackToForm";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { DIGITAL_WITHDRAWAL_CONSENT_TEXT } from "@/lib/digital-withdrawal-consent";
 import { readCoupleDraft, readCouplePhoto, writeCoupleDraft, writeCouplePhoto } from "@/lib/poster/couple-draft";
@@ -41,7 +43,13 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
   const [photoConsent, setPhotoConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const topRef = useRef<HTMLDivElement | null>(null);
+  const topRef = useRef<HTMLElement | null>(null);
+
+  const { markResult, goBack } = useBackToForm(() => {
+    setProfiles(null);
+    setError(null);
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  });
 
   const load = useCallback(async (personA: PersonForm, personB: PersonForm, scroll: boolean) => {
     setLoading(true);
@@ -59,6 +67,7 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
       if (!res.ok || !data.a?.profile || !data.b?.profile) throw new Error();
       setProfiles({ a: data.a.profile, b: data.b.profile });
       if (scroll) {
+        markResult();
         requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       }
     } catch {
@@ -66,7 +75,7 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [markResult]);
 
   // Aus der Paaranalyse oder nach abgebrochener Bezahlung geht es ohne neue Eingabe weiter.
   useEffect(() => {
@@ -131,7 +140,7 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
   if (!profiles) {
     const ready = isComplete(a) && isComplete(b) && names;
     return (
-      <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-4 pt-6 text-white sm:p-10">
+      <section ref={topRef} className="relative isolate scroll-mt-32 overflow-hidden rounded-3xl border border-gold/45 bg-night p-4 pt-6 text-white sm:p-10">
         <StarBackdrop />
         <div className="px-2 sm:px-0">
           <h2 className="text-balance text-3xl font-semibold tracking-tight">Für wen ist das Poster?</h2>
@@ -173,9 +182,14 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
   );
 
   return (
-    <div ref={topRef} className="scroll-mt-32">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-5 text-white sm:p-10">
+    <div>
+      <section ref={topRef} className="scroll-mt-32 relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-5 text-white sm:p-10">
         <StarBackdrop />
+        <div className="mb-6">
+          <ChangeInputButton onClick={goBack} onNight>
+            Geburtsdaten ändern
+          </ChangeInputButton>
+        </div>
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <PosterCanvas
             label={`Vorschau: Paarposter für ${cleanPosterName(a.name)} und ${cleanPosterName(b.name)}`}

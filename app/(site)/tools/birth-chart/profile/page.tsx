@@ -361,7 +361,14 @@ export default function BirthChartProfilePage() {
             </Link>
           )}
         </>
-      ) : showReportOnly ? null : showVollLoading ? (
+      ) : showReportOnly ? (
+        <Link
+          href="/tools/birth-chart"
+          className="inline-flex min-h-12 items-center gap-2 rounded-full border border-night/25 bg-white px-5 text-base font-semibold text-night transition hover:border-night/50"
+        >
+          <span aria-hidden>←</span> Geburtsdaten ändern
+        </Link>
+      ) : showVollLoading ? (
         <PageIntro eyebrow="Rechner · Geburtshoroskop" title="Dein astrologisches Profil">
           <p>Dein Profil wird geladen…</p>
         </PageIntro>

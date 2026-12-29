@@ -4,6 +4,7 @@ import { Big3Cards } from "@/components/Big3Cards";
 import { PosterTeaser } from "@/components/PosterTeaser";
 import type { Big3Decans } from "@/lib/astro/simple-reading";
 import { BirthDataForm } from "@/components/BirthDataForm";
+import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { PageIntro } from "@/components/PageIntro";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
@@ -12,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
   mergeAstroSession,
+  readAstroSession,
 } from "@/lib/astro/profile-client-storage";
 
 function safeJsonParse(raw: string): unknown {
@@ -123,6 +125,19 @@ export default function BirthChartToolPage() {
     return () => clearTimeout(t);
   }, [query]);
 
+  // Nach einem Abstecher zum Poster oder ganzen Horoskop sind die Daten noch da.
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const saved = readAstroSession();
+      if (!saved) return;
+      setBirthdate((v) => v || saved.birthdate);
+      setBirthtime((v) => v || saved.birthtime);
+      setQuery((v) => v || saved.place.label);
+      setPlace((v) => v ?? saved.place);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
   useEffect(() => {
     if (big3 && resultRef.current) {
       resultRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -213,6 +228,7 @@ export default function BirthChartToolPage() {
       </PageIntro>
 
       <BirthDataForm
+        id="daten-eingeben"
         title="Wann und wo wurdest du geboren?"
         intro="Je genauer die Uhrzeit, desto genauer dein Aszendent."
         birthdate={birthdate}
@@ -258,7 +274,12 @@ export default function BirthChartToolPage() {
         className="scroll-mt-24 space-y-5"
       >
         {big3 ? (
-          <h2 className="text-3xl font-semibold tracking-tight">Das bist du</h2>
+          <>
+            <ChangeInputButton
+              onClick={() => document.getElementById("daten-eingeben")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            />
+            <h2 className="text-3xl font-semibold tracking-tight">Das bist du</h2>
+          </>
         ) : null}
         {calcError ? (
           <p role="alert" className="text-base text-red-700">{calcError}</p>

@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BirthDataForm, nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
+import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { GiftBadge } from "@/components/GiftBadge";
 import { PosterPreview } from "@/components/PosterPreview";
+import { useBackToForm } from "@/hooks/useBackToForm";
 import { useGeoPlaces } from "@/hooks/useGeoPlaces";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { readAstroSession, type StoredPlace } from "@/lib/astro/profile-client-storage";
@@ -64,6 +66,13 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
   const [error, setError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement | null>(null);
 
+  const { markResult, goBack } = useBackToForm(() => {
+    setBirth(null);
+    setProfile(null);
+    setError(null);
+    requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  });
+
   const load = useCallback(async (b: Birth, scroll: boolean) => {
     setLoading(true);
     setError(null);
@@ -82,6 +91,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
       setBirth(b);
       setProfile(data.profile);
       if (scroll) {
+        markResult();
         requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
       }
     } catch {
@@ -89,7 +99,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [markResult]);
 
   // Wer gerade sein Horoskop berechnet hat, sieht sein Poster sofort.
   useEffect(() => {
@@ -136,7 +146,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
 
   if (!birth || !profile) {
     return (
-      <div className="space-y-4">
+      <div ref={topRef} className="scroll-mt-32 space-y-4">
         <BirthDataForm
           title="Wessen Himmel soll es sein?"
           intro="Deiner oder der von jemandem, den du beschenken möchtest."
@@ -173,6 +183,11 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
     <div ref={topRef} className="scroll-mt-32">
       <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-5 text-white sm:p-10">
         <StarBackdrop />
+        <div className="mb-6">
+          <ChangeInputButton onClick={goBack} onNight>
+            Geburtsdaten ändern
+          </ChangeInputButton>
+        </div>
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} />
           <div className="space-y-6">
@@ -246,6 +261,10 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
                 writeDraft(null);
                 setProfile(null);
                 setBirth(null);
+                setBirthdate("");
+                setBirthtime("");
+                setQuery("");
+                setPlace(null);
                 setName("");
                 setCustomText("");
               }}
