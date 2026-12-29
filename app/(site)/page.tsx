@@ -66,8 +66,8 @@ export const metadata: Metadata = {
 
 const freebies = [
   {
-    title: "Aszendent berechnen",
-    body: "Geburtsdaten eingeben und dein ganzes Horoskop sehen.",
+    title: "Dein persönliches Horoskop",
+    body: "Sonne, Mond und Aszendent sofort sehen, den Rest per E-Mail.",
     href: "/tools/birth-chart",
   },
   {
