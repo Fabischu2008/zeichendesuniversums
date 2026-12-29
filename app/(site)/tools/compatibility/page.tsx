@@ -63,7 +63,7 @@ export default function CompatibilityToolPage() {
             <CoupleResult
               report={report}
               nameA={a.name.trim() || "Du"}
-              nameB={b.name.trim() || "Dein Gegenüber"}
+              nameB={b.name.trim() || "Dein Lieblingsmensch"}
             />
             <button
               type="button"
@@ -103,7 +103,7 @@ export default function CompatibilityToolPage() {
             >
               <div className="grid items-start gap-6 md:grid-cols-2">
                 <PersonFields legend="Du" form={a} setForm={setA} />
-                <PersonFields legend="Dein Gegenüber" form={b} setForm={setB} />
+                <PersonFields legend="Dein Lieblingsmensch" form={b} setForm={setB} />
               </div>
               <button type="submit" disabled={!canSubmit || loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
                 {loading ? "Der Himmel wird berechnet…" : "Passen wir zusammen?"}
