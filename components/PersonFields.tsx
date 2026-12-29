@@ -2,6 +2,7 @@
 
 import type { Dispatch, SetStateAction } from "react";
 import { nightField, nightLabel, PlaceField } from "@/components/BirthDataForm";
+import { DateField } from "@/components/DateField";
 import { useGeoPlaces, type GeoPlace } from "@/hooks/useGeoPlaces";
 
 export type PersonForm = {
@@ -58,15 +59,13 @@ export function PersonFields({
             className={nightField}
           />
         </label>
-        <label className="block min-w-0">
-          <span className={nightLabel}>Geburtstag</span>
-          <input
-            type="date"
-            value={form.birthdate}
-            onChange={(e) => patch({ birthdate: e.target.value })}
-            className={nightField}
-          />
-        </label>
+        <DateField
+          label="Geburtstag"
+          value={form.birthdate}
+          onChange={(birthdate) => patch({ birthdate })}
+          fieldClassName={nightField}
+          labelClassName={nightLabel}
+        />
         <label className="block min-w-0">
           <span className={nightLabel}>Geburtszeit</span>
           <input

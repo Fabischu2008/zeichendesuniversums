@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
+import { DateField } from "@/components/DateField";
 import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
 import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { GiftBadge } from "@/components/GiftBadge";
@@ -224,10 +225,13 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
               {nameInput("Name 1", a, setA)}
               {nameInput("Name 2", b, setB)}
             </div>
-            <label className="block">
-              <span className={nightLabel}>Zusammen seit (freiwillig)</span>
-              <input type="date" value={since} onChange={(e) => setSince(e.target.value)} className={nightField} />
-            </label>
+            <DateField
+              label="Zusammen seit (freiwillig)"
+              value={since}
+              onChange={setSince}
+              fieldClassName={nightField}
+              labelClassName={nightLabel}
+            />
             <PosterTextChoice
               mode={textMode}
               onMode={setTextMode}
