@@ -70,8 +70,8 @@ export default function GeburtshoroskopLandingPage() {
         title="Sonne, Mond & Aszendent kostenlos berechnen"
       >
         <p>
-          Gib deine Geburtsdaten ein und lies sofort dein Horoskop. Ohne
-          E-Mail, ohne Anmeldung, ohne Zahlung.
+          Sonne, Mond und Aszendent siehst du sofort. Dein ganzes Horoskop
+          bekommst du kostenlos per E-Mail.
         </p>
         <LandingHeroCtas />
       </PageIntro>

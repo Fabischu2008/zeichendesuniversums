@@ -1,6 +1,7 @@
 "use client";
 
 import { Big3Cards } from "@/components/Big3Cards";
+import { BirthDataForm } from "@/components/BirthDataForm";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -184,135 +185,49 @@ export function GeburtshoroskopLandingFunnel() {
 
   return (
     <>
-      <section
+      <BirthDataForm
         id="daten-eingeben"
-        className="overflow-hidden scroll-mt-24 rounded-3xl border border-black/5 bg-white/70 p-6 ring-1 ring-violet-500/0 transition focus-within:ring-violet-500/40 dark:border-white/10 dark:bg-white/5"
-      >
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Gib deine Geburtsdaten ein
-        </h2>
-        <p className="mt-2 text-sm text-black/70 dark:text-white/70">
-          Danach siehst du sofort dein Ergebnis.
-        </p>
+        dateInputId="landing-birthdate-input"
+        title="Wann und wo wurdest du geboren?"
+        intro="Je genauer die Uhrzeit, desto genauer dein Aszendent."
+        birthdate={birthdate}
+        onBirthdate={(v) => {
+          setBirthdate(v);
+          setBig3(null);
+        }}
+        birthtime={birthtime}
+        onBirthtime={(v) => {
+          setBirthtime(v);
+          setBig3(null);
+        }}
+        noTime={noTime}
+        onNoTime={(v) => {
+          setNoTime(v);
+          setBig3(null);
+          setCalcError(null);
+        }}
+        query={query}
+        onQuery={(v) => {
+          setQuery(v);
+          setPlace(null);
+          setBig3(null);
+        }}
+        place={place}
+        places={places}
+        onPlace={(p) => {
+          setPlace(p);
+          setQuery(p.label);
+          setPlaces([]);
+        }}
+        placesLoading={placesLoading}
+        placesError={placesError}
+        canSubmit={canCalculate}
+        loading={calcLoading}
+        onSubmit={() => void calculate()}
+        onReset={resetInputs}
+      />
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtsdatum</span>
-            <input
-              id="landing-birthdate-input"
-              value={birthdate}
-              onChange={(e) => {
-                setBirthdate(e.target.value);
-                setBig3(null);
-              }}
-              type="date"
-              className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm [appearance:textfield] dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-
-          {noTime ? null : (
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtszeit</span>
-            <input
-              value={birthtime}
-              onChange={(e) => {
-                setBirthtime(e.target.value);
-                setBig3(null);
-              }}
-              type="time"
-              className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm [appearance:textfield] dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-          )}
-        </div>
-
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-base">
-          <input
-            type="checkbox"
-            checked={noTime}
-            onChange={(e) => {
-              setNoTime(e.target.checked);
-              setBig3(null);
-              setCalcError(null);
-            }}
-            className="h-5 w-5 shrink-0 accent-[#80590d]"
-          />
-          Ich kenne meine Geburtszeit nicht
-        </label>
-        {noTime ? (
-          <p className="text-sm leading-6 text-black/70">
-            Kein Problem. Dein Geburtsdatum reicht für Sonne und Mond. Nur der
-            Aszendent braucht die Uhrzeit.
-          </p>
-        ) : null}
-
-        {noTime ? null : (
-        <div className="mt-4">
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtsort</span>
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPlace(null);
-                setBig3(null);
-              }}
-              placeholder="z. B. Tokyo, Nairobi oder Kaiserslautern"
-              className="box-border h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
-            />
-          </label>
-
-          {placesError ? (
-            <p className="mt-2 text-sm text-red-600 dark:text-red-400">{placesError}</p>
-          ) : null}
-          {placesLoading ? (
-            <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
-          ) : null}
-          {place ? (
-            <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 text-sm text-violet-900 dark:text-violet-200">
-              Ausgewählt: <span className="font-medium">{place.label}</span>
-            </div>
-          ) : null}
-
-          {!place && places.length > 0 ? (
-            <div className="mt-3 grid gap-2">
-              {places.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setPlace(p);
-                    setQuery(p.label);
-                    setPlaces([]);
-                  }}
-                  className="break-words rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-        )}
-
-        <button
-          type="button"
-          disabled={!canCalculate || calcLoading}
-          onClick={() => void calculate()}
-          className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {calcLoading ? "Berechne..." : "Horoskop berechnen"}
-        </button>
-        <button
-          type="button"
-          onClick={resetInputs}
-          className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full border border-black/10 bg-white px-6 text-sm font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
-        >
-          Eingaben zurücksetzen
-        </button>
-      </section>
-
-      <section className="rounded-3xl border border-black/5 bg-white p-6 dark:border-white/10 dark:bg-white/5">
+      <section aria-live="polite" className="space-y-5">
         {calcError ? (
           <p className="text-sm text-red-600 dark:text-red-400">{calcError}</p>
         ) : null}
@@ -333,11 +248,7 @@ export function GeburtshoroskopLandingFunnel() {
             )}
             <VollreportCoachingCta sign={big3.sun} />
           </div>
-        ) : (
-          <p className="text-sm text-black/65 dark:text-white/65">
-            Hier erscheint gleich dein Ergebnis.
-          </p>
-        )}
+        ) : null}
       </section>
     </>
   );

@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { BirthDataForm } from "@/components/BirthDataForm";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { ProfileUnlockQueryHandler } from "@/components/ProfileUnlockQueryHandler";
 import { PageIntro } from "@/components/PageIntro";
-import { btnPrimary, inlineLink } from "@/lib/ui";
+import { btnPrimary } from "@/lib/ui";
 import { readUnlockTokenFromBrowser } from "@/lib/profile-unlock-url";
 import { AstroProfileDisplay } from "@/components/AstroProfileDisplay";
 import {
@@ -328,15 +329,6 @@ export default function BirthChartProfilePage() {
     }
   }
 
-  /** Button nur, wenn man das Profil noch anstoßen muss (nicht schon da / nicht ladend). */
-  const showRecalculateButton =
-    (!profile && !profileLoading) ||
-    Boolean(
-      profile &&
-        !profileLoading &&
-        !profile.specialPoints?.some((p) => p.key === "chiron"),
-    );
-
   const showReportOnly = vollreportAccess === true && profile !== null;
   const showVollLoading =
     vollreportAccess === null ||
@@ -384,89 +376,40 @@ export default function BirthChartProfilePage() {
           deine Daten bleiben in diesem Browser gespeichert.
         </p>
       </PageIntro>
-      <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsdatum</span>
-            <input
-              value={birthdate}
-              onChange={(e) => setBirthdate(e.target.value)}
-              type="date"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtszeit</span>
-            <input
-              value={birthtime}
-              onChange={(e) => setBirthtime(e.target.value)}
-              type="time"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-        </div>
-
-        <div className="mt-4">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsort</span>
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPlace(null);
-              }}
-              placeholder="z. B. Tokyo, Nairobi oder Kaiserslautern"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
-            />
-          </label>
-          {placesLoading ? (
-            <p className="mt-2 text-sm text-black/60 dark:text-white/60">
-              Suche Orte…
-            </p>
-          ) : null}
-          {placesError ? (
-            <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
-              {placesError}
-            </p>
-          ) : null}
-          {!place && places.length > 0 ? (
-            <div className="mt-3 grid gap-2">
-              {places.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setPlace(p);
-                    setQuery(p.label);
-                    setPlaces([]);
-                  }}
-                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-
-        {showRecalculateButton ? (
-          <button
-            type="button"
-            onClick={() => void calculateProfile()}
-            disabled={!canCalculate || profileLoading}
-            className="mt-6 inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright disabled:opacity-60"
-          >
-            {profileLoading ? "Erstelle Profil…" : "Profil berechnen & speichern"}
-          </button>
-        ) : null}
-        <p className="mt-4 text-sm text-black/65">
-          Du kennst deine Geburtszeit nicht?{" "}
-          <Link href="/tools/birth-chart" className={inlineLink}>
-            Hier geht es ohne Uhrzeit
-          </Link>
-          .
-        </p>
-      </section>
+      <BirthDataForm
+        title="Wann und wo wurdest du geboren?"
+        intro="Je genauer die Uhrzeit, desto genauer dein Aszendent."
+        birthdate={birthdate}
+        onBirthdate={setBirthdate}
+        birthtime={birthtime}
+        onBirthtime={setBirthtime}
+        query={query}
+        onQuery={(v) => {
+          setQuery(v);
+          setPlace(null);
+        }}
+        place={place}
+        places={places}
+        onPlace={(p) => {
+          setPlace(p);
+          setQuery(p.label);
+          setPlaces([]);
+        }}
+        placesLoading={placesLoading}
+        placesError={placesError}
+        canSubmit={canCalculate}
+        loading={profileLoading}
+        onSubmit={() => void calculateProfile()}
+        footer={
+          <p className="mt-5 text-base text-white/80">
+            Du kennst deine Geburtszeit nicht?{" "}
+            <Link href="/tools/birth-chart" className="text-gold underline underline-offset-4">
+              Hier geht es ohne Uhrzeit
+            </Link>
+            .
+          </p>
+        }
+      />
       </>
       )}
 

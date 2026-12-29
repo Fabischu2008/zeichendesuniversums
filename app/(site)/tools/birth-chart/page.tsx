@@ -1,11 +1,11 @@
 "use client";
 
 import { Big3Cards } from "@/components/Big3Cards";
+import { BirthDataForm } from "@/components/BirthDataForm";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { PageIntro } from "@/components/PageIntro";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
-import { btnPrimary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   clearAstroSession,
@@ -208,147 +208,56 @@ export default function BirthChartToolPage() {
         </p>
       </PageIntro>
 
-      <section className="rounded-2xl border border-black/5 bg-white/60 p-4 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5">
-        <h2 className="text-lg font-semibold tracking-tight">
-          Schritt 1 · Geburtsdaten
-        </h2>
-        <p className="mt-1 text-sm text-black/60 dark:text-white/60">
-          Je genauer die Uhrzeit, desto genauer dein Aszendent.
-        </p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtsdatum</span>
-            <input
-              value={birthdate}
-              onChange={(e) => {
-                setBirthdate(e.target.value);
-                setBig3(null);
-              }}
-              type="date"
-              className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm box-border dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-
-          {noTime ? null : (
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtszeit</span>
-            <input
-              value={birthtime}
-              onChange={(e) => {
-                setBirthtime(e.target.value);
-                setBig3(null);
-              }}
-              type="time"
-              className="h-12 w-full min-w-0 max-w-full appearance-none rounded-2xl border border-black/10 bg-white px-4 text-sm box-border dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-          )}
-        </div>
-
-        <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-base">
-          <input
-            type="checkbox"
-            checked={noTime}
-            onChange={(e) => {
-              setNoTime(e.target.checked);
-              setBig3(null);
-              setCalcError(null);
-            }}
-            className="h-5 w-5 shrink-0 accent-[#80590d]"
-          />
-          Ich kenne meine Geburtszeit nicht
-        </label>
-        {noTime ? (
-          <p className="text-sm leading-6 text-black/70">
-            Kein Problem. Dein Geburtsdatum reicht für Sonne und Mond. Nur der
-            Aszendent braucht die Uhrzeit.
-          </p>
-        ) : null}
-
-        {noTime ? null : (
-        <div className="mt-6">
-          <label className="min-w-0 space-y-2">
-            <span className="text-sm font-medium">Geburtsort</span>
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPlace(null);
-                setBig3(null);
-              }}
-              placeholder="z. B. Tokyo, Nairobi oder Kaiserslautern"
-              className="h-12 w-full min-w-0 max-w-full rounded-2xl border border-black/10 bg-white px-4 text-sm box-border outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
-            />
-          </label>
-
-          {placesError ? (
-            <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-400">
-              {placesError}
-            </p>
-          ) : null}
-
-          {placesLoading ? (
-            <p className="mt-2 text-sm text-black/60 dark:text-white/60">
-              Suche Orte…
-            </p>
-          ) : null}
-
-          {place ? (
-            <div className="mt-3 rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 text-sm text-violet-900 dark:text-violet-200">
-              Ausgewählt: <span className="font-medium">{place.label}</span>
-            </div>
-          ) : null}
-
-          {!place && places.length > 0 ? (
-            <div className="mt-3 grid gap-2">
-              {places.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setPlace(p);
-                    setQuery(p.label);
-                    setPlaces([]);
-                  }}
-                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-        )}
-
-        <div className="mt-8">
-          <button
-            type="button"
-            disabled={!canCalculate || calcLoading}
-            onClick={() => void calculate()}
-            className={`${btnPrimary} w-full`}
-          >
-            {calcLoading ? "Berechne..." : "Horoskop berechnen"}
-          </button>
-          <button
-            type="button"
-            onClick={resetInputs}
-            className="mt-3 inline-flex h-11 w-full items-center justify-center rounded-full border border-black/10 bg-white px-6 text-sm font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
-          >
-            Eingaben zurücksetzen
-          </button>
-        </div>
-      </section>
+      <BirthDataForm
+        title="Wann und wo wurdest du geboren?"
+        intro="Je genauer die Uhrzeit, desto genauer dein Aszendent."
+        birthdate={birthdate}
+        onBirthdate={(v) => {
+          setBirthdate(v);
+          setBig3(null);
+        }}
+        birthtime={birthtime}
+        onBirthtime={(v) => {
+          setBirthtime(v);
+          setBig3(null);
+        }}
+        noTime={noTime}
+        onNoTime={(v) => {
+          setNoTime(v);
+          setBig3(null);
+          setCalcError(null);
+        }}
+        query={query}
+        onQuery={(v) => {
+          setQuery(v);
+          setPlace(null);
+          setBig3(null);
+        }}
+        place={place}
+        places={places}
+        onPlace={(p) => {
+          setPlace(p);
+          setQuery(p.label);
+          setPlaces([]);
+        }}
+        placesLoading={placesLoading}
+        placesError={placesError}
+        canSubmit={canCalculate}
+        loading={calcLoading}
+        onSubmit={() => void calculate()}
+        onReset={resetInputs}
+      />
 
       <section
         ref={resultRef}
         aria-live="polite"
-        className="scroll-mt-24 space-y-6 rounded-2xl border border-black/5 bg-white p-4 sm:space-y-8 sm:rounded-3xl sm:p-8 dark:border-white/10 dark:bg-white/5"
+        className="scroll-mt-24 space-y-5"
       >
-        <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
-          Schritt 2 · Dein Ergebnis
-        </h2>
+        {big3 ? (
+          <h2 className="text-3xl font-semibold tracking-tight">Das bist du</h2>
+        ) : null}
         {calcError ? (
-          <p role="alert" className="text-sm text-red-600 dark:text-red-400">{calcError}</p>
+          <p role="alert" className="text-base text-red-700">{calcError}</p>
         ) : null}
 
         {big3 ? (
@@ -367,11 +276,7 @@ export default function BirthChartToolPage() {
             )}
             <VollreportCoachingCta sign={big3.sun} />
           </div>
-        ) : (
-          <p className="text-sm text-black/65 dark:text-white/65">
-            Hier erscheint gleich dein Ergebnis.
-          </p>
-        )}
+        ) : null}
       </section>
 
       <ToolFooterCta />

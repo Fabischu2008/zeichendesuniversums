@@ -41,11 +41,11 @@ export function LandingHeroCtas() {
           onClick={onPrimary}
           className="inline-flex h-12 items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night transition hover:bg-gold-bright"
         >
-          Jetzt kostenloses Profil starten
+          Jetzt kostenlos berechnen
         </a>
       </div>
       <p className="mt-3 text-xs text-lilac">
-        Kostenlos & ohne E-Mail · Direkt zum vollständigen Profil
+        Kostenlos · Ergebnis sofort, ganzes Horoskop per E-Mail
       </p>
     </>
   );
