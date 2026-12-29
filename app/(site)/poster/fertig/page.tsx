@@ -1,0 +1,79 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { AsyncCheckoutPaymentPoller } from "@/components/AsyncCheckoutPaymentPoller";
+import { StripeProfileEmailOnce } from "@/components/StripeProfileEmailOnce";
+import { LEGAL_PROVIDER } from "@/lib/legal";
+import { getPaidPosterOrder, posterDownloadUrl } from "@/lib/poster/order";
+import { PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import { asyncPaymentPendingForProduct } from "@/lib/stripe-checkout-session";
+import { btnPrimary, nightCard } from "@/lib/ui";
+
+export const runtime = "nodejs";
+export const metadata: Metadata = { title: "Dein Poster", robots: { index: false, follow: false } };
+
+export default async function PosterReadyPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ session_id?: string | string[] }>;
+}) {
+  const raw = (await searchParams).session_id;
+  const sessionId = typeof raw === "string" ? raw.trim() : "";
+  const order = sessionId ? await getPaidPosterOrder(sessionId) : null;
+  const url = order ? posterDownloadUrl(sessionId) : null;
+  const pending = !order && sessionId ? await asyncPaymentPendingForProduct(sessionId, PRODUCT_ID_POSTER) : false;
+
+  return (
+    <div className="mx-auto w-full max-w-xl">
+      <section className={nightCard}>
+        {order && url ? (
+          <>
+            <h1 className="text-balance text-3xl font-semibold tracking-tight">
+              {order.name ? `Der Himmel von ${order.name} ist fertig` : "Dein Himmel ist fertig"}
+            </h1>
+            <p className="mt-3 text-base leading-7 text-white/85">Danke für deinen Kauf. Lade dein Poster jetzt herunter.</p>
+            <a href={url} download className={`${btnPrimary} mt-6 h-14 w-full text-lg!`}>
+              Poster herunterladen
+            </a>
+            <p className="mt-6 text-base leading-7 text-white/85">
+              Es ist 30 × 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken.
+            </p>
+            {order.customerEmail ? (
+              <>
+                <StripeProfileEmailOnce sessionId={sessionId} />
+                <p className="mt-4 text-base leading-7 text-white/85">
+                  Wir schicken es dir auch an <strong className="break-all">{order.customerEmail}</strong>. Schau bitte auch im
+                  Spam-Ordner nach.
+                </p>
+              </>
+            ) : null}
+            <p className="mt-4 text-sm leading-6 text-white/70">
+              Du hast zugestimmt, dass wir den digitalen Inhalt sofort bereitstellen, und zur Kenntnis genommen, dass dein
+              Widerrufsrecht für diesen digitalen Inhalt damit erlischt.
+            </p>
+          </>
+        ) : pending ? (
+          <>
+            <h1 className="text-3xl font-semibold tracking-tight">Deine Zahlung wird bestätigt</h1>
+            <div className="mt-4 rounded-2xl bg-white p-4 text-black">
+              <AsyncCheckoutPaymentPoller sessionId={sessionId} productId={PRODUCT_ID_POSTER} />
+            </div>
+          </>
+        ) : (
+          <>
+            <h1 className="text-3xl font-semibold tracking-tight">Hier fehlt noch etwas</h1>
+            <p className="mt-3 text-base leading-7 text-white/85">
+              Zu dieser Seite gibt es keine bestätigte Zahlung. Du hast bezahlt? Dann schreib bitte an{" "}
+              <a href={`mailto:${LEGAL_PROVIDER.email}`} className="break-all text-gold underline underline-offset-4">
+                {LEGAL_PROVIDER.email}
+              </a>
+              .
+            </p>
+            <Link href="/poster" className={`${btnPrimary} mt-6 w-full`}>
+              Zum Poster
+            </Link>
+          </>
+        )}
+      </section>
+    </div>
+  );
+}
