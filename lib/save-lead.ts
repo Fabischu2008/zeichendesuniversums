@@ -1,27 +1,44 @@
 import { Resend } from "resend";
-import { buildLeadEmailBodies, leadEmailSubject } from "@/lib/email-lead";
+import { buildLeadEmailBodies } from "@/lib/email-lead";
 import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
 import { sendLeadToSheet } from "@/lib/leads-sheet";
 
 const DEFAULT_LEAD_TO_EMAIL = "zeichendesuniversums.info@gmail.com";
 
+/** Lesbare Herkunft für den Betreff der Benachrichtigung. */
+const SOURCE_LABEL: Record<string, string> = {
+  horoskop: "Horoskop",
+  horoskop_newsletter_offen: "Horoskop, Newsletter noch nicht bestätigt",
+  newsletter_bestaetigt: "Newsletter bestätigt",
+};
+
 /**
- * Sichert eine Adresse in der Tabelle. Ist die Tabelle nicht erreichbar,
- * geht sie stattdessen per E-Mail ans eigene Postfach, damit nichts verloren geht.
+ * Sichert eine Adresse in der Tabelle. Mit `notify` geht zusätzlich immer eine
+ * Benachrichtigung ans eigene Postfach. Ohne `notify` nur dann, wenn die Tabelle
+ * nicht erreichbar ist, damit nichts verloren geht.
  */
 export async function saveLead(params: {
   source: string;
   email: string;
   page: string;
+  notify?: boolean;
 }): Promise<boolean> {
-  const { source, email, page } = params;
-  if (await sendLeadToSheet({ source, first_name: "", last_name: "", email, page })) return true;
+  const { source, email, page, notify = false } = params;
+  const toSheet = sendLeadToSheet({ source, first_name: "", last_name: "", email, page });
+  if (notify) {
+    const [inSheet, mailed] = await Promise.all([toSheet, sendLeadMail(source, email)]);
+    return inSheet || mailed;
+  }
+  return (await toSheet) || sendLeadMail(source, email);
+}
 
+async function sendLeadMail(source: string, email: string): Promise<boolean> {
   const apiKey = getResendApiKeyForProfileMail();
   if (!apiKey) return false;
+  const label = SOURCE_LABEL[source] ?? source;
   const { textBody, htmlBody } = buildLeadEmailBodies({
-    resolvedSource: source,
+    resolvedSource: label,
     firstName: "",
     lastName: "",
     email,
@@ -31,7 +48,7 @@ export async function saveLead(params: {
     const result = await new Resend(apiKey).emails.send({
       from: getResendFromForProfileMail(),
       to: [process.env.LEAD_TO_EMAIL?.trim() || DEFAULT_LEAD_TO_EMAIL],
-      subject: leadEmailSubject("", "", source),
+      subject: `Neue Adresse: ${email} (${label})`,
       text: textBody,
       html: htmlBody,
       replyTo: email,
