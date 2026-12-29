@@ -85,6 +85,7 @@ export async function POST(req: Request) {
     source: newsletter ? "horoskop_newsletter_offen" : "horoskop",
     email,
     page: "/tools/birth-chart",
+    notify: true,
   });
   if (!saved) console.error("[email/horoscope] Adresse konnte nicht gesichert werden.");
 
