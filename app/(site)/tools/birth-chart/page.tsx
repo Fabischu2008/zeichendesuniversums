@@ -1,5 +1,6 @@
 "use client";
 
+import { Big3Cards } from "@/components/Big3Cards";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { PageIntro } from "@/components/PageIntro";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
@@ -352,25 +353,7 @@ export default function BirthChartToolPage() {
 
         {big3 ? (
           <div className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-3">
-              {(
-                [
-                  ["Sonne", big3.sun],
-                  ["Mond", big3.moon],
-                  ["Aszendent", big3.ascendant ?? "nur mit Uhrzeit"],
-                ] as const
-              ).map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 dark:border-white/15 dark:bg-black/20"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-black/65 dark:text-white/50">
-                    {label}
-                  </p>
-                  <p className="mt-1 text-lg font-semibold">{value}</p>
-                </div>
-              ))}
-            </div>
+            <Big3Cards sun={big3.sun} moon={big3.moon} ascendant={big3.ascendant} />
             {big3.ascendant && place ? (
               <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
             ) : (
