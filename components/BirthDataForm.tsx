@@ -4,11 +4,87 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { btnPrimary } from "@/lib/ui";
 
-const field =
+export const nightField =
   "box-border h-14 w-full min-w-0 max-w-full appearance-none rounded-2xl border-2 border-transparent bg-white px-4 text-lg text-black outline-none placeholder:text-black/45 focus:border-gold";
-const label = "mb-2 block text-base font-semibold text-gold";
+export const nightLabel = "mb-2 block text-base font-semibold text-gold";
 
 type Option = { id: string; label: string };
+
+/** Sternenhimmel als Hintergrund für eine dunkle Fläche (`relative isolate overflow-hidden`). */
+export function StarBackdrop() {
+  return (
+    <>
+      <Image
+        src="/images/sternenhimmel.jpg"
+        alt=""
+        fill
+        sizes="(max-width: 896px) 100vw, 896px"
+        className="-z-20 object-cover"
+      />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-night/55 via-night/80 to-night" />
+    </>
+  );
+}
+
+/** Ortssuche mit Vorschlägen auf dunkler Fläche. */
+export function PlaceField<P extends Option>({
+  label,
+  query,
+  onQuery,
+  place,
+  places,
+  onPlace,
+  placesLoading,
+  placesError,
+}: {
+  label: string;
+  query: string;
+  onQuery: (value: string) => void;
+  place: P | null;
+  places: P[];
+  onPlace: (place: P) => void;
+  placesLoading: boolean;
+  placesError: string | null;
+}) {
+  return (
+    <div>
+      <label className="block min-w-0">
+        <span className={nightLabel}>{label}</span>
+        <input
+          value={query}
+          onChange={(e) => onQuery(e.target.value)}
+          autoComplete="off"
+          placeholder="z. B. Kaiserslautern"
+          className={nightField}
+        />
+      </label>
+      <div aria-live="polite">
+        {placesError ? <p className="mt-3 text-base text-red-300">{placesError}</p> : null}
+        {placesLoading ? <p className="mt-3 text-base text-lilac">Suche Orte…</p> : null}
+        {place ? (
+          <p className="mt-3 text-base text-white/90">
+            <span aria-hidden className="mr-2 text-gold">✓</span>
+            {place.label}
+          </p>
+        ) : null}
+      </div>
+      {!place && places.length > 0 ? (
+        <div className="mt-3 grid gap-2">
+          {places.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => onPlace(p)}
+              className="min-h-12 break-words rounded-2xl border border-gold/40 bg-night-soft px-4 py-3 text-left text-base outline-none transition hover:border-gold focus-visible:ring-2 focus-visible:ring-gold/70"
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}
 
 /** Geburtsdaten-Formular im Nachthimmel-Stil, gemeinsam für alle Horoskop-Seiten. */
 export function BirthDataForm<P extends Option>({
@@ -65,14 +141,7 @@ export function BirthDataForm<P extends Option>({
       id={id}
       className="relative isolate scroll-mt-24 overflow-hidden rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-10"
     >
-      <Image
-        src="/images/sternenhimmel.jpg"
-        alt=""
-        fill
-        sizes="(max-width: 896px) 100vw, 896px"
-        className="-z-20 object-cover"
-      />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-night/55 via-night/80 to-night" />
+      <StarBackdrop />
 
       <h2 className="text-balance text-3xl font-semibold tracking-tight">{title}</h2>
       <p className="mt-2 text-base leading-7 text-white/85">{intro}</p>
@@ -86,23 +155,23 @@ export function BirthDataForm<P extends Option>({
       >
         <div className="grid gap-6 md:grid-cols-2">
           <label className="min-w-0">
-            <span className={label}>Dein Geburtstag</span>
+            <span className={nightLabel}>Dein Geburtstag</span>
             <input
               id={dateInputId}
               type="date"
               value={birthdate}
               onChange={(e) => onBirthdate(e.target.value)}
-              className={field}
+              className={nightField}
             />
           </label>
           {noTime ? null : (
             <label className="min-w-0">
-              <span className={label}>Deine Geburtszeit</span>
+              <span className={nightLabel}>Deine Geburtszeit</span>
               <input
                 type="time"
                 value={birthtime}
                 onChange={(e) => onBirthtime(e.target.value)}
-                className={field}
+                className={nightField}
               />
             </label>
           )}
@@ -129,42 +198,16 @@ export function BirthDataForm<P extends Option>({
         ) : null}
 
         {noTime ? null : (
-          <div>
-            <label className="block min-w-0">
-              <span className={label}>Dein Geburtsort</span>
-              <input
-                value={query}
-                onChange={(e) => onQuery(e.target.value)}
-                autoComplete="off"
-                placeholder="z. B. Kaiserslautern"
-                className={field}
-              />
-            </label>
-            <div aria-live="polite">
-              {placesError ? <p className="mt-3 text-base text-red-300">{placesError}</p> : null}
-              {placesLoading ? <p className="mt-3 text-base text-lilac">Suche Orte…</p> : null}
-              {place ? (
-                <p className="mt-3 text-base text-white/90">
-                  <span aria-hidden className="mr-2 text-gold">✓</span>
-                  {place.label}
-                </p>
-              ) : null}
-            </div>
-            {!place && places.length > 0 ? (
-              <div className="mt-3 grid gap-2">
-                {places.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => onPlace(p)}
-                    className="min-h-12 break-words rounded-2xl border border-gold/40 bg-night-soft px-4 py-3 text-left text-base outline-none transition hover:border-gold focus-visible:ring-2 focus-visible:ring-gold/70"
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            ) : null}
-          </div>
+          <PlaceField
+            label="Dein Geburtsort"
+            query={query}
+            onQuery={onQuery}
+            place={place}
+            places={places}
+            onPlace={onPlace}
+            placesLoading={placesLoading}
+            placesError={placesError}
+          />
         )}
 
         <button type="submit" disabled={!canSubmit || loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
