@@ -3,6 +3,7 @@ import tzLookup from "tz-lookup";
 import { DateTime } from "luxon";
 import * as Astronomy from "astronomy-engine";
 import { ascendantLongitudeDegrees } from "@/lib/astro/ascendant";
+import { decanOf } from "@/lib/astro/sign-texts";
 import { signFromEclipticLongitude } from "@/lib/astro/signs";
 
 type LocationInput = {
@@ -56,6 +57,11 @@ export async function POST(req: Request) {
         sun: [...new Set(suns)].join(" oder "),
         moon: [...new Set(moons)].join(" oder "),
         ascendant: null,
+        decans: {
+          sun: decanOf(
+            Astronomy.SunPosition(new Astronomy.AstroTime(start.set({ hour: 12 }).toJSDate())).elon,
+          ),
+        },
       });
     }
     if (!/^\d{2}:\d{2}$/.test(time)) {
@@ -103,6 +109,7 @@ export async function POST(req: Request) {
       sun: signFromEclipticLongitude(sunLon),
       moon: signFromEclipticLongitude(moonLon),
       ascendant: signFromEclipticLongitude(ascLon),
+      decans: { sun: decanOf(sunLon), moon: decanOf(moonLon), ascendant: decanOf(ascLon) },
       meta: { tz, utc: utcIso },
     });
   } catch (e) {

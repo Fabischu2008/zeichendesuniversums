@@ -1,4 +1,4 @@
-import { big3Text, type Big3Key } from "@/lib/astro/simple-reading";
+import { big3Text, type Big3Decans, type Big3Key } from "@/lib/astro/simple-reading";
 import { SIGN_PATHS } from "@/lib/astro/sign-paths";
 import { isZodiacSign } from "@/lib/astro/signs";
 
@@ -7,10 +7,12 @@ export function Big3Cards({
   sun,
   moon,
   ascendant,
+  decans,
 }: {
   sun: string;
   moon: string;
   ascendant: string | null;
+  decans?: Big3Decans;
 }) {
   const rows: Array<[Big3Key, string, string | null]> = [
     ["sun", "Sonne", sun],
@@ -21,7 +23,7 @@ export function Big3Cards({
     <div className="grid gap-3 lg:grid-cols-3">
       {rows.map(([key, name, value]) => {
         const sign = value && isZodiacSign(value) ? value : null;
-        const { theme, text } = big3Text(key, sign);
+        const { theme, text } = big3Text(key, sign, decans?.[key]);
         const path = sign ? SIGN_PATHS[sign] : null;
         return (
           <div

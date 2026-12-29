@@ -1,6 +1,7 @@
 "use client";
 
 import { Big3Cards } from "@/components/Big3Cards";
+import type { Big3Decans } from "@/lib/astro/simple-reading";
 import { BirthDataForm } from "@/components/BirthDataForm";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
@@ -44,6 +45,7 @@ export function GeburtshoroskopLandingFunnel() {
     sun: string;
     moon: string;
     ascendant: string | null;
+    decans?: Big3Decans;
     meta?: { tz?: string; utc?: string };
   }>(null);
 
@@ -152,6 +154,7 @@ export function GeburtshoroskopLandingFunnel() {
             sun: string;
             moon: string;
             ascendant: string | null;
+            decans?: Big3Decans;
             meta?: { tz?: string; utc?: string };
           }
         | { message?: string; raw?: string; _nonJson?: boolean };
@@ -234,7 +237,7 @@ export function GeburtshoroskopLandingFunnel() {
 
         {big3 ? (
           <div className="space-y-4">
-            <Big3Cards sun={big3.sun} moon={big3.moon} ascendant={big3.ascendant} />
+            <Big3Cards sun={big3.sun} moon={big3.moon} ascendant={big3.ascendant} decans={big3.decans} />
             {big3.ascendant && place ? (
               <HoroscopeEmailCard birthdate={birthdate} birthtime={birthtime} place={place} />
             ) : (
