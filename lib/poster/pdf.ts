@@ -22,6 +22,7 @@ export async function buildPosterPdf(params: {
   profile: AstroProfileResult;
   name: string;
   birthLine: string;
+  text?: string[];
 }): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(params.name ? `Der Himmel von ${params.name}` : "Dein Himmel");

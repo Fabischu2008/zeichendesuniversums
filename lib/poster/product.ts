@@ -1,7 +1,28 @@
 export const PRODUCT_ID_POSTER = "p_poster_download";
 export const POSTER_NAME = "Himmelsposter als Datei zum Selbstausdrucken";
 export const PRICE_POSTER = 14.9;
-export const POSTER_NAME_MAX = 24;
+export const POSTER_NAME_MAX = 30;
+
+/** Text unter dem Himmel: unser Vorschlag, eigener Text oder keiner. */
+export type PosterTextMode = "vorschlag" | "eigen" | "ohne";
+export const POSTER_TEXT_MAX = 180;
+
+export function parsePosterTextMode(raw: unknown): PosterTextMode {
+  return raw === "vorschlag" || raw === "eigen" ? raw : "ohne";
+}
+
+/** Eigener Text, beschränkt auf Zeichen der Posterschrift. */
+export function cleanPosterText(raw: unknown): string {
+  if (typeof raw !== "string") return "";
+  return raw
+    .normalize("NFC")
+    .replace(/\s+/g, " ")
+    .replace(/[^A-Za-z0-9\u00C0-\u017F .,;:!?&()+/'"„“”‚‘’–…·-]/g, "")
+    .replace(/ +/g, " ")
+    .trim()
+    .slice(0, POSTER_TEXT_MAX)
+    .trim();
+}
 
 /** Verkauf ist offen. Mit POSTER_SALE_OPEN=0 in Vercel lässt er sich pausieren. */
 export function posterSaleOpen(): boolean {

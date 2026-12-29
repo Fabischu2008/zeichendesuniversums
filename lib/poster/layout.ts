@@ -1,6 +1,7 @@
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { SIGN_PATHS } from "@/lib/astro/sign-paths";
 import { signFromEclipticLongitude, ZODIAC_SIGNS, type ZodiacSign } from "@/lib/astro/signs";
+import { textWidth, wrapBalanced } from "@/lib/poster/advances";
 import { PLANET_PATHS } from "@/lib/poster/planet-paths";
 
 /** Zeichenfläche im Format 3:4 (30 x 40 cm). Vorschau und Druckdatei nutzen dieselben Formen. */
@@ -21,23 +22,27 @@ export type PosterShape =
   | { kind: "text"; text: string; x: number; y: number; size: number; bold?: boolean; color: string };
 
 const CX = 600;
-const CY = 672;
-const OUTER = 424;
-const INNER = 338;
-const CORE = 146;
+
+/** Mit Text rückt der Himmel nach oben und wird etwas kleiner. */
+const PLAIN = { cy: 672, outer: 424, inner: 338, core: 146, dot: 24.5, inset: 44, step: 54, icon: 48, signs: [1218, 1292, 1333] };
+const WITH_TEXT = { cy: 590, outer: 356, inner: 284, core: 122, dot: 21, inset: 36, step: 46, icon: 40, signs: [1020, 1086, 1124] };
 
 /** Winkel zwischen Planeten, die als Linie erscheinen, mit erlaubter Abweichung. */
 const ASPECTS: ReadonlyArray<readonly [number, number]> = [[60, 4], [90, 5], [120, 6], [180, 6]];
 
-/** Weicht aus, wenn Planeten eng zusammenstehen: erst nach innen, dann leicht zur Seite. */
-function placePlanets(longitudes: number[], at: (lon: number, r: number) => { x: number; y: number }) {
+/** Weicht aus, wenn Planeten eng zusammenstehen: erst zum nächsten Ring, dann leicht zur Seite. */
+function placePlanets(
+  longitudes: number[],
+  at: (lon: number, r: number) => { x: number; y: number },
+  { radius, step, gap, rings }: { radius: number; step: number; gap: number; rings: number },
+) {
   const placed: Array<{ x: number; y: number }> = [];
   for (const lon of longitudes) {
-    let best = at(lon, INNER - 44);
+    let best = at(lon, radius);
     search: for (const shift of [0, 4, -4, 8, -8, 12, -12, 16, -16]) {
-      for (const ring of [0, 1, 2]) {
-        const spot = at(lon + shift, INNER - 44 - ring * 54);
-        if (placed.every((p) => Math.hypot(p.x - spot.x, p.y - spot.y) >= 54)) {
+      for (let ring = 0; ring < rings; ring += 1) {
+        const spot = at(lon + shift, radius + ring * step);
+        if (placed.every((p) => Math.hypot(p.x - spot.x, p.y - spot.y) >= gap)) {
           best = spot;
           break search;
         }
@@ -48,12 +53,23 @@ function placePlanets(longitudes: number[], at: (lon: number, r: number) => { x:
   return placed;
 }
 
+/** Name oben; lange Namen werden kleiner, damit sie im Rahmen bleiben. */
+function titleShape(title: string, y: number, max: number): PosterShape {
+  const size = Math.min(max, Math.floor((max * 980) / Math.max(textWidth(title, max, true), 1)));
+  return { kind: "text", text: title, x: CX, y, size, bold: true, color: WHITE };
+}
+
 export function buildPosterShapes(params: {
   profile: AstroProfileResult;
   name: string;
   birthLine: string;
+  /** Absätze unter dem Himmel; leer für das Poster ohne Text. */
+  text?: string[];
 }): PosterShape[] {
-  const { profile, name, birthLine } = params;
+  const { profile, name, birthLine, text = [] } = params;
+  const hasText = text.length > 0;
+  const g = hasText ? WITH_TEXT : PLAIN;
+  const { cy: CY, outer: OUTER, inner: INNER, core: CORE } = g;
   const asc = profile.chart.ascendantLongitude;
   const at = (lon: number, r: number) => {
     const a = ((180 + lon - asc) * Math.PI) / 180;
@@ -75,9 +91,7 @@ export function buildPosterShapes(params: {
     { kind: "rect", x: 50, y: 50, w: POSTER_W - 100, h: POSTER_H - 100, stroke: GOLD, width: 0.8, opacity: 0.6 },
   );
   if (name) {
-    // Lange Namen werden kleiner, damit sie im Rahmen bleiben.
-    const size = Math.min(92, Math.round(1640 / Math.max(name.length, 1)));
-    shapes.push({ kind: "text", text: name, x: CX, y: 176, size, bold: true, color: WHITE });
+    shapes.push(titleShape(name, hasText ? 164 : 176, hasText ? 86 : 92));
   }
 
   shapes.push(
@@ -94,7 +108,7 @@ export function buildPosterShapes(params: {
     ray(i * 30, INNER, OUTER, GOLD, 1.6);
     ray(i * 30, CORE, INNER, LILAC, 0.8, 0.35);
     const p = at(i * 30 + 15, (OUTER + INNER) / 2);
-    sign(s, p.x, p.y, 48);
+    sign(s, p.x, p.y, g.icon);
   });
 
   const planets = [...profile.planets].sort((a, b) => a.longitude - b.longitude);
@@ -109,13 +123,18 @@ export function buildPosterShapes(params: {
       }
     }
   });
-  const spots = placePlanets(planets.map((p) => p.longitude), at);
+  const spots = placePlanets(planets.map((p) => p.longitude), at, {
+    radius: INNER - g.inset,
+    step: -g.step,
+    gap: g.dot * 2.2,
+    rings: 3,
+  });
   planets.forEach((p, i) => {
     const spot = spots[i]!;
-    ray(p.longitude, INNER - 14, INNER, GOLD, 3);
+    ray(p.longitude, INNER - g.inset / 3, INNER, GOLD, 3);
     shapes.push(
-      { kind: "circle", x: spot.x, y: spot.y, r: 24.5, fill: GOLD },
-      { kind: "path", d: PLANET_PATHS[p.key], x: spot.x, y: spot.y, scale: 0.29, color: NIGHT },
+      { kind: "circle", x: spot.x, y: spot.y, r: g.dot, fill: GOLD },
+      { kind: "path", d: PLANET_PATHS[p.key], x: spot.x, y: spot.y, scale: g.dot * 0.0118, color: NIGHT },
     );
   });
 
@@ -127,18 +146,46 @@ export function buildPosterShapes(params: {
   ];
   big3.forEach(([label, s], i) => {
     const x = CX + (i - 1) * 320;
-    sign(s, x, 1218, 62);
+    sign(s, x, g.signs[0]!, hasText ? 52 : 62);
     shapes.push(
-      { kind: "text", text: label, x, y: 1292, size: 25, color: LILAC },
-      { kind: "text", text: s, x, y: 1333, size: 36, bold: true, color: WHITE },
+      { kind: "text", text: label, x, y: g.signs[1]!, size: hasText ? 23 : 25, color: LILAC },
+      { kind: "text", text: s, x, y: g.signs[2]!, size: hasText ? 32 : 36, bold: true, color: WHITE },
     );
   });
-  shapes.push(
-    { kind: "text", text: "So stand der Himmel, als du geboren wurdest.", x: CX, y: 1424, size: 33, color: GOLD },
-    { kind: "text", text: birthLine, x: CX, y: 1472, size: 25, color: LILAC },
-    { kind: "text", text: "Zeichen des Universums", x: CX, y: 1526, size: 20, color: GOLD },
-  );
+  if (hasText) {
+    shapes.push(...ornament(1170), ...textBlock(text, 1300, 220, WHITE));
+    shapes.push(
+      { kind: "text", text: birthLine, x: CX, y: 1466, size: 25, color: LILAC },
+      { kind: "text", text: "Zeichen des Universums", x: CX, y: 1524, size: 20, color: GOLD },
+    );
+  } else {
+    shapes.push(
+      { kind: "text", text: "So stand der Himmel, als du geboren wurdest.", x: CX, y: 1424, size: 33, color: GOLD },
+      { kind: "text", text: birthLine, x: CX, y: 1472, size: 25, color: LILAC },
+      { kind: "text", text: "Zeichen des Universums", x: CX, y: 1526, size: 20, color: GOLD },
+    );
+  }
   return shapes;
+}
+
+/** Feine Linie mit Stern als Trenner. */
+function ornament(y: number): PosterShape[] {
+  return [
+    { kind: "line", x1: CX - 130, y1: y, x2: CX - 22, y2: y, color: GOLD, width: 1, opacity: 0.6 },
+    { kind: "line", x1: CX + 22, y1: y, x2: CX + 130, y2: y, color: GOLD, width: 1, opacity: 0.6 },
+    { kind: "path", d: "M0 -12l3.5 8.5 8.5 3.5 -8.5 3.5 -3.5 8.5 -3.5 -8.5 -8.5 -3.5 8.5 -3.5z", x: CX, y, scale: 1, color: GOLD },
+  ];
+}
+
+/** Zentrierter Text; wird kleiner, bis er in die Höhe passt. */
+function textBlock(paragraphs: string[], centerY: number, maxHeight: number, color: string): PosterShape[] {
+  for (let size = 33; ; size -= 1) {
+    const lines = paragraphs.flatMap((p) => wrapBalanced(p, size, 940));
+    const leading = size * 1.42;
+    if (lines.length * leading > maxHeight && size > 16) continue;
+    const top = centerY - ((lines.length - 1) * leading) / 2 + size * 0.33;
+    return lines.map((text, i) => ({ kind: "text", text, x: CX, y: top + i * leading, size, color }));
+  }
 }
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];

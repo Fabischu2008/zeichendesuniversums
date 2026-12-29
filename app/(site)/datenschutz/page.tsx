@@ -153,8 +153,8 @@ export default function DatenschutzPage() {
         Datenschutzgarantien, insbesondere Standardvertragsklauseln.
       </p>
       <p>
-        Bestellst du ein Himmelsposter, speichern wir zusätzlich den Namen auf
-        dem Poster und die eingegebenen Geburtsdaten bei der Bestellung in
+        Bestellst du ein Himmelsposter, speichern wir zusätzlich den Namen und
+        einen eigenen Text auf dem Poster sowie die eingegebenen Geburtsdaten bei der Bestellung in
         Stripe, damit wir dein Poster erstellen und dir erneut bereitstellen
         können (Art. 6 Abs. 1 lit. b DSGVO).
       </p>
