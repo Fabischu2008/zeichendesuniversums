@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { StarBackdrop } from "@/components/BirthDataForm";
 import { buildCoupleRows, rankDimensions } from "@/lib/astro/couple-reading";
 import type { AstroProfileResult } from "@/lib/astro/profile";
@@ -22,6 +23,45 @@ function Sign({ who, sign }: { who: string; sign: ZodiacSign }) {
       </svg>
       <p className="mt-2 font-heading text-lg font-bold">{sign}</p>
     </div>
+  );
+}
+
+/** Stärken oder Lernfelder als Liste auf dem Sternenhimmel. */
+function PointPanel({
+  title,
+  intro,
+  points,
+  icon,
+  tone,
+}: {
+  title: string;
+  intro: string;
+  points: { key: string; label: string; text: string }[];
+  icon: ReactNode;
+  tone: "gold" | "lilac";
+}) {
+  const ring = tone === "gold" ? "border-gold/60 bg-gold/15 text-gold" : "border-lilac/60 bg-lilac/15 text-lilac";
+  return (
+    <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-10">
+      <StarBackdrop />
+      <h2 className="text-balance text-3xl font-semibold tracking-tight">{title}</h2>
+      <p className="mt-2 text-base leading-7 text-white/85">{intro}</p>
+      <ul className="mt-4 divide-y divide-white/15">
+        {points.map((point) => (
+          <li key={point.key} className="flex gap-4 py-5 last:pb-0">
+            <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border ${ring}`}>
+              <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden>
+                {icon}
+              </svg>
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-xl font-bold">{point.label}</h3>
+              <p className="mt-1 text-base leading-7 text-white/85">{point.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -84,32 +124,34 @@ export function CoupleResult({
         </ul>
       </section>
 
-      <section>
-        <h2 className="text-balance text-3xl font-semibold tracking-tight">Das macht euch stark</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {strong.map((d) => (
-            <article key={d.key} className="rounded-3xl border border-gold-ink/25 bg-white p-6">
-              <h3 className="text-xl font-bold">{d.label}</h3>
-              <p className="mt-2 text-base leading-7 text-black/80">{d.strong}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <PointPanel
+        title="Das macht euch stark"
+        intro="Darauf könnt ihr euch verlassen, auch an schweren Tagen."
+        points={strong.map((d) => ({ key: d.key, label: d.label, text: d.strong }))}
+        icon={<path d="M12 2.5 14.3 9.7 21.5 12l-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3Z" fill="currentColor" />}
+        tone="gold"
+      />
 
-      <section>
-        <h2 className="text-balance text-3xl font-semibold tracking-tight">Hier dürft ihr wachsen</h2>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {grow.map((d) => (
-            <article key={d.key} className="rounded-3xl border border-gold-ink/25 bg-gold/10 p-6">
-              <h3 className="text-xl font-bold">{d.label}</h3>
-              <p className="mt-2 text-base leading-7 text-black/80">{d.grow}</p>
-            </article>
-          ))}
-        </div>
-        <p className="mt-6 text-base leading-7 text-black/70">
-          Astrologie ist ein Spiegel, kein Urteil. Ob ihr zusammenpasst, entscheidet ihr.
-        </p>
-      </section>
+      <PointPanel
+        title="Hier dürft ihr wachsen"
+        intro="Keine Schwächen, sondern Einladungen."
+        points={grow.map((d) => ({ key: d.key, label: d.label, text: d.grow }))}
+        icon={
+          <path
+            d="M12 21v-9m0 0c0-4-2.5-6.5-7.5-6.5C4.5 10 7 12 12 12Zm0 2.5c0-3.5 2.5-5.5 7.5-5.5 0 4-2.5 5.5-7.5 5.5Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        }
+        tone="lilac"
+      />
+
+      <p className="text-balance text-center text-base leading-7 text-black/75">
+        Astrologie ist ein Spiegel, kein Urteil. Ob ihr zusammenpasst, entscheidet ihr.
+      </p>
     </div>
   );
 }
