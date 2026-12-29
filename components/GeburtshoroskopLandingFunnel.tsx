@@ -4,6 +4,7 @@ import { Big3Cards } from "@/components/Big3Cards";
 import { PosterTeaser } from "@/components/PosterTeaser";
 import type { Big3Decans } from "@/lib/astro/simple-reading";
 import { BirthDataForm } from "@/components/BirthDataForm";
+import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { HoroscopeEmailCard } from "@/components/HoroscopeEmailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -238,6 +239,9 @@ export function GeburtshoroskopLandingFunnel() {
 
         {big3 ? (
           <div className="space-y-4">
+            <ChangeInputButton
+              onClick={() => document.getElementById("daten-eingeben")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            />
             <Big3Cards sun={big3.sun} moon={big3.moon} ascendant={big3.ascendant} decans={big3.decans} />
             {big3.ascendant && place ? (
               <>

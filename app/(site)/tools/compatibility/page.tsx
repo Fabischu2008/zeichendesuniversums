@@ -1,15 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { StarBackdrop } from "@/components/BirthDataForm";
+import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { CouplePosterTeaser } from "@/components/CouplePosterTeaser";
 import { CoupleResult, type CoupleReport } from "@/components/CoupleResult";
 import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
 import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
+import { useBackToForm } from "@/hooks/useBackToForm";
 import { btnPrimary } from "@/lib/ui";
+
+/** Eingaben bleiben in diesem Tab erhalten, auch nach einem Abstecher zum Poster. */
+const INPUT_KEY = "zd:paaranalyse:eingaben_v1";
+
+function readInputs(): { a: PersonForm; b: PersonForm } | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(INPUT_KEY) ?? "null") as { a: PersonForm; b: PersonForm } | null;
+    return saved?.a && saved.b ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveInputs(a: PersonForm, b: PersonForm) {
+  try {
+    sessionStorage.setItem(INPUT_KEY, JSON.stringify({ a, b }));
+  } catch {
+    /* privater Modus */
+  }
+}
 
 export default function CompatibilityToolPage() {
   const [a, setA] = useState<PersonForm>(emptyPerson);
@@ -21,11 +43,16 @@ export default function CompatibilityToolPage() {
 
   const canSubmit = isComplete(a) && isComplete(b);
 
-  function showTop() {
+  const showTop = useCallback(() => {
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
-  }
+  }, []);
 
-  async function calculate() {
+  const { markResult, goBack } = useBackToForm(() => {
+    setReport(null);
+    showTop();
+  });
+
+  const calculate = useCallback(async (a: PersonForm, b: PersonForm) => {
     setError(null);
     setLoading(true);
     try {
@@ -39,13 +66,27 @@ export default function CompatibilityToolPage() {
         throw new Error();
       }
       setReport(data as CoupleReport);
+      saveInputs(a, b);
+      markResult();
       showTop();
     } catch {
       setError("Das hat nicht geklappt. Bitte prüf die Angaben und versuch es noch einmal.");
     } finally {
       setLoading(false);
     }
-  }
+  }, [markResult, showTop]);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      const saved = readInputs();
+      if (!saved) return;
+      setA(saved.a);
+      setB(saved.b);
+      // Zurück vom Poster: das Ergebnis wieder zeigen.
+      if (window.location.hash === "#ergebnis") void calculate(saved.a, saved.b);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [calculate]);
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8">
@@ -60,21 +101,15 @@ export default function CompatibilityToolPage() {
       <div ref={topRef} className="scroll-mt-32" aria-live="polite">
         {report ? (
           <div className="space-y-12">
+            <ChangeInputButton onClick={goBack} />
             <CoupleResult
               report={report}
               nameA={a.name.trim() || "Du"}
               nameB={b.name.trim() || "Dein Lieblingsmensch"}
             />
-            <button
-              type="button"
-              onClick={() => {
-                setReport(null);
-                showTop();
-              }}
-              className="mx-auto block min-h-11 px-4 text-base font-medium text-violet-800 underline underline-offset-4"
-            >
-              Eingaben ändern
-            </button>
+            <div className="text-center">
+              <ChangeInputButton onClick={goBack} />
+            </div>
             <CouplePosterTeaser a={a} b={b} profileA={report.a.profile} profileB={report.b.profile} />
             <VollreportCoachingCta
               context="relationship"
@@ -98,7 +133,7 @@ export default function CompatibilityToolPage() {
               className="mt-7 space-y-6"
               onSubmit={(e) => {
                 e.preventDefault();
-                if (canSubmit && !loading) void calculate();
+                if (canSubmit && !loading) void calculate(a, b);
               }}
             >
               <div className="grid items-start gap-6 md:grid-cols-2">
