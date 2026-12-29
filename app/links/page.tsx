@@ -169,7 +169,7 @@ export default function LinksPage() {
             <LinkCard
               href="/poster"
               title="Dein Himmel als Poster"
-              text={`Mit deinem Namen, zum Ausdrucken und Verschenken. ${posterPrice}`}
+              text={`Mit deinem Namen, zum Herunterladen und Selbstausdrucken. ${posterPrice}`}
             >
               <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-current" strokeWidth="1.3" aria-hidden>
                 <rect x="4.5" y="2.5" width="15" height="19" rx="1" />

@@ -35,7 +35,7 @@ export default async function PosterReadyPage({
               Poster herunterladen
             </a>
             <p className="mt-6 text-base leading-7 text-white/85">
-              Es ist 30 × 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken.
+              Es ist 30 × 40 cm groß und passt in Standardrahmen. Jeder Fotoladen oder Copyshop kann es drucken. Auf deinem Drucker zu Hause passt es etwas kleiner auf A4.
             </p>
             {order.customerEmail ? (
               <>

@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       mode: "payment",
       allow_promotion_codes: true,
       line_items: [
-        { quantity: 1, price_data: { currency: "eur", unit_amount: Math.round(PRICE_POSTER * 100), product_data: { name: POSTER_NAME } } },
+        { quantity: 1, price_data: { currency: "eur", unit_amount: Math.round(PRICE_POSTER * 100), product_data: { name: POSTER_NAME, description: "30 x 40 cm, zum Herunterladen und per E-Mail. Kein Versand per Post." } } },
       ],
       success_url: `${site}/poster/fertig?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${site}/poster`,

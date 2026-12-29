@@ -53,10 +53,14 @@ export function PosterTeaser({
           <p className={eyebrowOnNight}>Dein persönliches Poster</p>
           <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight">Häng dir deinen Himmel an die Wand</h2>
           <p className="mt-3 text-base leading-7 text-white/85">
-            Dein Geburtshoroskop mit deinem Namen, 30 × 40 cm. Sofort als Datei zum Ausdrucken. Auch ein schönes Geschenk.
+            Genau so standen Sonne, Mond und Planeten, als du auf die Welt kamst. Jetzt als Poster mit deinem Namen. Auch
+            ein Geschenk, das sonst niemand hat.
+          </p>
+          <p className="mt-3 text-base font-semibold leading-7 text-gold">
+            Zum Herunterladen und Selbstausdrucken (kein Versand per Post)
           </p>
           <Link href="/poster" className={`${btnPrimary} mt-5 w-full sm:w-auto`}>
-            Mein Poster gestalten · {price}
+            Mein Poster ansehen · {price}
           </Link>
         </div>
       </div>
