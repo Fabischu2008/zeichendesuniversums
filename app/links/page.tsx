@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PRICE_POSTER } from "@/lib/poster/product";
+import { coupleGiftLabel } from "@/lib/poster/gift";
+import { PRICE_COUPLE_POSTER, PRICE_POSTER } from "@/lib/poster/product";
 import type { ReactNode } from "react";
 import { PRICE_SIGN_BOOK, signBookBySign } from "@/lib/sign-books";
 import { BOOK_LANDING_PATH } from "@/lib/site";
@@ -106,6 +107,10 @@ const SOCIALS: Array<{ label: string; href: string; icon: ReactNode }> = [
   },
 ];
 
+/** Täglich neu, damit der Valentinstag-Hinweis von selbst wieder verschwindet. */
+export const revalidate = 86400;
+
+const couplePosterPrice = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
 const posterPrice = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
 
 function LinkCard({
@@ -176,6 +181,17 @@ export default function LinksPage() {
                 <circle cx="12" cy="10.5" r="4.8" />
                 <circle cx="12" cy="10.5" r="1.8" />
                 <path d="M12 5.7v3M12 12.3v3M7.2 10.5h3M13.8 10.5h3M8.5 18.6h7" strokeLinecap="round" />
+              </svg>
+            </LinkCard>
+            <LinkCard
+              href="/poster/paar"
+              title="Euer Paarposter"
+              text={`${coupleGiftLabel()}: euer Foto im Sternenhimmel, zum Selbstausdrucken. ${couplePosterPrice}`}
+            >
+              <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-current" strokeWidth="1.3" aria-hidden>
+                <rect x="4.5" y="2.5" width="15" height="19" rx="1" />
+                <path d="M12 14.6s-4-2.4-4-5.3a2.3 2.3 0 0 1 4-1.5 2.3 2.3 0 0 1 4 1.5c0 2.9-4 5.3-4 5.3Z" strokeLinejoin="round" />
+                <path d="M8.5 18.6h7" strokeLinecap="round" />
               </svg>
             </LinkCard>
             <LinkCard

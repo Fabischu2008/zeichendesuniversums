@@ -1,12 +1,14 @@
 import Link from "next/link";
+import { GiftBadge } from "@/components/GiftBadge";
 import type { PersonForm } from "@/components/PersonFields";
 import { PosterCanvas } from "@/components/PosterPreview";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { writeCoupleDraft, writeCouplePhoto } from "@/lib/poster/couple-draft";
+import { coupleGiftLabel } from "@/lib/poster/gift";
 import { buildCoupleShapes } from "@/lib/poster/layout";
 import { cleanPosterName, PRICE_COUPLE_POSTER } from "@/lib/poster/product";
 import { coupleTextLines } from "@/lib/poster/texts";
-import { btnPrimary, eyebrowOnNight, nightCard } from "@/lib/ui";
+import { btnPrimary, nightCard } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
 
@@ -38,8 +40,8 @@ export function CouplePosterTeaser({
           />
         </div>
         <div className="w-full">
-          <p className={eyebrowOnNight}>Euer persönliches Poster</p>
-          <h2 className="mt-2 text-balance text-2xl font-semibold tracking-tight">Ihr zwei, mitten im Sternenhimmel</h2>
+          <GiftBadge>{coupleGiftLabel()}</GiftBadge>
+          <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight">Ihr zwei, mitten im Sternenhimmel</h2>
           <p className="mt-3 text-base leading-7 text-white/85">
             Euer Foto, eure Namen und die Himmel, unter denen ihr geboren wurdet. Ein Geschenk, das es nur einmal gibt.
           </p>

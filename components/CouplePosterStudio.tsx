@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
 import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
+import { GiftBadge } from "@/components/GiftBadge";
 import { PhotoCropper } from "@/components/PhotoCropper";
 import { PosterCanvas } from "@/components/PosterPreview";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { DIGITAL_WITHDRAWAL_CONSENT_TEXT } from "@/lib/digital-withdrawal-consent";
 import { readCoupleDraft, readCouplePhoto, writeCoupleDraft, writeCouplePhoto } from "@/lib/poster/couple-draft";
+import { coupleGiftLabel } from "@/lib/poster/gift";
 import { buildCoupleShapes, posterSinceLine } from "@/lib/poster/layout";
 import {
   cleanPosterName,
@@ -217,10 +219,11 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
               onMode={setTextMode}
               text={customText}
               onText={setCustomText}
-              placeholder="z. B. Mit dir ist jeder Tag ein Zuhause"
+              couple
             />
             <div>
-              <p className="font-heading text-4xl font-bold">{price}</p>
+              <GiftBadge>{coupleGiftLabel()}</GiftBadge>
+              <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
                 {["Mit eurem Foto und euren Namen", "Beide Geburtshimmel auf einem Bild", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen"].map((t) => (
                   <li key={t} className="flex gap-2">
