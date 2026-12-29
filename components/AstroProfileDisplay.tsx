@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { AstroRadixChart } from "@/components/AstroRadixChart";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
@@ -291,9 +292,12 @@ function angleSignExplanation(key: string, sign: string): string {
 export function AstroProfileDisplay({
   profile,
   variant = "page",
+  posterOffer,
 }: {
   profile: AstroProfileResult;
   variant?: "page" | "embedded";
+  /** Hinweis auf das Poster, wenn Geburtsdaten bekannt sind. */
+  posterOffer?: ReactNode;
 }) {
   const pad = variant === "page" ? "p-6 sm:p-8" : "p-4 sm:p-5";
   const chart = (profile as AstroProfileResult & { chart?: AstroProfileResult["chart"] })
@@ -731,6 +735,7 @@ export function AstroProfileDisplay({
         </p>
       </section>
 
+      {posterOffer}
       <VollreportCoachingCta context="astro" sign={sun?.sign} />
     </div>
   );

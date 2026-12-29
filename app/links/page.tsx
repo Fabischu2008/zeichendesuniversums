@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { PRICE_POSTER } from "@/lib/poster/product";
 import type { ReactNode } from "react";
 import { PRICE_SIGN_BOOK, signBookBySign } from "@/lib/sign-books";
 import { BOOK_LANDING_PATH } from "@/lib/site";
@@ -105,6 +106,8 @@ const SOCIALS: Array<{ label: string; href: string; icon: ReactNode }> = [
   },
 ];
 
+const posterPrice = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
+
 function LinkCard({
   href,
   title,
@@ -163,6 +166,18 @@ export default function LinksPage() {
           </section>
 
           <div className="mt-4 space-y-3">
+            <LinkCard
+              href="/poster"
+              title="Dein Himmel als Poster"
+              text={`Mit deinem Namen, zum Ausdrucken und Verschenken. ${posterPrice}`}
+            >
+              <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-current" strokeWidth="1.3" aria-hidden>
+                <rect x="4.5" y="2.5" width="15" height="19" rx="1" />
+                <circle cx="12" cy="10.5" r="4.8" />
+                <circle cx="12" cy="10.5" r="1.8" />
+                <path d="M12 5.7v3M12 12.3v3M7.2 10.5h3M13.8 10.5h3M8.5 18.6h7" strokeLinecap="round" />
+              </svg>
+            </LinkCard>
             <LinkCard
               href="/liebes-test"
               title="Der Liebes-Test"
