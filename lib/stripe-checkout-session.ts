@@ -21,7 +21,8 @@ function getStripe(): Stripe | null {
 export function checkoutSessionPaymentOk(session: Stripe.Checkout.Session): boolean {
   if (
     session.payment_status === "paid" ||
-    session.payment_status === "no_payment_required"
+    // Gratis-Code: erst ausliefern, wenn die Bestellung wirklich abgeschlossen ist.
+    (session.payment_status === "no_payment_required" && session.status === "complete")
   ) {
     return true;
   }
