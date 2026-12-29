@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     root: __dirname,
   },
   outputFileTracingIncludes: {
-    "/*": ["./private/books/**/*", "./lib/book-closing/*.pdf"],
+    "/*": ["./private/books/**/*", "./lib/book-closing/*.pdf", "./private/poster/*"],
   },
   images: {
     formats: ["image/avif", "image/webp"],

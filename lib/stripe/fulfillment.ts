@@ -10,6 +10,8 @@ import {
   sendCompatibilityAccessEmail,
   sendProfileAccessEmail,
 } from "@/lib/email-profile-access";
+import { sendPosterEmail } from "@/lib/poster/email";
+import { getPaidPosterOrder } from "@/lib/poster/order";
 import { createProfileAccessToken } from "@/lib/profile-access-token";
 import { buildProfileAccessWithUnlockUrl } from "@/lib/profile-unlock-url";
 import { getSiteUrl } from "@/lib/site";
@@ -118,6 +120,18 @@ export async function fulfillCheckoutSession(
 ): Promise<FulfillmentResult> {
   const sid = sessionId.trim();
   if (!sid) return { status: "skipped", reason: "Keine Session-ID." };
+
+  const poster = await getPaidPosterOrder(sid);
+  if (poster) {
+    if (!poster.customerEmail) {
+      return { status: "skipped", reason: "Keine Kunden-E-Mail in der Session." };
+    }
+    const claim = await claimAccessMailSend(sid);
+    if (!claim.claimed) {
+      return { status: "skipped", reason: claim.reason ?? "Bereits versendet." };
+    }
+    return finish(sid, await sendPosterEmail({ to: poster.customerEmail, sessionId: sid, order: poster }));
+  }
 
   const profile = await getPaidProfileCheckoutSessionInfo(sid);
   const compat = profile.ok

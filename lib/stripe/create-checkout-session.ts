@@ -50,7 +50,7 @@ function checkoutAstroToBirthPayload(
 }
 
 /** Stripe erlaubt max. 500 Zeichen pro Metadaten-Wert – niemals JSON mit slice kürzen (ungültiges JSON). */
-function stripeMetadataAstroJson(
+export function stripeMetadataAstroJson(
   a: CheckoutAstroPayload,
   maxLen = 490,
 ): string {
@@ -152,7 +152,7 @@ function resolveProduct(productId: string): ResolvedCheckoutProduct | null {
  * Erstellt eine Stripe Checkout Session und gibt die Hosted-Checkout-URL zurück.
  * Ohne `STRIPE_SECRET_KEY`: MVP – Weiterleitung zur lokalen Success-Seite (kein Stripe).
  */
-function isValidAstroPayload(x: CheckoutAstroPayload | undefined): boolean {
+export function isValidAstroPayload(x: CheckoutAstroPayload | undefined): boolean {
   return Boolean(
     x &&
       /^\d{4}-\d{2}-\d{2}$/.test(x.birthdate) &&

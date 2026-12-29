@@ -18,7 +18,7 @@ function getStripe(): Stripe | null {
  * Nach Checkout-Redirect ist die Session meist `complete` + `paid`; seltene Zahlarten
  * können kurz abweichen – zu strikte Prüfung bricht sonst die Success-Seite online.
  */
-function checkoutSessionPaymentOk(session: Stripe.Checkout.Session): boolean {
+export function checkoutSessionPaymentOk(session: Stripe.Checkout.Session): boolean {
   if (
     session.payment_status === "paid" ||
     session.payment_status === "no_payment_required"
@@ -81,13 +81,13 @@ function parseBirthFromStripeMetadataKey(
   }
 }
 
-function parseBirthFromStripeMetadata(
+export function parseBirthFromStripeMetadata(
   meta: Record<string, string | undefined>,
 ): ProfileTokenBirthPayload | null {
   return parseBirthFromStripeMetadataKey(meta, "zd_astro");
 }
 
-async function retrieveCheckoutSession(
+export async function retrieveCheckoutSession(
   sessionId: string,
 ): Promise<Stripe.Checkout.Session | null> {
   const stripe = getStripe();
