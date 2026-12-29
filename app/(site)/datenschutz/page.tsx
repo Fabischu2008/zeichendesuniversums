@@ -96,7 +96,8 @@ export default function DatenschutzPage() {
       </p>
       <p>
         Wenn du dir dein Horoskop schicken lässt, verarbeiten wir deine
-        E-Mail-Adresse und deine Geburtsdaten, um es zu berechnen und
+        E-Mail-Adresse, deine Geburtsdaten und, wenn du ihn angibst, deinen
+        Vornamen, um es zu berechnen und
         zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Die Geburtsdaten speichern wir
         nicht in einer Datenbank, sie sind Teil deines persönlichen Links und des
         Anhangs der E-Mail. Neuigkeiten und Angebote bekommst du nur, wenn du das

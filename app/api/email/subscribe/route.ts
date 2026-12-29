@@ -1,3 +1,4 @@
+import { cleanFirstName } from "@/lib/first-name";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { buildLeadEmailBodies, leadEmailSubject } from "@/lib/email-lead";
@@ -39,9 +40,7 @@ export async function POST(req: Request) {
   const phoneRaw =
     typeof body?.phone === "string" ? body.phone.trim().slice(0, 32) : "";
   const firstName =
-    typeof body?.first_name === "string"
-      ? body.first_name.trim().slice(0, 80)
-      : "";
+    cleanFirstName(body?.first_name);
   const lastName =
     typeof body?.last_name === "string"
       ? body.last_name.trim().slice(0, 80)
@@ -97,7 +96,7 @@ export async function POST(req: Request) {
   const payload = {
     from,
     to: [to] as string[],
-    subject: leadEmailSubject(firstName, lastName, resolvedSource),
+    subject: leadEmailSubject(firstName, lastName, resolvedSource, email),
     text: textBody,
     html: htmlBody,
     replyTo: email,
