@@ -3,9 +3,9 @@ export const POSTER_NAME = "Dein Himmelsposter zum Herunterladen";
 export const PRICE_POSTER = 14.9;
 export const POSTER_NAME_MAX = 24;
 
-/** Verkauf startet erst, wenn POSTER_SALE_OPEN=1 in Vercel gesetzt ist. */
+/** Verkauf ist offen. Mit POSTER_SALE_OPEN=0 in Vercel lässt er sich pausieren. */
 export function posterSaleOpen(): boolean {
-  return process.env.POSTER_SALE_OPEN?.trim() === "1";
+  return process.env.POSTER_SALE_OPEN?.trim() !== "0";
 }
 
 /** Nur Zeichen, die die Posterschrift kennt; keine Steuerzeichen, einfache Leerzeichen. */
