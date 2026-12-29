@@ -2,6 +2,8 @@ import type { AstroProfileResult } from "@/lib/astro/profile";
 import { AstroRadixChart } from "@/components/AstroRadixChart";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ZodiacSignIcon } from "@/components/ZodiacSignIcon";
+import { SIGN_PATHS } from "@/lib/astro/sign-paths";
+import { buildReading } from "@/lib/astro/simple-reading";
 import {
   signFromEclipticLongitude,
   symbolFromSign,
@@ -439,6 +441,31 @@ export function AstroProfileDisplay({
           {profile.meta.model}
         </p>
       </section>
+
+      {chart ? (
+        <section>
+          <h3 className="text-balance text-3xl font-semibold tracking-tight">Das erzählt dein Himmel</h3>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {buildReading(profile).map((row) => {
+              const path = SIGN_PATHS[row.sign];
+              return (
+                <article key={row.key} className="flex gap-5 rounded-3xl border border-gold/40 bg-night p-6 text-white">
+                  <svg viewBox={`0 0 ${path.size} ${path.size}`} className="mt-1 h-12 w-12 shrink-0 fill-gold" aria-hidden>
+                    <path d={path.d} />
+                  </svg>
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-gold">{row.theme}</p>
+                    <h4 className="mt-1 font-heading text-xl font-bold">
+                      {row.name} in {row.sign}
+                    </h4>
+                    <p className="mt-2 text-base leading-7 text-white/85">{row.text}</p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
 
       {chart ? (
         <section
