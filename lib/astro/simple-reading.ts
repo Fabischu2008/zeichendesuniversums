@@ -78,3 +78,19 @@ export function buildReading(profile: AstroProfileResult): ReadingRow[] {
   });
   return rows;
 }
+
+export type Big3Key = "sun" | "moon" | "ascendant";
+
+/** Kurztext für die Ergebnis-Karten; ohne eindeutiges Zeichen mit Hinweis auf die Uhrzeit. */
+export function big3Text(key: Big3Key, sign: ZodiacSign | null): { theme: string; text: string } {
+  const theme = key === "ascendant" ? "Wie du auf andere wirkst" : PLANET_TEXT[key].theme;
+  if (!sign) return { theme, text: "Das verrät erst deine genaue Geburtszeit." };
+  const tone = SIGN_TONE[sign];
+  return {
+    theme,
+    text:
+      key === "ascendant"
+        ? `Auf andere wirkst du ${tone}, noch bevor du ein Wort sagst.`
+        : PLANET_TEXT[key].sentence(tone),
+  };
+}
