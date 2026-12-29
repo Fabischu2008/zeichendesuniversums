@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { computeProfileFromBirth } from "@/lib/astro/birth-to-profile";
-import { cleanPosterName, POSTER_NAME, posterSaleOpen, PRICE_POSTER, PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import { cleanPosterName, cleanPosterText, parsePosterTextMode, POSTER_NAME, posterSaleOpen, PRICE_POSTER, PRODUCT_ID_POSTER } from "@/lib/poster/product";
 import { getSiteUrl } from "@/lib/site";
 import {
   isValidAstroPayload,
@@ -48,6 +48,10 @@ export async function POST(req: Request) {
     return bad("Bitte prüf noch einmal die Geburtsdaten.");
   }
 
+  const textMode = parsePosterTextMode(body.textMode);
+  const customText = cleanPosterText(body.customText);
+  if (textMode === "eigen" && !customText) return bad("Bitte schreib noch deinen Text oder wähle einen anderen.");
+
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (!key) return bad("Die Bezahlung ist gerade nicht erreichbar.", 503);
   const site = getSiteUrl().replace(/\/+$/, "");
@@ -56,6 +60,8 @@ export async function POST(req: Request) {
     productId: PRODUCT_ID_POSTER,
     zd_astro: stripeMetadataAstroJson(astro),
     poster_name: cleanPosterName(body.name),
+    poster_text_mode: textMode,
+    poster_text: textMode === "eigen" ? customText : "",
     withdrawal_consent: "yes",
     withdrawal_consent_basis: "356-5-bgb-digital",
     withdrawal_consent_at: new Date().toISOString(),

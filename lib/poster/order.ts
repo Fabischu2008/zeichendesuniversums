@@ -3,7 +3,14 @@ import type { ProfileTokenBirthPayload } from "@/lib/profile-access-token";
 import { createBookAccessToken } from "@/lib/book-access-token";
 import { posterBirthLine } from "@/lib/poster/layout";
 import { buildPosterPdf } from "@/lib/poster/pdf";
-import { cleanPosterName, PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import {
+  cleanPosterName,
+  cleanPosterText,
+  parsePosterTextMode,
+  PRODUCT_ID_POSTER,
+  type PosterTextMode,
+} from "@/lib/poster/product";
+import { posterTextLines } from "@/lib/poster/texts";
 import { getSiteUrl } from "@/lib/site";
 import {
   checkoutSessionPaymentOk,
@@ -13,6 +20,8 @@ import {
 
 export type PosterOrder = {
   name: string;
+  textMode: PosterTextMode;
+  customText: string;
   birth: ProfileTokenBirthPayload;
   customerEmail: string | null;
 };
@@ -26,7 +35,14 @@ export async function getPaidPosterOrder(sessionId: string): Promise<PosterOrder
   const birth = parseBirthFromStripeMetadata(meta);
   if (!birth) return null;
   const email = session.customer_details?.email?.trim() || session.customer_email?.trim() || null;
-  return { name: cleanPosterName(meta.poster_name), birth, customerEmail: email };
+  return {
+    name: cleanPosterName(meta.poster_name),
+    // Bestellungen vor dieser Auswahl hatten keinen Text.
+    textMode: parsePosterTextMode(meta.poster_text_mode),
+    customText: cleanPosterText(meta.poster_text),
+    birth,
+    customerEmail: email,
+  };
 }
 
 export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Array> {
@@ -40,6 +56,7 @@ export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Arr
     profile,
     name: order.name,
     birthLine: posterBirthLine(birth.d, birth.t, birth.ci || birth.lb),
+    text: posterTextLines(order.textMode, order.customText, profile),
   });
 }
 

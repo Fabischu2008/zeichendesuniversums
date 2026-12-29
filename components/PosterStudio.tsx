@@ -3,18 +3,48 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BirthDataForm, nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
+import { PosterTextChoice } from "@/components/PosterTextChoice";
 import { PosterPreview } from "@/components/PosterPreview";
 import { useGeoPlaces } from "@/hooks/useGeoPlaces";
 import type { AstroProfileResult } from "@/lib/astro/profile";
 import { readAstroSession, type StoredPlace } from "@/lib/astro/profile-client-storage";
 import { DIGITAL_WITHDRAWAL_CONSENT_TEXT } from "@/lib/digital-withdrawal-consent";
 import { posterBirthLine } from "@/lib/poster/layout";
-import { cleanPosterName, POSTER_NAME_MAX, PRICE_POSTER } from "@/lib/poster/product";
+import {
+  cleanPosterName,
+  cleanPosterText,
+  POSTER_NAME_MAX,
+  PRICE_POSTER,
+  type PosterTextMode,
+} from "@/lib/poster/product";
+import { posterTextLines } from "@/lib/poster/texts";
 import { btnPrimary } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
 
 type Birth = { birthdate: string; birthtime: string; place: StoredPlace };
+type Draft = { birth: Birth; name: string; textMode: PosterTextMode; customText: string };
+
+/** Überlebt den Weg zur Bezahlung und zurück, nur in diesem Tab. */
+const DRAFT_KEY = "zd:poster:entwurf_v1";
+
+function readDraft(): Draft | null {
+  try {
+    const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? "null") as Draft | null;
+    return draft?.birth?.place ? draft : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeDraft(draft: Draft | null) {
+  try {
+    if (draft) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    /* privater Modus */
+  }
+}
 
 export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
   const [birthdate, setBirthdate] = useState("");
@@ -26,6 +56,8 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
   const [birth, setBirth] = useState<Birth | null>(null);
   const [profile, setProfile] = useState<AstroProfileResult | null>(null);
   const [name, setName] = useState("");
+  const [textMode, setTextMode] = useState<PosterTextMode>("vorschlag");
+  const [customText, setCustomText] = useState("");
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -61,7 +93,13 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
   // Wer gerade sein Horoskop berechnet hat, sieht sein Poster sofort.
   useEffect(() => {
     const id = requestAnimationFrame(() => {
-      const s = readAstroSession();
+      const draft = readDraft();
+      if (draft) {
+        setName(draft.name);
+        setTextMode(draft.textMode);
+        setCustomText(draft.customText);
+      }
+      const s = draft?.birth ?? readAstroSession();
       if (!s) return;
       setBirthdate(s.birthdate);
       setBirthtime(s.birthtime);
@@ -72,6 +110,10 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
     return () => cancelAnimationFrame(id);
   }, [load]);
 
+  useEffect(() => {
+    if (birth) writeDraft({ birth, name, textMode, customText });
+  }, [birth, name, textMode, customText]);
+
   async function buy() {
     if (!birth) return;
     setLoading(true);
@@ -80,7 +122,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
       const res = await fetch("/api/poster/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, consent, astro: birth }),
+        body: JSON.stringify({ name, textMode, customText, consent, astro: birth }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; message?: string };
       if (!res.ok || !data.url) throw new Error(data.message);
@@ -131,7 +173,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
       <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-5 text-white sm:p-10">
         <StarBackdrop />
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} />
+          <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} />
           <div className="space-y-6">
             <label className="block">
               <span className={nightLabel}>Welcher Name soll auf das Poster?</span>
@@ -144,10 +186,11 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
                 className={nightField}
               />
             </label>
+            <PosterTextChoice mode={textMode} onMode={setTextMode} text={customText} onText={setCustomText} />
             <div>
               <p className="font-heading text-4xl font-bold">{price}</p>
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
-                {["Mit deinem Namen und allen Planeten", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen", "Beliebig oft ausdrucken"].map((t) => (
+                {["Mit deinem Namen, allen Planeten und deinem Text", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen", "Beliebig oft ausdrucken"].map((t) => (
                   <li key={t} className="flex gap-2">
                     <span aria-hidden className="text-gold">✓</span>
                     {t}
@@ -198,8 +241,11 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
             <button
               type="button"
               onClick={() => {
+                writeDraft(null);
                 setProfile(null);
                 setBirth(null);
+                setName("");
+                setCustomText("");
               }}
               className="min-h-11 text-left text-base font-medium text-gold underline underline-offset-4"
             >

@@ -6,10 +6,12 @@ export function PosterPreview({
   profile,
   name,
   birthLine,
+  text,
 }: {
   profile: AstroProfileResult;
   name: string;
   birthLine: string;
+  text?: string[];
 }) {
   return (
     <svg
@@ -19,7 +21,7 @@ export function PosterPreview({
       className="block h-auto w-full rounded-lg font-heading shadow-2xl shadow-black/60"
     >
       <image href="/images/poster-himmel.jpg" width={POSTER_W} height={POSTER_H} preserveAspectRatio="xMidYMid slice" />
-      {buildPosterShapes({ profile, name, birthLine }).map((s, i) => {
+      {buildPosterShapes({ profile, name, birthLine, text }).map((s, i) => {
         switch (s.kind) {
           case "line":
             return <line key={i} x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={s.color} strokeWidth={s.width} opacity={s.opacity} />;
