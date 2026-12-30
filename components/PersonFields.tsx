@@ -101,7 +101,8 @@ export function PersonFields({
           ) : null}
           {noTime ? (
             <p className="mt-1 text-base leading-7 text-white/80">
-              Kein Problem. Es fehlt dann nur der Aszendent, und den Geburtsort brauchst du auch nicht.
+              Kein Problem, den Geburtsort brauchst du dann auch nicht. Es fehlt nur der Aszendent, an manchen Tagen
+              auch der Mond.
             </p>
           ) : null}
         </div>
@@ -125,7 +126,9 @@ export function PersonFields({
               <UnknownCheck label="Ort weiß ich nicht" checked={noPlace} onChange={(v) => patch({ noPlace: v })} />
             ) : null}
             {noPlace ? (
-              <p className="mt-1 text-base leading-7 text-white/80">Kein Problem. Es fehlt dann nur der Aszendent.</p>
+              <p className="mt-1 text-base leading-7 text-white/80">
+                Kein Problem. Es fehlt nur der Aszendent, an manchen Tagen auch der Mond.
+              </p>
             ) : null}
           </div>
         )}
