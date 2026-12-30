@@ -176,8 +176,14 @@ export type CoupleRow = {
   text: string;
 };
 
-export function buildCoupleRows(a: AstroProfileResult, b: AstroProfileResult): CoupleRow[] {
+/** `skip` nennt, was ohne Uhrzeit oder Ort nicht sicher ist. */
+export function buildCoupleRows(
+  a: AstroProfileResult,
+  b: AstroProfileResult,
+  skip: readonly string[] = [],
+): CoupleRow[] {
   return ROWS.flatMap(({ key, name, theme, text }) => {
+    if (skip.includes(key)) return [];
     const signA = signOf(a, key);
     const signB = signOf(b, key);
     if (!signA || !signB) return [];

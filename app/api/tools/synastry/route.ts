@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { computeProfileFromBirth } from "@/lib/astro/birth-to-profile";
+import { computePartialProfile } from "@/lib/astro/partial-birth";
 import {
   buildDeepCompatibilityReport,
   buildSynastryReport,
@@ -33,19 +33,20 @@ function parseLocation(loc: unknown): { name: string; lat: number; lon: number; 
 function parsePerson(
   raw: unknown,
   label: string,
-): { date: string; time: string; location: { name: string; lat: number; lon: number; countryCode?: string } } | null {
+): { date: string; time?: string; location?: { name: string; lat: number; lon: number; countryCode?: string } } | null {
   if (!raw || typeof raw !== "object") return null;
   const o = raw as { date?: unknown; time?: unknown; location?: unknown };
   const date = typeof o.date === "string" ? o.date : "";
-  const time = typeof o.time === "string" ? o.time : "";
+  // Fehlen Uhrzeit oder Ort ganz, ist das eine bewusste Angabe („weiß ich nicht“).
+  const time = o.time === undefined ? undefined : typeof o.time === "string" ? o.time : "";
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(`${label}: Ungültiges Datum.`);
   }
-  if (!/^\d{2}:\d{2}$/.test(time)) {
+  if (time !== undefined && !/^\d{2}:\d{2}$/.test(time)) {
     throw new Error(`${label}: Ungültige Zeit.`);
   }
-  const location = parseLocation(o.location);
-  if (!location) {
+  const location = o.location === undefined ? undefined : parseLocation(o.location);
+  if (location === null) {
     throw new Error(`${label}: Ungültiger Ort.`);
   }
   return { date, time, location };
@@ -66,12 +67,13 @@ export async function POST(req: Request) {
       );
     }
 
-    const resA = computeProfileFromBirth(aIn);
-    const resB = computeProfileFromBirth(bIn);
+    const resA = computePartialProfile(aIn);
+    const resB = computePartialProfile(bIn);
 
     const aspects = computeSynastryAspects(
-      resA.profile.planets,
-      resB.profile.planets,
+      // Ohne Uhrzeit kann der Mond um mehrere Grad danebenliegen, er zählt dann nicht mit.
+      resA.profile.planets.filter((p) => p.key !== "moon" || aIn.time !== undefined),
+      resB.profile.planets.filter((p) => p.key !== "moon" || bIn.time !== undefined),
     );
 
     const report = buildSynastryReport({
@@ -92,11 +94,13 @@ export async function POST(req: Request) {
         profile: resA.profile,
         big3: resA.big3,
         meta: resA.meta,
+        unknown: resA.unknown,
       },
       b: {
         profile: resB.profile,
         big3: resB.big3,
         meta: resB.meta,
+        unknown: resB.unknown,
       },
       synastry: report,
       deepComparison: deep,
