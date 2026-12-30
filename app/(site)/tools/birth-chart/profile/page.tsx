@@ -343,7 +343,6 @@ export default function BirthChartProfilePage() {
       {vollreportAccess === false ? (
         <>
           <PageIntro
-            back={{ href: "/tools/birth-chart", label: "Zum Rechner" }}
             eyebrow="Rechner · Geburtshoroskop"
             title="Dein ganzes Horoskop"
           >
@@ -375,7 +374,6 @@ export default function BirthChartProfilePage() {
       ) : (
       <>
       <PageIntro
-        back={{ href: "/tools/birth-chart", label: "Zum Rechner" }}
         eyebrow="Rechner · Geburtshoroskop"
         title="Dein astrologisches Profil"
       >

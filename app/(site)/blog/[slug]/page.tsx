@@ -115,7 +115,6 @@ export default async function BlogPostPage({
       <JsonLd id={`jsonld-post-${post.slug}`} data={jsonLd} />
 
       <PageIntro
-        back={{ href: "/blog", label: "Alle Artikel" }}
         eyebrow="Artikel"
         title={post.title}
         image={
@@ -160,7 +159,7 @@ export default async function BlogPostPage({
         href="/blog"
         className="inline-flex text-sm font-medium text-black underline-offset-4 hover:underline dark:text-white"
       >
-        ← Zurück zum Blog
+        Alle Artikel ansehen
       </Link>
     </article>
   );

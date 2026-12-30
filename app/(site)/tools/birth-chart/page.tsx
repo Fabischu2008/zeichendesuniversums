@@ -217,7 +217,6 @@ export default function BirthChartToolPage() {
   return (
     <div className="mx-auto w-full max-w-3xl space-y-8">
       <PageIntro
-        back={{ href: "/tools", label: "Zur Themenwahl" }}
         eyebrow="Rechner · Geburtshoroskop"
         title="Dein Geburtshoroskop"
       >

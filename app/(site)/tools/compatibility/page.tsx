@@ -90,7 +90,6 @@ export default function CompatibilityToolPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8">
       <PageIntro
-        back={{ href: "/tools", label: "Zur Themenwahl" }}
         eyebrow="Rechner · Paaranalyse"
         title="Passt ihr zusammen?"
       >

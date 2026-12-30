@@ -515,7 +515,6 @@ export default function HumanDesignToolPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8">
       <PageIntro
-        back={{ href: "/tools", label: "Zur Themenwahl" }}
         eyebrow="Rechner · Human Design"
         title="Dein Human Design"
       >

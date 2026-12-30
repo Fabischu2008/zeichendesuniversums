@@ -14,7 +14,6 @@ export function BewusstseinStufenInfo() {
   return (
     <div className="mx-auto max-w-3xl space-y-10">
       <PageIntro
-        back={{ href: "/tools/bewusstsein", label: "Zum Bewusstseins-Test" }}
         eyebrow="Infoseite"
         title="Stufen nach Sternzeichen"
       >

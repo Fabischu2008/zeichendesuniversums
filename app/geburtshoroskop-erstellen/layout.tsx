@@ -8,7 +8,7 @@ export default function GeburtshoroskopErstellenLayout({
 }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <AccessBrandHeader />
+      <AccessBrandHeader back />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
         {children}
       </main>

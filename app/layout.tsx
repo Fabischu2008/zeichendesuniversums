@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
+import { BackTrail } from "@/components/BackTrail";
 import { SeoJsonLd } from "@/components/SeoJsonLd";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import {
@@ -115,6 +116,7 @@ export default function RootLayout({
     <html lang="de" style={{ colorScheme: "light" }}>
       <body className={`${geistSans.variable} ${pagella.variable} antialiased`}>
         <SeoJsonLd />
+        <BackTrail />
         <div className="min-h-dvh bg-background text-foreground">{children}</div>
         <SiteAnalytics />
       </body>

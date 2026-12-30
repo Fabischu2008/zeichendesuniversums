@@ -353,7 +353,6 @@ export default function AstroMapToolPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8">
       <PageIntro
-        back={{ href: "/tools", label: "Zur Themenwahl" }}
         eyebrow="Rechner · Astro-Karte"
         title="Welche Orte tun dir gut?"
       >
