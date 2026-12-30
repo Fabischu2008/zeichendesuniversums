@@ -1,9 +1,9 @@
 export const PRODUCT_ID_POSTER = "p_poster_download";
 export const POSTER_NAME = "Himmelsposter als Datei zum Selbstausdrucken";
-export const PRICE_POSTER = 14.9;
+export const PRICE_POSTER = 5.55;
 export const PRODUCT_ID_COUPLE_POSTER = "p_poster_paar";
 export const COUPLE_POSTER_NAME = "Paarposter als Datei zum Selbstausdrucken";
-export const PRICE_COUPLE_POSTER = 19.9;
+export const PRICE_COUPLE_POSTER = 7.77;
 /** Nach so vielen Tagen wird ein hochgeladenes Foto gelöscht. */
 export const PHOTO_KEEP_DAYS = 30;
 export const POSTER_NAME_MAX = 30;
