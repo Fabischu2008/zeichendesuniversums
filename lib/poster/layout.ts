@@ -23,6 +23,7 @@ export type PosterShape =
   | { kind: "text"; text: string; x: number; y: number; size: number; bold?: boolean; color: string };
 
 const CX = 600;
+const BRAND = "Zeichen des Universums";
 
 /** Mit Text rückt der Himmel nach oben und wird etwas kleiner. */
 const PLAIN = { cy: 672, outer: 424, inner: 338, core: 146, dot: 24.5, inset: 44, step: 54, icon: 48, signs: [1218, 1292, 1333] };
@@ -66,8 +67,9 @@ export function buildPosterShapes(params: {
   birthLine: string;
   /** Absätze unter dem Himmel; leer für das Poster ohne Text. */
   text?: string[];
+  signature?: string;
 }): PosterShape[] {
-  const { profile, name, birthLine, text = [] } = params;
+  const { profile, name, birthLine, text = [], signature = BRAND } = params;
   const hasText = text.length > 0;
   const g = hasText ? WITH_TEXT : PLAIN;
   const { cy: CY, outer: OUTER, inner: INNER, core: CORE } = g;
@@ -157,13 +159,13 @@ export function buildPosterShapes(params: {
     shapes.push(...ornament(1170), ...textBlock(text, 1300, 220, WHITE));
     shapes.push(
       { kind: "text", text: birthLine, x: CX, y: 1466, size: 25, color: LILAC },
-      { kind: "text", text: "Zeichen des Universums", x: CX, y: 1524, size: 20, color: GOLD },
+      signatureShape(signature, 1524, 20),
     );
   } else {
     shapes.push(
       { kind: "text", text: "So stand der Himmel, als du geboren wurdest.", x: CX, y: 1424, size: 33, color: GOLD },
       { kind: "text", text: birthLine, x: CX, y: 1472, size: 25, color: LILAC },
-      { kind: "text", text: "Zeichen des Universums", x: CX, y: 1526, size: 20, color: GOLD },
+      signatureShape(signature, 1526, 20),
     );
   }
   return shapes;
@@ -177,8 +179,9 @@ export function buildCoupleShapes(params: {
   text: string[];
   /** z. B. „Zusammen seit dem 14. Februar 2001“, sonst leer. */
   sinceLine: string;
+  signature?: string;
 }): PosterShape[] {
-  const { a, b, withPhoto, text, sinceLine } = params;
+  const { a, b, withPhoto, text, sinceLine, signature = BRAND } = params;
   const cy = 652;
   const outer = 380;
   const inner = 318;
@@ -265,8 +268,13 @@ export function buildCoupleShapes(params: {
   const lines = text.length > 0 ? text : ["So stand der Himmel für euch beide."];
   shapes.push(...textBlock(lines, sinceLine ? 1392 : 1410, 124, GOLD));
   if (sinceLine) shapes.push({ kind: "text", text: sinceLine, x: CX, y: 1484, size: 24, color: LILAC });
-  shapes.push({ kind: "text", text: "Zeichen des Universums", x: CX, y: 1528, size: 19, color: GOLD });
+  shapes.push(signatureShape(signature, 1528, 19));
   return shapes;
+}
+
+/** Letzte Zeile: nur der Name bleibt klein, ein ganzer Satz wird gut lesbar. */
+function signatureShape(text: string, y: number, size: number): PosterShape {
+  return { kind: "text", text, x: CX, y, size: text === BRAND ? size : 27, color: GOLD };
 }
 
 /** Feine Linie mit Stern als Trenner. */

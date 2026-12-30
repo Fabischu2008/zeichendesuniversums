@@ -12,7 +12,7 @@ import {
   PRODUCT_ID_POSTER,
   type PosterTextMode,
 } from "@/lib/poster/product";
-import { coupleTextLines, posterTextLines } from "@/lib/poster/texts";
+import { coupleTextLines, posterSignature, posterTextLines } from "@/lib/poster/texts";
 import { getSiteUrl } from "@/lib/site";
 import {
   checkoutSessionPaymentOk,
@@ -98,6 +98,7 @@ export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Arr
         name: order.name,
         birthLine: posterBirthLine(birth.d, birth.t, birth.ci || birth.lb),
         text: posterTextLines(order.textMode, order.customText, profile),
+        signature: posterSignature(order.textMode),
       }),
     });
   }
@@ -113,6 +114,7 @@ export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Arr
       b: { profile: b, name: order.nameB },
       withPhoto: photo !== null,
       text: coupleTextLines(order.textMode, order.customText, a, b),
+      signature: posterSignature(order.textMode, true),
       sinceLine: posterSinceLine(order.since),
     }),
   });

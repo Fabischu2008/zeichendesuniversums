@@ -7,16 +7,18 @@ export function PosterPreview({
   name,
   birthLine,
   text,
+  signature,
 }: {
   profile: AstroProfileResult;
   name: string;
   birthLine: string;
   text?: string[];
+  signature?: string;
 }) {
   return (
     <PosterCanvas
       label={`Vorschau: Poster mit dem Himmel von ${name || "dir"}`}
-      shapes={buildPosterShapes({ profile, name, birthLine, text })}
+      shapes={buildPosterShapes({ profile, name, birthLine, text, signature })}
     />
   );
 }

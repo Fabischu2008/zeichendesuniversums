@@ -6,6 +6,7 @@ const SOLO = {
   universeHint: "Ein persönlicher Text, passend zu Sonne, Mond und Aszendent",
   ownHint: "Schön, wenn du das Poster verschenkst",
   ideas: [
+    "Du bist mein Zeichen des Universums",
     "Für die beste Mama der Welt",
     "Für den besten Papa der Welt",
     "Für meinen Lieblingsmenschen",
@@ -18,6 +19,7 @@ const COUPLE: typeof SOLO = {
   universeHint: "Ein persönlicher Text, passend zu euren beiden Himmeln",
   ownHint: "Eure eigenen Worte, zum Beispiel als Liebeserklärung",
   ideas: [
+    "Du bist mein Zeichen des Universums",
     "Mit dir ist jeder Tag ein Zuhause",
     "Du und ich, bis zu den Sternen und zurück",
     "Ich würde dich immer wieder finden",
