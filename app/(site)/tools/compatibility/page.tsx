@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { StarBackdrop } from "@/components/BirthDataForm";
 import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { CouplePosterTeaser } from "@/components/CouplePosterTeaser";
 import { CoupleResult, type CoupleReport } from "@/components/CoupleResult";
-import { emptyPerson, isComplete, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
+import { canCompare, emptyPerson, PersonFields, toRequest, type PersonForm } from "@/components/PersonFields";
 import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
@@ -41,7 +40,7 @@ export default function CompatibilityToolPage() {
   const [report, setReport] = useState<CoupleReport | null>(null);
   const topRef = useRef<HTMLDivElement | null>(null);
 
-  const canSubmit = isComplete(a) && isComplete(b);
+  const canSubmit = canCompare(a) && canCompare(b);
 
   const showTop = useCallback(() => {
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
@@ -122,11 +121,8 @@ export default function CompatibilityToolPage() {
             <div className="px-2 sm:px-0">
               <h2 className="text-balance text-3xl font-semibold tracking-tight">Wann und wo wurdet ihr geboren?</h2>
               <p className="mt-2 text-base leading-7 text-white/85">
-                Die Uhrzeit steht oft in der Geburtsurkunde. Du kennst sie nicht? Dein{" "}
-                <Link href="/tools/birth-chart" className="font-medium text-gold underline underline-offset-4">
-                  eigenes Horoskop
-                </Link>{" "}
-                geht auch ohne.
+                Die Uhrzeit steht oft in der Geburtsurkunde. Du weißt sie nicht? Setz einfach das Häkchen, es geht
+                auch ohne.
               </p>
             </div>
             <form
@@ -137,8 +133,8 @@ export default function CompatibilityToolPage() {
               }}
             >
               <div className="grid items-start gap-6 md:grid-cols-2">
-                <PersonFields legend="Du" form={a} setForm={setA} />
-                <PersonFields legend="Dein Lieblingsmensch" form={b} setForm={setB} />
+                <PersonFields legend="Du" form={a} setForm={setA} allowUnknown />
+                <PersonFields legend="Dein Lieblingsmensch" form={b} setForm={setB} allowUnknown />
               </div>
               <button type="submit" disabled={!canSubmit || loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
                 {loading ? "Der Himmel wird berechnet…" : "Passen wir zusammen?"}

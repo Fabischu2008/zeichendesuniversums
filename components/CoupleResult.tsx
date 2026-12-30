@@ -9,9 +9,20 @@ import type { DeepCompatibilityReport, SynastryReport } from "@/lib/astro/synast
 export type CoupleReport = {
   synastry: SynastryReport;
   deepComparison: DeepCompatibilityReport;
-  a: { profile: AstroProfileResult };
-  b: { profile: AstroProfileResult };
+  /** `unknown`: was ohne Uhrzeit oder Ort nicht sicher ist. */
+  a: { profile: AstroProfileResult; unknown?: string[] };
+  b: { profile: AstroProfileResult; unknown?: string[] };
 };
+
+const COUNT: Record<number, string> = { 1: "Eine", 2: "Zwei", 3: "Drei", 4: "Vier", 5: "Fünf" };
+
+/** Vergleichszeilen, deren Zeichen am Geburtstag wechseln kann. */
+const CHANGEABLE = [
+  ["sun", "Sonne"],
+  ["moon", "Mond"],
+  ["venus", "Venus"],
+  ["mars", "Mars"],
+] as const;
 
 function Sign({ who, sign }: { who: string; sign: ZodiacSign }) {
   const path = SIGN_PATHS[sign];
@@ -75,8 +86,11 @@ export function CoupleResult({
   nameA: string;
   nameB: string;
 }) {
-  const rows = buildCoupleRows(report.a.profile, report.b.profile);
+  const missing = [...new Set([...(report.a.unknown ?? []), ...(report.b.unknown ?? [])])];
+  const rows = buildCoupleRows(report.a.profile, report.b.profile, missing);
+  const changed = CHANGEABLE.filter(([key]) => missing.includes(key)).map(([, name]) => name);
   const ranked = rankDimensions(report.deepComparison.dimensions);
+  const total = Math.round(ranked.reduce((sum, d) => sum + d.score, 0) / Math.max(1, ranked.length));
   const strong = ranked.slice(0, 3);
   const grow = ranked.slice(-2).reverse();
 
@@ -85,13 +99,13 @@ export function CoupleResult({
       <section>
         <h2 className="text-balance text-3xl font-semibold tracking-tight">Das seid ihr</h2>
         <p className="mt-2 text-base leading-7 text-black/75">
-          Fünf Seiten von euch, nebeneinander gelegt.
+          {COUNT[rows.length] ?? "Einige"} Seiten von euch, nebeneinander gelegt.
         </p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {rows.map((row) => (
             <article
               key={row.key}
-              className="rounded-3xl border border-gold/40 bg-night p-6 text-white md:last:col-span-2"
+              className={`rounded-3xl border border-gold/40 bg-night p-6 text-white ${rows.length % 2 ? "md:last:col-span-2" : ""}`}
             >
               <p className="text-sm font-medium text-gold">{row.name}</p>
               <h3 className="mt-1 text-xl font-bold">{row.theme}</h3>
@@ -104,18 +118,31 @@ export function CoupleResult({
             </article>
           ))}
         </div>
+        {missing.length ? (
+          <p className="mt-5 text-base leading-7 text-black/75">
+            Der Aszendent fehlt, weil er Uhrzeit und Ort von euch beiden braucht.
+            {changed.length
+              ? ` ${changed.join(" und ")}: An einem eurer Geburtstage wechselte das Zeichen. Ohne genaue Angaben lassen wir das weg, statt zu raten.`
+              : ""}{" "}
+            Wenn ihr die Angaben findet, könnt ihr sie jederzeit ergänzen.
+          </p>
+        ) : null}
       </section>
 
       <section className="relative isolate overflow-hidden rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-10">
         <StarBackdrop />
-        <h2 className="text-balance text-3xl font-semibold tracking-tight">So klingt ihr zusammen</h2>
-        <p className="mt-2 text-base leading-7 text-white/85">
-          Je länger der goldene Balken, desto leichter fällt euch dieser Bereich.
+        <h2 className="text-balance text-3xl font-semibold tracking-tight">So passt ihr zusammen</h2>
+        <p className="mt-6 text-center font-heading text-7xl font-bold leading-none text-gold sm:text-8xl">{total} %</p>
+        <p className="mx-auto mt-4 max-w-md text-balance text-center text-base leading-7 text-white/85">
+          Der Durchschnitt aus euren acht Bereichen. Je höher die Zahl, desto leichter habt ihr es miteinander.
         </p>
         <ul className="mt-7 space-y-5">
           {ranked.map((d) => (
             <li key={d.key}>
-              <p className="text-base font-medium">{d.label}</p>
+              <p className="flex items-baseline justify-between gap-4 text-base font-medium">
+                <span>{d.label}</span>
+                <span className="font-bold tabular-nums text-gold">{d.score} %</span>
+              </p>
               <div className="mt-2 h-3 rounded-full bg-white/15">
                 <div className="h-full rounded-full bg-gold" style={{ width: `${d.score}%` }} />
               </div>

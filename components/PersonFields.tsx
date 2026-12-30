@@ -11,6 +11,9 @@ export type PersonForm = {
   birthtime: string;
   query: string;
   place: GeoPlace | null;
+  /** „Weiß ich nicht“: nur in der Paaranalyse wählbar. */
+  noTime?: boolean;
+  noPlace?: boolean;
 };
 
 export const emptyPerson: PersonForm = { name: "", birthdate: "", birthtime: "", query: "", place: null };
@@ -19,7 +22,15 @@ export function isComplete(p: PersonForm) {
   return /^\d{4}-\d{2}-\d{2}$/.test(p.birthdate) && /^\d{2}:\d{2}$/.test(p.birthtime) && p.place !== null;
 }
 
+/** Für die Paaranalyse reicht der Geburtstag, wenn der Rest bewusst fehlt. */
+export function canCompare(p: PersonForm) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(p.birthdate)) return false;
+  return Boolean(p.noTime) || (/^\d{2}:\d{2}$/.test(p.birthtime) && (Boolean(p.noPlace) || p.place !== null));
+}
+
 export function toRequest(p: PersonForm) {
+  if (p.noTime) return { date: p.birthdate };
+  if (p.noPlace) return { date: p.birthdate, time: p.birthtime };
   return {
     date: p.birthdate,
     time: p.birthtime,
@@ -37,12 +48,17 @@ export function PersonFields({
   form,
   setForm,
   nameRequired = false,
+  allowUnknown = false,
 }: {
   legend: string;
   form: PersonForm;
   setForm: Dispatch<SetStateAction<PersonForm>>;
   nameRequired?: boolean;
+  /** Zeigt Häkchen für unbekannte Uhrzeit und unbekannten Ort. */
+  allowUnknown?: boolean;
 }) {
+  const noTime = allowUnknown && Boolean(form.noTime);
+  const noPlace = allowUnknown && Boolean(form.noPlace);
   const geo = useGeoPlaces(form.query);
   const patch = (values: Partial<PersonForm>) => setForm((f) => ({ ...f, ...values }));
   return (
@@ -66,26 +82,76 @@ export function PersonFields({
           fieldClassName={nightField}
           labelClassName={nightLabel}
         />
-        <label className="block min-w-0">
-          <span className={nightLabel}>Geburtszeit</span>
-          <input
-            type="time"
-            value={form.birthtime}
-            onChange={(e) => patch({ birthtime: e.target.value })}
-            className={nightField}
-          />
-        </label>
-        <PlaceField
-          label="Geburtsort"
-          query={form.query}
-          onQuery={(query) => patch({ query, place: null })}
-          place={form.place}
-          places={geo.places}
-          onPlace={(place) => patch({ place, query: place.label })}
-          placesLoading={geo.loading}
-          placesError={geo.error}
-        />
+        <div>
+          {noTime ? (
+            <p className={nightLabel}>Geburtszeit</p>
+          ) : (
+            <label className="block min-w-0">
+              <span className={nightLabel}>Geburtszeit</span>
+              <input
+                type="time"
+                value={form.birthtime}
+                onChange={(e) => patch({ birthtime: e.target.value })}
+                className={nightField}
+              />
+            </label>
+          )}
+          {allowUnknown ? (
+            <UnknownCheck label="Uhrzeit weiß ich nicht" checked={noTime} onChange={(v) => patch({ noTime: v })} />
+          ) : null}
+          {noTime ? (
+            <p className="mt-1 text-base leading-7 text-white/80">
+              Kein Problem. Es fehlt dann nur der Aszendent, und den Geburtsort brauchst du auch nicht.
+            </p>
+          ) : null}
+        </div>
+        {noTime ? null : (
+          <div>
+            {noPlace ? (
+              <p className={nightLabel}>Geburtsort</p>
+            ) : (
+              <PlaceField
+                label="Geburtsort"
+                query={form.query}
+                onQuery={(query) => patch({ query, place: null })}
+                place={form.place}
+                places={geo.places}
+                onPlace={(place) => patch({ place, query: place.label })}
+                placesLoading={geo.loading}
+                placesError={geo.error}
+              />
+            )}
+            {allowUnknown ? (
+              <UnknownCheck label="Ort weiß ich nicht" checked={noPlace} onChange={(v) => patch({ noPlace: v })} />
+            ) : null}
+            {noPlace ? (
+              <p className="mt-1 text-base leading-7 text-white/80">Kein Problem. Es fehlt dann nur der Aszendent.</p>
+            ) : null}
+          </div>
+        )}
       </div>
     </fieldset>
+  );
+}
+
+function UnknownCheck({
+  label,
+  checked,
+  onChange,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (value: boolean) => void;
+}) {
+  return (
+    <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-3 text-base">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="h-6 w-6 shrink-0 accent-[#f2c14e]"
+      />
+      {label}
+    </label>
   );
 }
