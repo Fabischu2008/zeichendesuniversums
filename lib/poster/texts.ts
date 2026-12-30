@@ -53,6 +53,15 @@ const ASCENDANT = [
   "Deine Sanftheit berührt.",
 ];
 
+/**
+ * Letzte Zeile des Posters. Beim eigenen Text und ohne Text steht dort nur der Name,
+ * damit niemand ungefragt einen Satz auf sein Poster bekommt.
+ */
+export function posterSignature(mode: PosterTextMode, couple = false): string {
+  if (mode !== "vorschlag") return "Zeichen des Universums";
+  return couple ? "Ihr zwei seid ein Zeichen des Universums." : "Du bist ein Zeichen des Universums.";
+}
+
 /** Absätze unter dem Himmel; leer heißt: Poster ohne Text. */
 export function posterTextLines(mode: PosterTextMode, customText: string, profile: AstroProfileResult): string[] {
   if (mode === "eigen") return customText ? [customText] : [];

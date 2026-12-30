@@ -20,7 +20,7 @@ import {
   PRICE_POSTER,
   type PosterTextMode,
 } from "@/lib/poster/product";
-import { posterTextLines } from "@/lib/poster/texts";
+import { posterSignature, posterTextLines } from "@/lib/poster/texts";
 import { btnPrimary } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
@@ -189,7 +189,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
           </ChangeInputButton>
         </div>
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} />
+          <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} signature={posterSignature(textMode)} />
           <div className="space-y-6">
             <label className="block">
               <span className={nightLabel}>Welcher Name soll auf das Poster?</span>

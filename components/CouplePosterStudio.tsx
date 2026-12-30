@@ -24,7 +24,7 @@ import {
   PRICE_COUPLE_POSTER,
   type PosterTextMode,
 } from "@/lib/poster/product";
-import { coupleTextLines } from "@/lib/poster/texts";
+import { coupleTextLines, posterSignature } from "@/lib/poster/texts";
 import { btnPrimary } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
@@ -200,6 +200,7 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
               b: { profile: profiles.b, name: cleanPosterName(b.name) },
               withPhoto,
               text: coupleTextLines(textMode, cleanPosterText(customText), profiles.a, profiles.b),
+              signature: posterSignature(textMode, true),
               sinceLine: posterSinceLine(since),
             })}
           />

@@ -7,7 +7,7 @@ import { writeCoupleDraft, writeCouplePhoto } from "@/lib/poster/couple-draft";
 import { coupleGiftLabel } from "@/lib/poster/gift";
 import { buildCoupleShapes } from "@/lib/poster/layout";
 import { cleanPosterName, PRICE_COUPLE_POSTER } from "@/lib/poster/product";
-import { coupleTextLines } from "@/lib/poster/texts";
+import { coupleTextLines, posterSignature } from "@/lib/poster/texts";
 import { btnPrimary, nightCard } from "@/lib/ui";
 
 const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
@@ -35,6 +35,7 @@ export function CouplePosterTeaser({
               b: { profile: profileB, name: cleanPosterName(b.name) },
               withPhoto: true,
               text: coupleTextLines("vorschlag", "", profileA, profileB),
+              signature: posterSignature("vorschlag", true),
               sinceLine: "",
             })}
           />
