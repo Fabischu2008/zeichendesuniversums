@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useInnerStep } from "@/hooks/useInnerStep";
 import { EmailForm } from "@/components/EmailForm";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS, type ZodiacSign } from "@/lib/astro/signs";
@@ -50,6 +51,12 @@ export function LoveTest() {
     movedRef.current = true;
     setAnswers((a) => a.slice(0, -1));
   }
+
+  useInnerStep(step > 0, () => {
+    if (!sign) return back();
+    movedRef.current = true;
+    setSign(null);
+  });
 
   function restart() {
     movedRef.current = true;

@@ -15,7 +15,6 @@ export default function PosterPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8">
       <PageIntro
-        back={{ href: "/tools/birth-chart", label: "Zum Horoskop" }}
         eyebrow="Dein persönliches Poster"
         title="Dein Himmel an deiner Wand"
       >

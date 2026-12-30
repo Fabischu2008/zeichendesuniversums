@@ -5,6 +5,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { ToolFooterCta } from "@/components/ToolFooterCta";
 import { btnPrimary, btnSecondary } from "@/lib/ui";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useInnerStep } from "@/hooks/useInnerStep";
 import { ZodiacSignIcon } from "@/components/ZodiacSignIcon";
 import { ZODIAC_SIGNS, type ZodiacSign } from "@/lib/astro/signs";
 import {
@@ -53,6 +54,18 @@ export function BewusstseinTool() {
     }
   }, [berechneteStufe]);
 
+  function vorigeFrage() {
+    if (berechneteStufe !== null) {
+      setBerechneteStufe(null);
+      setMittelwert(null);
+      return;
+    }
+    setAntwortStufen((prev) => prev.slice(0, frageIndex));
+    setFrageIndex((i) => Math.max(0, i - 1));
+  }
+
+  useInnerStep(berechneteStufe !== null || frageIndex > 0, vorigeFrage);
+
   function resetSign() {
     setSign(null);
     setFrageIndex(0);
@@ -86,7 +99,6 @@ export function BewusstseinTool() {
   return (
     <div className="mx-auto max-w-3xl space-y-12">
       <PageIntro
-        back={{ href: "/tools", label: "Zur Themenwahl" }}
         eyebrow="Test · Bewusstsein"
         title="Stufen der Bewusstheit"
       >
@@ -168,10 +180,7 @@ export function BewusstseinTool() {
           {frageIndex > 0 ? (
             <button
               type="button"
-              onClick={() => {
-                setAntwortStufen((prev) => prev.slice(0, frageIndex));
-                setFrageIndex((i) => Math.max(0, i - 1));
-              }}
+              onClick={vorigeFrage}
               className="mt-6 text-sm font-medium text-black/65 hover:text-black dark:text-white/55 dark:hover:text-white"
             >
               ← Zurück zur vorherigen Frage

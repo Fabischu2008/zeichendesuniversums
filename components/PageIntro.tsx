@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 type PageIntroProps = {
@@ -8,7 +7,6 @@ type PageIntroProps = {
   title: ReactNode;
   /** Einleitungstext, optional mit Links oder Buttons. */
   children?: ReactNode;
-  back?: { href: string; label: string };
   /** Eigenes Motiv. Ohne Angabe: Sternenhimmel der Startseite. */
   image?: { src: string; alt: string };
   align?: "left" | "center";
@@ -23,7 +21,6 @@ export function PageIntro({
   eyebrow,
   title,
   children,
-  back,
   image,
   align = "left",
 }: PageIntroProps) {
@@ -48,16 +45,8 @@ export function PageIntro({
         className={`absolute inset-0 -z-10 bg-gradient-to-t ${image ? "from-night via-night/80 to-night/50" : "from-night via-night/70 to-night/45"}`}
       />
       <div
-        className={`px-6 pb-9 sm:px-10 sm:pb-12 ${back ? "pt-6 sm:pt-8" : "pt-10 sm:pt-14"} ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}
+        className={`px-6 pb-9 sm:px-10 sm:pb-12 pt-10 sm:pt-14 ${center ? "mx-auto max-w-3xl text-center" : "max-w-3xl"}`}
       >
-        {back ? (
-          <Link
-            href={back.href}
-            className="mb-7 inline-block rounded-full text-sm text-lilac outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-gold/70"
-          >
-            ← {back.label}
-          </Link>
-        ) : null}
         {eyebrow ? (
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
             {eyebrow}

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { SiteBrand } from "@/components/SiteBrand";
 import MobileNav from "@/components/SiteHeaderMobileNav";
 import { BOOK_LANDING_PATH } from "@/lib/site";
 import { btnPrimary } from "@/lib/ui";
@@ -21,23 +21,11 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-gold/25 bg-night text-white">
       <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4 lg:px-8">
-        <Link href="/" className="inline-flex items-center gap-3">
-          <Image
-            src="/images/logo-eye-inline.png"
-            alt=""
-            width={64}
-            height={64}
-            sizes="64px"
-            quality={65}
-            className="h-16 w-16 object-contain"
-            aria-hidden
-          />
-          <span className="font-semibold tracking-tight">Zeichen des Universums</span>
-        </Link>
+        <SiteBrand />
 
         <nav
           aria-label="Hauptnavigation"
-          className="hidden items-center gap-5 text-sm md:flex"
+          className="hidden items-center gap-5 text-sm lg:flex"
         >
           {nav.map((item) => (
             <Link
@@ -53,7 +41,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           {/* Wrapper statt `hidden` am Button: btnPrimary bringt `inline-flex`
               mit, beide Display-Utilities würden sich sonst überschreiben. */}
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <Link href={BOOK_LANDING_PATH} className={btnPrimary}>
               Mein Buch finden
             </Link>

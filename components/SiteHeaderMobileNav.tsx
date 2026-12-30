@@ -19,7 +19,7 @@ export default function MobileNav({ nav }: { nav: NavItem[] }) {
   }, [open]);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-haspopup="dialog"

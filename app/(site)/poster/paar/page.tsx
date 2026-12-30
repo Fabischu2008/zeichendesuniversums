@@ -17,7 +17,6 @@ export default function CouplePosterPage() {
   return (
     <div className="mx-auto w-full max-w-4xl space-y-8">
       <PageIntro
-        back={{ href: "/tools/compatibility", label: "Zur Paaranalyse" }}
         eyebrow={coupleGiftLabel()}
         title="Ihr zwei, mitten im Sternenhimmel"
       >

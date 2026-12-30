@@ -40,10 +40,6 @@ export const eyebrowOnNight =
 export const eyebrow =
   "text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink";
 
-/** Zurück-Link am Anfang einer Tool-Seite. */
-export const backLink =
-  "inline-block rounded-full text-sm text-black/65 outline-none transition-colors hover:text-black focus-visible:ring-2 focus-visible:ring-violet-500/60 dark:text-white/55 dark:hover:text-white";
-
 /** Textlink im Fließtext. */
 export const inlineLink =
   "font-medium text-violet-800 underline-offset-4 hover:underline dark:text-violet-200";
