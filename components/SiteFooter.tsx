@@ -12,14 +12,14 @@ const legal = [
 
 const columns = [
   {
-    heading: "Tools",
+    heading: "Rechner",
     links: [
       { href: "/tools/birth-chart", label: "Geburtshoroskop" },
       { href: "/tools/compatibility", label: "Paaranalyse" },
       { href: "/tools/human-design", label: "Human Design" },
       { href: "/tools/astro-map", label: "Astro-Karte" },
       { href: "/tools/bewusstsein", label: "Bewusstsein" },
-      { href: "/tools", label: "Alle Tools" },
+      { href: "/tools", label: "Alle Rechner" },
     ],
   },
   {
@@ -73,7 +73,7 @@ const linkClass =
   "text-sm text-lilac transition-colors hover:text-white";
 
 const headingClass =
-  "text-xs font-semibold uppercase tracking-wider text-lilac";
+  "text-sm font-semibold uppercase tracking-wider text-lilac";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -107,7 +107,7 @@ export function SiteFooter() {
               </span>
             </Link>
             <p className="mt-5 text-sm leading-relaxed text-lilac">
-              Praktische Astrologie: Guides, Tools und Bücher – klar formuliert,
+              Praktische Astrologie: Guides, Rechner und Bücher – klar formuliert,
               ohne Esoterik-Blabla.
             </p>
           </div>
@@ -143,7 +143,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-end md:justify-between">
-          <p className="text-xs text-lilac">
+          <p className="text-sm text-lilac">
             © {year} {SITE_NAME}. Alle Rechte vorbehalten.
           </p>
           <div className="flex items-center gap-2 self-start md:self-auto">

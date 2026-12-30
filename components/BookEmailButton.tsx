@@ -54,7 +54,7 @@ export function BookEmailButton({
             : "E-Mail noch einmal schicken"}
       </button>
       {state === "error" && message ? (
-        <p className="mt-2 text-xs text-black/65">{message}</p>
+        <p className="mt-2 text-sm text-black/65">{message}</p>
       ) : null}
     </div>
   );

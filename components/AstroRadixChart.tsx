@@ -121,7 +121,7 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
               y={house.y}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-black/60 text-[13px] dark:fill-white/65"
+              className="fill-black/60 text-sm dark:fill-white/65"
             >
               {idx + 1}
             </text>
@@ -156,7 +156,7 @@ export function AstroRadixChart({ chart }: { chart: AstroChartData }) {
               y={text.y}
               textAnchor="middle"
               dominantBaseline="central"
-              className="fill-black text-[13px] font-semibold dark:fill-white"
+              className="fill-black text-sm font-semibold dark:fill-white"
             >
               {label}
             </text>

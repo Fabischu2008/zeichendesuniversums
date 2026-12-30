@@ -44,7 +44,7 @@ export function LandingHeroCtas() {
           Jetzt kostenlos berechnen
         </a>
       </div>
-      <p className="mt-3 text-xs text-lilac">
+      <p className="mt-3 text-sm text-lilac">
         Kostenlos · Ergebnis sofort, ganzes Horoskop per E-Mail
       </p>
     </>

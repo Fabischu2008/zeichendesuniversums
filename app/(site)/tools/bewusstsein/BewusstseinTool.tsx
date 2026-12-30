@@ -87,20 +87,16 @@ export function BewusstseinTool() {
     <div className="mx-auto max-w-3xl space-y-12">
       <PageIntro
         back={{ href: "/tools", label: "Zur Themenwahl" }}
-        eyebrow="Tool · Bewusstsein"
+        eyebrow="Test · Bewusstsein"
         title="Stufen der Bewusstheit"
       >
         <p>
-          Zuerst wählst du dein <strong className="font-medium">Sonnenzeichen</strong>
-          . Dann beantwortest du <strong className="font-medium">vier Situationen</strong>{" "}
-          – wie du typischerweise denkst oder reagierst. Daraus leiten wir eine{" "}
-          <strong className="font-medium">Stufe (1–8)</strong> ab und zeigen passende
-          Texte sowie Entwicklungsimpulse. Das ist eine Selbsteinschätzung, keine
-          Diagnose. Alle Stufen kannst du auch{" "}
+          Wähle dein Sternzeichen und beantworte vier kurze Fragen. Du siehst, auf welcher von acht Stufen du
+          gerade stehst und was dir den nächsten Schritt leichter macht. Oder du willst{" "}
           <Link
             href="/tools/bewusstsein/stufen"
           >
-            ohne Fragebogen nachlesen
+            alle Stufen nachlesen
           </Link>
           .
         </p>
@@ -132,7 +128,7 @@ export function BewusstseinTool() {
               key={s}
               type="button"
               onClick={() => waehleSign(s)}
-              className={`flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-center text-xs font-medium transition sm:text-sm ${
+              className={`flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-center text-sm font-medium transition sm:text-sm ${
                 sign === s
                   ? "border-violet-500 bg-violet-500/10 text-violet-950 dark:border-violet-400 dark:bg-violet-500/15 dark:text-violet-50"
                   : "border-black/10 hover:bg-black/[0.03] dark:border-white/15 dark:hover:bg-white/10"
@@ -147,7 +143,7 @@ export function BewusstseinTool() {
 
       {sign && profil && fragen && aktuelleFrage && berechneteStufe === null ? (
         <section className="rounded-3xl border border-black/5 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
+          <p className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
             Schritt 2 · Fragebogen · {frageIndex + 1} / {fragen.length}
           </p>
           <p className="mt-2 text-sm text-black/65 dark:text-white/65">
@@ -206,7 +202,7 @@ export function BewusstseinTool() {
           ) : null}
 
           <div className="rounded-2xl border border-black/8 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
+            <p className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
               Stufe {aktuelle.stufe} · {aktuelle.kurz}
             </p>
             <p className="mt-3 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -215,7 +211,7 @@ export function BewusstseinTool() {
           </div>
 
           <div className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-4 dark:bg-violet-500/10">
-            <p className="text-xs font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">
+            <p className="text-sm font-semibold uppercase tracking-wide text-violet-900 dark:text-violet-200">
               {naechster.ueberschrift}
             </p>
             <p className="mt-2 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -241,7 +237,7 @@ export function BewusstseinTool() {
             </Link>
           </div>
 
-          <p className="text-xs text-black/65 dark:text-white/50">
+          <p className="text-sm text-black/65 dark:text-white/50">
             Methode: Es gibt keine „richtige“ Antwort – wähle, was dich am ehesten
             beschreibt. Aus vier Antworten wird je eine Stufe (1–8) gewichtet; der
             Mittelwert wird gerundet. Inspiriert vom Modell der Lebensbühnen; Texte

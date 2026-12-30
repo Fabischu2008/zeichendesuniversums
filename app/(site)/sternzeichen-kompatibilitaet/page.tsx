@@ -55,13 +55,13 @@ export default function SternzeichenKompatibilitaetPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum ein schneller Check allein nicht reicht</h2>
-        <ul className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>• Ein Sternzeichen-Check zeigt Tendenzen, aber keine belastbare Dynamik.</li>
           <li>• Erst mit Synastrie siehst du echte Trigger, Stärken und Langzeitpotenzial.</li>
           <li>• So triffst du Entscheidungen mit Klarheit statt Hoffnung allein.</li>
         </ul>
         <div className="mt-6">
-          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
+          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright">
             Kompatibilität analysieren
           </Link>
         </div>
@@ -71,7 +71,7 @@ export default function SternzeichenKompatibilitaetPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Warum Sternzeichen-Tabellen so oft falsch liegen
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Eine Kompatibilitätstabelle nach Sternzeichen vergleicht genau eine Größe:
           die Sonne. Die Sonne ist aber nur eine von rund zehn Positionen, die in
           einer Beziehung eine Rolle spielen. Alles, was den Alltag tatsächlich
@@ -79,7 +79,7 @@ export default function SternzeichenKompatibilitaetPage() {
           Mars, Gesprächsebene über Merkur, Verbindlichkeit über Saturn – kommt
           darin überhaupt nicht vor.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Praktisch heißt das: Zwei Menschen mit demselben Sternzeichen können
           völlig unterschiedlich in Beziehungen funktionieren. Und zwei Zeichen, die
           als „unpassend“ gelten, können problemlos miteinander leben, wenn ihre
@@ -92,19 +92,19 @@ export default function SternzeichenKompatibilitaetPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Was am Element-Vergleich trotzdem dran ist
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Der brauchbare Kern hinter den Tabellen ist die Elementlehre. Feuer und
           Luft verstärken sich gegenseitig, Erde und Wasser ebenso – das beschreibt
           vor allem ein ähnliches Tempo. Feuer-Luft-Paare sind schneller, direkter
           und reden mehr; Erde-Wasser-Paare brauchen länger, binden dafür stärker.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Die klassisch als schwierig geltenden Mischungen, also Feuer mit Wasser
           oder Erde mit Luft, sind nicht schlechter. Sie bedeuten nur, dass das
           Tempo ausgehandelt werden muss, statt von allein zu passen. Wer das weiß,
           streitet über Absprachen statt über Charakter.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Sinnvoll ist die Elementaussage deshalb als erster Eindruck – so wie ein
           Sternzeichen ein erster Eindruck von einem Menschen ist. Für eine
           belastbare Aussage braucht es beide vollständigen Horoskope, und dafür von

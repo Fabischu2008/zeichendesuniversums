@@ -19,7 +19,7 @@ export function SignPicker2027({ current }: { current?: ZodiacSign }) {
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-semibold min-[380px]:text-[15px] sm:text-base">{sign}</span>
-              <span className="block text-xs text-black/60">{SIGN_WINDOW[sign]}</span>
+              <span className="block text-sm text-black/60">{SIGN_WINDOW[sign]}</span>
             </span>
           </Link>
         </li>

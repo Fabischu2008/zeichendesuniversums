@@ -41,7 +41,7 @@ export function BirthChartReportDemo({
   return (
     <div className="relative mt-8 space-y-6">
       <div className="mb-2 flex justify-start sm:mb-0 sm:pointer-events-none sm:absolute sm:inset-0 sm:z-10 sm:items-start sm:justify-end sm:p-3">
-        <span className="rounded-full border border-black/15 bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-black/60 shadow-sm backdrop-blur-sm dark:border-white/20 dark:bg-black/70 dark:text-white/70">
+        <span className="rounded-full border border-black/15 bg-white/90 px-3 py-1 text-sm font-bold uppercase tracking-widest text-black/60 shadow-sm backdrop-blur-sm dark:border-white/20 dark:bg-black/70 dark:text-white/70">
           Demo · keine echten Profiltexte
         </span>
       </div>
@@ -52,7 +52,7 @@ export function BirthChartReportDemo({
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,transparent_0%,rgba(0,0,0,0.03)_100%)] dark:bg-[linear-gradient(180deg,transparent_0%,rgba(255,255,255,0.04)_100%)]"
         />
 
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-ink">
           So könnte dein Vollreport aussehen
         </p>
         <p className="mt-2 text-sm text-black/65 dark:text-white/65">
@@ -64,21 +64,21 @@ export function BirthChartReportDemo({
           <div className="flex items-center gap-3">
             <ZodiacSignIcon sign={sun} sizeClassName="h-12 w-12" />
             <div>
-              <p className="text-xs text-black/65 dark:text-white/50">Sonne</p>
+              <p className="text-sm text-black/65 dark:text-white/50">Sonne</p>
               <p className="font-medium">{sun}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <ZodiacSignIcon sign={moon} sizeClassName="h-12 w-12" />
             <div>
-              <p className="text-xs text-black/65 dark:text-white/50">Mond</p>
+              <p className="text-sm text-black/65 dark:text-white/50">Mond</p>
               <p className="font-medium">{moon}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <ZodiacSignIcon sign={ascendant} sizeClassName="h-12 w-12" />
             <div>
-              <p className="text-xs text-black/65 dark:text-white/50">Aszendent</p>
+              <p className="text-sm text-black/65 dark:text-white/50">Aszendent</p>
               <p className="font-medium">{ascendant}</p>
             </div>
           </div>
@@ -86,7 +86,7 @@ export function BirthChartReportDemo({
 
         <section className="mt-4 rounded-2xl border border-black/8 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5">
           <h3 className="text-sm font-semibold tracking-tight">Radix (Beispielansicht)</h3>
-          <p className="mt-1 text-xs text-black/65 dark:text-white/50">
+          <p className="mt-1 text-sm text-black/65 dark:text-white/50">
             Im Vollreport siehst du dein persönliches Radix mit Häusern und Planetenpositionen.
           </p>
           <div className="mt-3 flex items-center justify-center rounded-xl border border-gold-ink/20 bg-gold/10 p-3 dark:border-violet-300/20">
@@ -183,7 +183,7 @@ export function BirthChartReportDemo({
         </section>
 
         <section className="mt-6 rounded-2xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-amber-500/10 p-4 dark:border-white/10">
-          <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
+          <p className="text-sm font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
             Archetyp (Auszug im Vollreport)
           </p>
           <p className="mt-2 text-lg font-semibold tracking-tight text-black/65 dark:text-white/50">
@@ -199,13 +199,13 @@ export function BirthChartReportDemo({
           <h3 className="text-sm font-semibold tracking-tight">
             Element-Mix (vereinfacht aus Big 3)
           </h3>
-          <p className="mt-1 text-xs text-black/65 dark:text-white/50">
+          <p className="mt-1 text-sm text-black/65 dark:text-white/50">
             Nur grobe Verteilung – der Vollreport nutzt dein komplettes Chart.
           </p>
           <div className="mt-4 space-y-3">
             {mix.map((e) => (
               <div key={e.element}>
-                <div className="flex items-center justify-between text-xs text-black/70 dark:text-white/70">
+                <div className="flex items-center justify-between text-sm text-black/70 dark:text-white/70">
                   <span className="font-medium">{e.element}</span>
                   <span>
                     {e.percentage}% · {e.count}/3
@@ -234,9 +234,9 @@ export function BirthChartReportDemo({
                 key={x.h}
                 className="rounded-xl border border-gold-ink/20 bg-gold/[0.07] p-3 text-sm dark:border-white/15 dark:bg-white/5"
               >
-                <p className="text-xs text-black/65 dark:text-white/50">Haus {x.h}</p>
+                <p className="text-sm text-black/65 dark:text-white/50">Haus {x.h}</p>
                 <p className="mt-1 font-medium text-black/40 dark:text-white/40">{x.t}</p>
-                <p className="mt-1 text-xs text-black/35 dark:text-white/35">…</p>
+                <p className="mt-1 text-sm text-black/35 dark:text-white/35">…</p>
               </div>
             ))}
           </div>
@@ -254,7 +254,7 @@ export function BirthChartReportDemo({
               </div>
             ))}
           </div>
-          <p className="mt-3 text-center text-xs text-black/65 dark:text-white/45">
+          <p className="mt-3 text-center text-sm text-black/65 dark:text-white/45">
             Im Kaufprofil: alle Planeten mit Zeichen, Grad und Haus – lesbar.
           </p>
         </section>

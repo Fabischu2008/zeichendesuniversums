@@ -51,7 +51,7 @@ const steps = [
   },
   {
     step: "3",
-    title: "PDF laden",
+    title: "Guide laden",
     body: "Du landest auf der Download-Seite und speicherst den Guide sofort.",
   },
 ] as const;
@@ -60,7 +60,7 @@ const sternzeichenFaqs = [
   {
     question: "Ist der Sternzeichen-Guide kostenlos?",
     answer:
-      "Ja. Du trägst dich kurz ein und kannst den Guide danach direkt als PDF herunterladen.",
+      "Ja. Du trägst dich kurz ein und kannst den Guide danach direkt herunterladen.",
   },
   {
     question: "Wie schnell erhalte ich den Download?",
@@ -98,10 +98,10 @@ export default function SternzeichenLandingPage() {
       <JsonLd id="jsonld-sternzeichen-faq" data={sternzeichenFaqJsonLd} />
       <Hero
         headline="Dein Sternzeichen-Guide - klar, kurz, sofort da"
-        subline="Kein Warten auf Mails: Trag dich ein und lade den Guide direkt als PDF. Für alle, die sich selbst und ihre Beziehungen besser verstehen wollen."
+        subline="Kein Warten auf Mails: Trag dich ein und lade den Guide direkt herunter. Für alle, die sich selbst und ihre Beziehungen besser verstehen wollen."
         primaryCta={{ label: "Jetzt Guide holen", href: "/freebie" }}
         secondaryCta={{ label: "So funktioniert's", href: "#so-funktionierts" }}
-        note="Lesezeit unter 3 Minuten - PDF direkt nach dem Formular - kein Spam"
+        note="In drei Minuten gelesen. Du bekommst ihn sofort."
         imageSrc="/images/freebie_hintergrund.jpg"
         imageSrcMobile="/images/freebie_handy.jpg"
         tint
@@ -111,30 +111,30 @@ export default function SternzeichenLandingPage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="grid gap-6 md:grid-cols-3">
           <div className="md:col-span-1">
-            <p className="text-sm font-medium text-black/70 dark:text-white/70">
+            <p className="text-base font-medium text-black/70 dark:text-white/70">
               Was dich im Guide erwartet
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">
               Klarheit für deinen Alltag statt allgemeiner Sternzeichen-Floskeln
             </h2>
-            <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+            <p className="mt-2 text-base text-black/70 dark:text-white/70">
               Drei kompakte Bereiche, mit denen du dich besser einordnen und direkt etwas mitnehmen kannst.
             </p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-3 md:col-span-2">
-            <li className="rounded-2xl border border-black/5 bg-white p-4 text-sm text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
+            <li className="rounded-2xl border border-black/5 bg-white p-4 text-base text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
               <p className="font-medium">Deine Reaktionen besser verstehen</p>
               <p className="mt-1 text-black/70 dark:text-white/70">
                 Erkenne typische Stressmuster und was dir in solchen Momenten wirklich hilft.
               </p>
             </li>
-            <li className="rounded-2xl border border-black/5 bg-white p-4 text-sm text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
+            <li className="rounded-2xl border border-black/5 bg-white p-4 text-base text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
               <p className="font-medium">Muster in Beziehungen erkennen</p>
               <p className="mt-1 text-black/70 dark:text-white/70">
                 Verstehe Dynamiken rund um Nähe, Distanz und Kommunikation klarer.
               </p>
             </li>
-            <li className="rounded-2xl border border-black/5 bg-white p-4 text-sm text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
+            <li className="rounded-2xl border border-black/5 bg-white p-4 text-base text-black/80 dark:border-white/10 dark:bg-white/5 dark:text-white/80">
               <p className="font-medium">Stärken konkret einsetzen</p>
               <p className="mt-1 text-black/70 dark:text-white/70">
                 Nimm einfache Impulse mit, die du direkt in deinem Alltag umsetzen kannst.
@@ -145,7 +145,7 @@ export default function SternzeichenLandingPage() {
         <div className="mt-6">
           <Link
             href="/freebie"
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-sm font-semibold text-night hover:bg-gold-bright sm:w-auto"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-gold px-6 text-base font-semibold text-night hover:bg-gold-bright sm:w-auto"
           >
             Jetzt kostenlos starten
           </Link>
@@ -160,7 +160,7 @@ export default function SternzeichenLandingPage() {
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             So funktioniert&rsquo;s
           </h2>
-          <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+          <p className="mt-2 text-base text-black/70 dark:text-white/70">
             Drei einfache Schritte bis zur Datei auf deinem Gerät.
           </p>
         </div>
@@ -170,11 +170,11 @@ export default function SternzeichenLandingPage() {
               key={s.step}
               className="relative rounded-2xl border border-black/5 bg-white p-5 text-left dark:border-white/10 dark:bg-white/5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-night text-sm font-semibold text-gold dark:bg-white dark:text-black">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-night text-base font-semibold text-gold dark:bg-white dark:text-black">
                 {s.step}
               </span>
               <p className="mt-3 font-medium text-black dark:text-white">{s.title}</p>
-              <p className="mt-1 text-sm text-black/70 dark:text-white/70">{s.body}</p>
+              <p className="mt-1 text-base text-black/70 dark:text-white/70">{s.body}</p>
             </li>
           ))}
         </ol>
@@ -182,13 +182,13 @@ export default function SternzeichenLandingPage() {
 
       <CTA
         title="Bereit für den Sternzeichen-Guide?"
-        description="Ein kurzes Formular, dann liegt das PDF bei dir - praktisch und sofort lesbar."
+        description="Ein kurzes Formular, dann kannst du deinen Guide sofort lesen."
         cta={{ label: "Kostenlosen Guide holen", href: "/freebie" }}
       />
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold-ink">
             FAQ
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -204,7 +204,7 @@ export default function SternzeichenLandingPage() {
               <summary className="cursor-pointer list-none font-medium text-black dark:text-white">
                 {faq.question}
               </summary>
-              <p className="mt-2 text-sm leading-6 text-black/70 dark:text-white/70">
+              <p className="mt-2 text-base leading-7 text-black/70 dark:text-white/70">
                 {faq.answer}
               </p>
             </details>
@@ -214,19 +214,19 @@ export default function SternzeichenLandingPage() {
 
       <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-5 sm:p-6 dark:border-white/10">
         <div className="mx-auto flex max-w-3xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm text-black/70 dark:text-white/70">
-            Mehr Astrologie &amp; Tools? Starte direkt mit dem nächsten Schritt.
+          <p className="text-base text-black/70 dark:text-white/70">
+            Du willst mehr über dich wissen? Starte direkt mit dem nächsten Schritt.
           </p>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
               href="/tools"
-              className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
+              className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright"
             >
-              Zu den Tools
+              Zu den Rechnern
             </Link>
             <Link
               href="/"
-              className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 bg-white px-5 text-sm font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
+              className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 bg-white px-5 text-base font-medium text-black hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:text-white dark:hover:bg-white/10"
             >
               Zur Hauptseite
             </Link>

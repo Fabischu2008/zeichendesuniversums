@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { decodeCompatibilityAccessToken } from "@/lib/compatibility-access-token";
+import { tokenFromOwnLink } from "@/lib/own-access-link";
+import { verifyProfileAccessToken } from "@/lib/profile-access-token";
 import {
   isValidProfileEmail,
   sendCompatibilityAccessEmail,
@@ -29,19 +32,24 @@ export async function POST(req: Request) {
       { status: 400 },
     );
   }
-  if (!compatibilityUrl || !compatibilityUrl.startsWith("http")) {
+  const isOwnProfileLink = (link: string) => {
+    const token = tokenFromOwnLink(link, req.url);
+    return token !== null && verifyProfileAccessToken(token);
+  };
+  const pairToken = tokenFromOwnLink(compatibilityUrl, req.url);
+  if (!pairToken || !decodeCompatibilityAccessToken(pairToken).ok) {
     return NextResponse.json(
       { ok: false, message: "Ungültiger Paaranalyse-Link." },
       { status: 400 },
     );
   }
-  if (!profileUrlA || !profileUrlA.startsWith("http")) {
+  if (!isOwnProfileLink(profileUrlA)) {
     return NextResponse.json(
       { ok: false, message: "Ungültiger Profil-Link A." },
       { status: 400 },
     );
   }
-  if (!profileUrlB || !profileUrlB.startsWith("http")) {
+  if (!isOwnProfileLink(profileUrlB)) {
     return NextResponse.json(
       { ok: false, message: "Ungültiger Profil-Link B." },
       { status: 400 },

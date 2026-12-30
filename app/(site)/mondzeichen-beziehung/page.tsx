@@ -105,7 +105,7 @@ export default function MondzeichenBeziehungPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Was sich dadurch konkret verändert</h2>
-        <ul className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>• Du erkennst früh, wann Nähe in Druck kippt - bevor es eskaliert.</li>
           <li>• Du kommunizierst Bedürfnisse klar statt Vorwürfe zu wiederholen.</li>
           <li>• Du triffst bessere Beziehungsentscheidungen mit emotionaler Klarheit.</li>
@@ -113,13 +113,13 @@ export default function MondzeichenBeziehungPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/tools/birth-chart"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright"
           >
             Mondzeichen jetzt berechnen
           </Link>
           <Link
             href="/astrologie-beziehungstipps"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-base font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
           >
             7 Beziehungstipps lesen
           </Link>
@@ -143,14 +143,14 @@ export default function MondzeichenBeziehungPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Warum zwei Menschen denselben Streit unterschiedlich erleben
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Der häufigste Fall in Beziehungen ist ein Luft-Mond mit einem Wasser-Mond.
           Die eine Person will im Konflikt reden, um sich zu beruhigen. Die andere
           braucht erst Beruhigung, um reden zu können. Beide verhalten sich völlig
           nachvollziehbar und beide erleben das Verhalten der anderen als Angriff:
           Das eine wirkt bedrängend, das andere wirkt wie Mauern.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Genau deshalb bringt es wenig, in solchen Momenten über den Inhalt zu
           streiten. Der Inhalt ist meist austauschbar – das Muster nicht. Wenn beide
           ihr Mondzeichen kennen, lässt sich die Reihenfolge vorher verabreden:
@@ -163,14 +163,14 @@ export default function MondzeichenBeziehungPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Was das Mondzeichen nicht leistet
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Der Mond erklärt emotionale Bedürfnisse, aber nicht Anziehung und nicht
           Alltagstauglichkeit. Für Anziehung sind Venus und Mars zuständig, für
           Verbindlichkeit eher Saturn-Kontakte, für Reibung im Gespräch die
           Merkur-Positionen. Zwei passende Mondzeichen sind also keine Garantie –
           sie machen nur den Teil leichter, an dem die meisten Paare scheitern.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Und: Ein Mondzeichen ist eine Beschreibung, keine Entschuldigung. „Ich
           habe einen Skorpion-Mond“ erklärt eine Reaktion, rechtfertigt sie aber
           nicht. Der Nutzen liegt darin, das Muster früher zu erkennen – nicht

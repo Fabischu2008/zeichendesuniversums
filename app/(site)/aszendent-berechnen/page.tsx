@@ -57,7 +57,7 @@ export default function AszendentBerechnenPage() {
 
       <PageIntro
         eyebrow="Astrologie Grundlagen"
-        title="Aszendent berechnen: Bedeutung und kostenloses Tool"
+        title="Aszendent berechnen: Bedeutung und kostenloser Rechner"
         image={{ src: "/images/landing/lp-aszendent-berechnen-v2.jpg", alt: "Astrologischer Hintergrund" }}
       >
         <p>
@@ -70,7 +70,7 @@ export default function AszendentBerechnenPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum es sich jetzt lohnt</h2>
-        <ol className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ol className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>1. Du erkennst, wie du unbewusst auf Chancen und Konflikte reagierst.</li>
           <li>2. Du verstehst, warum manche Gespräche sofort kippen und andere tragen.</li>
           <li>3. Du kannst dein Verhalten bewusst steuern statt nur zu reagieren.</li>
@@ -78,15 +78,15 @@ export default function AszendentBerechnenPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/tools/birth-chart"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright"
           >
             Jetzt Aszendent berechnen
           </Link>
           <Link
             href="/tools"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-base font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
           >
-            Alle Tools ansehen
+            Alle Rechner ansehen
           </Link>
         </div>
       </section>
@@ -95,13 +95,13 @@ export default function AszendentBerechnenPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Und was bringt dir 2027?
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75">
+        <p className="mt-3 text-base leading-7 text-black/75">
           Dein Sternzeichen hat ein Wort für das neue Jahr. Lies kostenlos,
           welches es ist und welche Tage für dich zählen.
         </p>
         <Link
           href="/2027"
-          className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
+          className="mt-4 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright"
         >
           Mein Wort für 2027 ansehen
         </Link>
@@ -111,7 +111,7 @@ export default function AszendentBerechnenPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Warum die Geburtszeit beim Aszendenten so viel ausmacht
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Die Erde dreht sich in 24 Stunden einmal um sich selbst. Dadurch zieht der
           komplette Tierkreis an jedem Tag einmal am östlichen Horizont vorbei –
           im Schnitt wechselt der Aszendent also etwa alle zwei Stunden das Zeichen.
@@ -119,7 +119,7 @@ export default function AszendentBerechnenPage() {
           Uhrzeit nicht bestimmbar ist: Dasselbe Geburtsdatum liefert je nach
           Uhrzeit zwölf verschiedene Ergebnisse.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           „Etwa alle zwei Stunden“ ist dabei nur ein Mittelwert. Je weiter du vom
           Äquator entfernt geboren bist, desto ungleichmäßiger werden die
           Zeitspannen: Manche Zeichen steigen in unter einer Stunde auf, andere
@@ -132,7 +132,7 @@ export default function AszendentBerechnenPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Wie genau muss deine Uhrzeit sein?
         </h2>
-        <ul className="mt-4 space-y-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-3 text-base leading-7 text-black/75 dark:text-white/75">
           <li>
             <span className="font-medium text-black dark:text-white">
               Abweichung bis etwa 15 Minuten:
@@ -156,7 +156,7 @@ export default function AszendentBerechnenPage() {
             du dann gar nicht erst als Ergebnis behandeln.
           </li>
         </ul>
-        <p className="mt-4 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-4 text-base leading-7 text-black/75 dark:text-white/75">
           Die zuverlässigste Quelle ist deine Geburtsurkunde oder die Geburtsklinik.
           Erinnerungen von Familienmitgliedern sind erfahrungsgemäß auf eine halbe
           Stunde genau – für das Zeichen reicht das meist, für die Häuser nicht

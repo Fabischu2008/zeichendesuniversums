@@ -108,7 +108,7 @@ export function LoveTest() {
                 </span>
                 <span>
                   <span className="block text-[15px] font-semibold">{s}</span>
-                  <span className="block text-xs text-black/60">{SIGN_WINDOW[s]}</span>
+                  <span className="block text-sm text-black/60">{SIGN_WINDOW[s]}</span>
                 </span>
               </button>
             ))}
@@ -130,7 +130,7 @@ export function LoveTest() {
   return (
     <div ref={topRef} tabIndex={-1} className="scroll-mt-28 space-y-6 outline-none sm:space-y-8">
       <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
           Dein Liebesmuster
         </p>
         <h2 className="mt-2 text-4xl font-semibold tracking-tight">{pattern.name}</h2>

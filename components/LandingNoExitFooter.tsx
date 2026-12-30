@@ -17,7 +17,7 @@ export function LandingNoExitFooter() {
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-lilac">
+            <p className="text-sm font-semibold uppercase tracking-wider text-lilac">
               Bereit?
             </p>
             <p className="mt-1 text-sm text-lilac">
@@ -34,7 +34,7 @@ export function LandingNoExitFooter() {
         </div>
 
         <div className="mt-8 grid gap-6 border-t border-white/10 pt-6 sm:grid-cols-2">
-          <div className="space-y-1 text-xs text-lilac">
+          <div className="space-y-1 text-sm text-lilac">
             <p className="font-medium text-lilac">
               {SITE_NAME}
             </p>
@@ -55,7 +55,7 @@ export function LandingNoExitFooter() {
 
           <nav
             aria-label="Rechtliches"
-            className="flex flex-wrap items-start gap-x-4 gap-y-2 text-xs text-lilac sm:justify-end"
+            className="flex flex-wrap items-start gap-x-4 gap-y-2 text-sm text-lilac sm:justify-end"
           >
             {LEGAL_LINKS.map((link) => (
               <Link
@@ -69,7 +69,7 @@ export function LandingNoExitFooter() {
           </nav>
         </div>
 
-        <p className="mt-6 text-xs text-lilac">
+        <p className="mt-6 text-sm text-lilac">
           © {year} {SITE_NAME}. Alle Rechte vorbehalten.
         </p>
       </div>

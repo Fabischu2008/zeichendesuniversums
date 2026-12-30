@@ -126,7 +126,7 @@ export function BirthChartVollreportUpsell({
     >
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20" />
       <div className="relative">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold-ink dark:text-violet-200">
           Schritt 3 · Vollreport freischalten
         </p>
         <h2
@@ -146,7 +146,7 @@ export function BirthChartVollreportUpsell({
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:gap-10">
           <div className="rounded-2xl border border-black/8 bg-white/90 p-5 dark:border-white/10 dark:bg-black/20">
-            <p className="text-xs font-semibold uppercase tracking-wider text-black/65 dark:text-white/45">
+            <p className="text-sm font-semibold uppercase tracking-wider text-black/65 dark:text-white/45">
               Im kostenlosen Tool
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-black/75 dark:text-white/75">
@@ -165,7 +165,7 @@ export function BirthChartVollreportUpsell({
             </ul>
           </div>
           <div className="rounded-2xl border border-gold-ink/20 bg-gold/10 p-5 dark:border-violet-400/25 dark:bg-violet-500/10">
-            <p className="text-xs font-semibold uppercase tracking-wider text-violet-900 dark:text-violet-100">
+            <p className="text-sm font-semibold uppercase tracking-wider text-violet-900 dark:text-violet-100">
               {title}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-black/85 dark:text-white/85">
@@ -199,7 +199,7 @@ export function BirthChartVollreportUpsell({
           <p className="mt-2 text-sm text-red-600 dark:text-red-400">{checkoutError}</p>
         ) : null}
 
-        <div className="mt-4 grid gap-2 rounded-2xl border border-black/8 bg-white/70 p-3 text-xs sm:grid-cols-4 dark:border-white/10 dark:bg-black/20">
+        <div className="mt-4 grid gap-2 rounded-2xl border border-black/8 bg-white/70 p-3 text-sm sm:grid-cols-4 dark:border-white/10 dark:bg-black/20">
           {trustBullets.map((item) => (
             <div key={item.label} className="flex items-center gap-2">
               <span aria-hidden className="text-base">{item.icon}</span>
@@ -211,7 +211,7 @@ export function BirthChartVollreportUpsell({
           ))}
         </div>
 
-        <p className="mt-4 text-xs leading-relaxed text-black/65 dark:text-white/55">
+        <p className="mt-4 text-sm leading-relaxed text-black/65 dark:text-white/55">
           <strong className="font-medium">Sicher zahlen:</strong> Wir nutzen
           Stripe für die Zahlungs­abwicklung — deine Karten- oder
           Kontodaten sehen wir nie. Deine Geburtsdaten werden ausschließlich

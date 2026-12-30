@@ -215,7 +215,7 @@ export default function DatenschutzPage() {
         <a href="https://www.datenschutz.rlp.de/">www.datenschutz.rlp.de</a>.
       </p>
 
-      <p className="text-xs text-black/65 dark:text-white/50">
+      <p className="text-sm text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME}
       </p>
     </LegalPageShell>

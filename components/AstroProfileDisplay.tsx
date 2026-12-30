@@ -416,7 +416,7 @@ export function AstroProfileDisplay({
       <section
         className={`rounded-3xl border border-gold-ink/20 bg-gold/10 ${pad} dark:border-violet-400/30 `}
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
+        <p className="text-sm font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
           Astro-Archetyp
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -441,7 +441,7 @@ export function AstroProfileDisplay({
             </span>
           </div>
         ) : null}
-        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
+        <p className="mt-4 text-sm text-black/65 dark:text-white/50">
           {profile.meta.model}
         </p>
       </section>
@@ -495,7 +495,7 @@ export function AstroProfileDisplay({
           </p>
           <div className="mt-5 overflow-x-auto rounded-2xl border border-violet-500/20 bg-violet-500/[0.06] dark:border-violet-400/20 dark:bg-violet-500/10">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-black/[0.03] text-xs uppercase tracking-wide text-black/60 dark:bg-white/[0.06] dark:text-white/60">
+              <thead className="bg-black/[0.03] text-sm uppercase tracking-wide text-black/60 dark:bg-white/[0.06] dark:text-white/60">
                 <tr>
                   <th className="px-3 py-2 font-semibold">Objekt</th>
                   <th className="px-3 py-2 font-semibold">Grad</th>
@@ -511,7 +511,7 @@ export function AstroProfileDisplay({
                   >
                     <td className="px-3 py-2">
                       <span className="inline-flex items-center gap-2">
-                        <span className="text-xs font-semibold">{row.glyph}</span>
+                        <span className="text-sm font-semibold">{row.glyph}</span>
                         <span>{row.name}</span>
                       </span>
                     </td>
@@ -601,16 +601,16 @@ export function AstroProfileDisplay({
                         <ZodiacSignIcon sign={row.sign} sizeClassName="h-9 w-9" />
                         <div className="min-w-0">
                           <p className="font-medium leading-tight">{row.name}</p>
-                          <p className="text-xs text-black/60 dark:text-white/60">
+                          <p className="text-sm text-black/60 dark:text-white/60">
                             {row.sign} · {row.dms}
                           </p>
                         </div>
                       </div>
-                      <p className="mt-2 text-xs text-black/65 dark:text-white/65">
+                      <p className="mt-2 text-sm text-black/65 dark:text-white/65">
                         Haus {row.house}
                       </p>
                       {note ? (
-                        <p className="mt-2 text-xs text-black/65 dark:text-white/55">
+                        <p className="mt-2 text-sm text-black/65 dark:text-white/55">
                           {note}
                         </p>
                       ) : null}
@@ -630,7 +630,7 @@ export function AstroProfileDisplay({
         <div className="mt-4 space-y-3">
           {profile.elementBalance.map((e) => (
             <div key={e.element}>
-              <div className="flex items-center justify-between text-xs text-black/70 dark:text-white/70">
+              <div className="flex items-center justify-between text-sm text-black/70 dark:text-white/70">
                 <span className="font-medium">{e.element}</span>
                 <span>
                   {e.percentage}% · {e.count}/{profile.planets.length}
@@ -686,11 +686,11 @@ export function AstroProfileDisplay({
               key={h.house}
               className="rounded-2xl border border-gold-ink/20 bg-gold/[0.07] p-4 text-sm dark:border-white/15 dark:bg-white/5"
             >
-              <p className="text-xs text-black/60 dark:text-white/60">
+              <p className="text-sm text-black/60 dark:text-white/60">
                 Haus {h.house}
               </p>
               <p className="mt-1 font-medium">{h.theme}</p>
-              <p className="mt-1 text-xs text-black/60 dark:text-white/60">
+              <p className="mt-1 text-sm text-black/60 dark:text-white/60">
                 {h.count} Planet{h.count === 1 ? "" : "en"}
               </p>
             </div>

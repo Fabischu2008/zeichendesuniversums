@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EmailForm } from "@/components/EmailForm";
+import { GiftBadge } from "@/components/GiftBadge";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { SignPicker2027 } from "@/components/SignPicker2027";
@@ -12,9 +13,10 @@ import {
   SOCIAL_PREVIEW_IMAGE,
   SOCIAL_PREVIEW_IMAGE_SIZE,
 } from "@/lib/brand";
+import { coupleGiftLabel } from "@/lib/poster/gift";
 import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, signBookBySign } from "@/lib/sign-books";
 import { absoluteUrl, BOOK_LANDING_PATH } from "@/lib/site";
-import { btnPrimary, nightCard, sectionCard } from "@/lib/ui";
+import { btnOnNight, btnPrimary, nightCard, sectionCard } from "@/lib/ui";
 
 function eur(amount: number) {
   return new Intl.NumberFormat("de-DE", {
@@ -24,6 +26,9 @@ function eur(amount: number) {
     maximumFractionDigits: 2,
   }).format(amount);
 }
+
+/** Täglich neu bauen, damit der Valentinstags-Hinweis von selbst verschwindet. */
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Was bringt 2027 deinem Sternzeichen?",
@@ -172,6 +177,40 @@ export default function HomePage() {
             <Link href={BOOK_LANDING_PATH} className={`${btnPrimary} mt-5 w-full sm:w-auto`}>
               Mein Buch finden · {eur(PRICE_SIGN_BOOK)}
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={nightCard}>
+        <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12">
+          <Image
+            src="/images/paarposter-wand.jpg"
+            alt="Paarposter mit Foto und zwei Geburtshimmeln an einer Wohnzimmerwand"
+            width={900}
+            height={1000}
+            sizes="(max-width: 768px) 90vw, 400px"
+            className="mx-auto w-full max-w-sm rounded-2xl"
+          />
+          <div>
+            <GiftBadge>{coupleGiftLabel()}</GiftBadge>
+            <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+              Ihr zwei, mitten im Sternenhimmel
+            </h2>
+            <p className="mt-3 text-base leading-7 text-white/85">
+              Euer Foto und die beiden Himmel, unter denen ihr geboren wurdet, auf einem Poster. Oder nur dein
+              eigener Himmel, mit deinem Namen.
+            </p>
+            <p className="mt-3 text-base font-semibold leading-7 text-gold">
+              Zum Herunterladen und Selbstausdrucken (kein Versand per Post)
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link href="/poster/paar" className={btnPrimary}>
+                Paarposter gestalten
+              </Link>
+              <Link href="/poster" className={btnOnNight}>
+                Nur mein Himmel
+              </Link>
+            </div>
           </div>
         </div>
       </section>
