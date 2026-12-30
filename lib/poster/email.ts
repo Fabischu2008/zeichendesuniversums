@@ -4,6 +4,7 @@ import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
 import { PHOTO_KEEP_DAYS } from "@/lib/poster/product";
 import { posterDownloadUrl, renderPosterForOrder, type PosterOrder } from "@/lib/poster/order";
+import { DELIVERY_TIME, posterProductName } from "@/lib/poster/versions";
 import { getSiteUrl } from "@/lib/site";
 
 const SERIF = "'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
@@ -59,6 +60,44 @@ ${p(print)}${p("Im Anhang liegt es zusätzlich.")}${photoNote ? p(photoNote) : "
     return result.error ? { ok: false, message: result.error.message } : { ok: true };
   } catch (e) {
     console.error("[poster/email]", e);
+    return { ok: false, message: e instanceof Error ? e.message : "Versand fehlgeschlagen." };
+  }
+}
+
+const escapeHtml = (t: string) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+/** Bestätigung für ein gedrucktes Poster, das per Post kommt. */
+export async function sendPrintedPosterEmail(params: {
+  to: string;
+  order: PosterOrder;
+}): Promise<{ ok: true } | { ok: false; message: string }> {
+  const { to, order } = params;
+  const apiKey = getResendApiKeyForProfileMail();
+  if (!apiKey) return { ok: false, message: "E-Mail-Versand ist nicht konfiguriert (RESEND_API_KEY)." };
+  const site = getSiteUrl().replace(/\/+$/, "");
+  const s = order.shipping;
+  const address = s ? [s.name, s.line1, s.line2, `${s.postalCode} ${s.city}`].filter(Boolean) : [];
+  const product = `${posterProductName(order.kind, order.version, order.frame)}, 30 x 40 cm`;
+  const heading = order.kind === "paar" ? "Euer Poster wird jetzt gedruckt" : "Dein Poster wird jetzt gedruckt";
+  const intro = "Danke für deine Bestellung. Dein Poster wird eigens für dich angefertigt.";
+  const time = `Lieferzeit: ${DELIVERY_TIME}.`;
+  const help = "Stimmt etwas an der Adresse nicht? Dann antworte bitte sofort auf diese E-Mail.";
+  const text = [`${heading}.`, "", intro, "", product, time, "", "Lieferadresse:", ...address, "", help, "", `${SITE_NAME} · ${site}/impressum`].join("\n");
+  const p = (t: string) => `<p style="margin:0 0 18px 0;font-family:${SANS};font-size:16px;line-height:1.6;color:#c9bedf;">${t}</p>`;
+  const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/></head>
+<body style="margin:0;background:#140b26;"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#140b26"><tr><td align="center">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;">
+<tr><td><img src="${site}/images/email/kopf.jpg" width="600" alt="${SITE_NAME}" style="display:block;width:100%;height:auto;border:0;"/></td></tr>
+<tr><td align="center" style="padding:4px 28px 40px 28px;">
+<h1 style="margin:0 0 14px 0;font-family:${SERIF};font-size:32px;line-height:1.2;color:#ffffff;">${heading}</h1>
+${p(intro)}${p(`<strong style="color:#f2c14e;">${escapeHtml(product)}</strong><br/>${time}`)}${p(`Lieferadresse:<br/>${address.map(escapeHtml).join("<br/>")}`)}${p(help)}
+<p style="margin:0;font-family:${SANS};font-size:13px;"><a href="${site}/widerruf" style="color:#a99bc4;">Widerruf</a> · <a href="${site}/impressum" style="color:#a99bc4;">Impressum</a></p>
+</td></tr></table></td></tr></table></body></html>`;
+  try {
+    const result = await new Resend(apiKey).emails.send({ from: getResendFromForProfileMail(), to: [to], subject: `${heading} ✨`, text, html });
+    return result.error ? { ok: false, message: result.error.message } : { ok: true };
+  } catch (e) {
+    console.error("[poster/email] Druck", e);
     return { ok: false, message: e instanceof Error ? e.message : "Versand fehlgeschlagen." };
   }
 }

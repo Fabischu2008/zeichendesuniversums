@@ -4,6 +4,7 @@ import { PageIntro } from "@/components/PageIntro";
 import { coupleGiftLabel } from "@/lib/poster/gift";
 import { photoStorageReady } from "@/lib/poster/photo";
 import { posterSaleOpen } from "@/lib/poster/product";
+import { posterPrintOpen } from "@/lib/poster/versions";
 
 export const metadata: Metadata = {
   title: "Paarposter mit Foto: Geschenk für Paare und zum Valentinstag",
@@ -20,9 +21,13 @@ export default function CouplePosterPage() {
         eyebrow={coupleGiftLabel()}
         title="Ihr zwei, mitten im Sternenhimmel"
       >
-        <p>Euer Foto, eure Namen und die beiden Himmel, unter denen ihr geboren wurdet. Lade euer Poster herunter und druck es aus.</p>
+        <p>Euer Foto, eure Namen und die beiden Himmel, unter denen ihr geboren wurdet.{" "}
+          {posterPrintOpen()
+            ? "Als fertiges Poster zu euch nach Hause oder sofort als Datei."
+            : "Lade euer Poster herunter und druck es aus."}
+        </p>
       </PageIntro>
-      <CouplePosterStudio saleOpen={posterSaleOpen()} photoReady={photoStorageReady()} />
+      <CouplePosterStudio saleOpen={posterSaleOpen()} printOpen={posterPrintOpen()} photoReady={photoStorageReady()} />
     </div>
   );
 }

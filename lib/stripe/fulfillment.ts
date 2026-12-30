@@ -10,8 +10,9 @@ import {
   sendCompatibilityAccessEmail,
   sendProfileAccessEmail,
 } from "@/lib/email-profile-access";
-import { sendPosterEmail } from "@/lib/poster/email";
-import { getPaidPosterOrder } from "@/lib/poster/order";
+import { sendPosterEmail, sendPrintedPosterEmail } from "@/lib/poster/email";
+import { createGelatoOrder } from "@/lib/poster/gelato";
+import { getPaidPosterOrder, type PosterOrder } from "@/lib/poster/order";
 import { createProfileAccessToken } from "@/lib/profile-access-token";
 import { buildProfileAccessWithUnlockUrl } from "@/lib/profile-unlock-url";
 import { getSiteUrl } from "@/lib/site";
@@ -23,6 +24,9 @@ import {
 
 /** Metadaten-Flag am PaymentIntent – unser dauerhafter „schon versendet“-Marker. */
 const SENT_FLAG = "zd_access_mail_sent_at";
+
+/** Bestellnummer der Druckerei. */
+const PRINT_FLAG = "zd_gelato_order";
 
 function getStripe(): Stripe | null {
   const key = process.env.STRIPE_SECRET_KEY?.trim();
@@ -113,6 +117,28 @@ async function releaseAccessMailClaim(sessionId: string): Promise<void> {
   }
 }
 
+/**
+ * Bestellt den Druck genau einmal. Die Bestellnummer liegt an der Session: Scheitert
+ * danach nur die E-Mail, wiederholt Stripe den Aufruf, aber es wird nicht doppelt gedruckt.
+ */
+async function orderPrintOnce(
+  sessionId: string,
+  order: PosterOrder,
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const stripe = getStripe();
+  if (!stripe) return { ok: false, message: "Stripe nicht konfiguriert." };
+  const session = await stripe.checkout.sessions.retrieve(sessionId);
+  if (session.metadata?.[PRINT_FLAG]) return { ok: true };
+  const created = await createGelatoOrder({ sessionId, order });
+  if (!created.ok) return created;
+  try {
+    await stripe.checkout.sessions.update(sessionId, { metadata: { [PRINT_FLAG]: created.id } });
+  } catch (e) {
+    console.error("[gelato] Bestellnummer nicht gespeichert", sessionId, created.id, e);
+  }
+  return { ok: true };
+}
+
 async function finish(
   sessionId: string,
   sent: { ok: true } | { ok: false; message: string },
@@ -142,6 +168,11 @@ export async function fulfillCheckoutSession(
     const claim = await claimAccessMailSend(sid);
     if (!claim.claimed) {
       return { status: "skipped", reason: claim.reason ?? "Bereits versendet." };
+    }
+    if (poster.version !== "datei") {
+      const printed = await orderPrintOnce(sid, poster);
+      if (!printed.ok) return finish(sid, printed);
+      return finish(sid, await sendPrintedPosterEmail({ to: poster.customerEmail, order: poster }));
     }
     return finish(sid, await sendPosterEmail({ to: poster.customerEmail, sessionId: sid, order: poster }));
   }

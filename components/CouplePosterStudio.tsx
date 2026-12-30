@@ -9,6 +9,7 @@ import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { GiftBadge } from "@/components/GiftBadge";
 import { PhotoCropper } from "@/components/PhotoCropper";
 import { PosterCanvas } from "@/components/PosterPreview";
+import { FramedPreview, PosterVersionChoice } from "@/components/PosterVersionChoice";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
 import { useBackToForm } from "@/hooks/useBackToForm";
 import type { AstroProfileResult } from "@/lib/astro/profile";
@@ -21,17 +22,29 @@ import {
   cleanPosterText,
   PHOTO_KEEP_DAYS,
   POSTER_NAME_MAX,
-  PRICE_COUPLE_POSTER,
   type PosterTextMode,
 } from "@/lib/poster/product";
 import { coupleTextLines, posterSignature } from "@/lib/poster/texts";
+import {
+  DELIVERY_TIME,
+  formatPosterPrice,
+  VERSION_FEATURES,
+  type PosterFrame,
+  type PosterVersion,
+} from "@/lib/poster/versions";
 import { btnPrimary } from "@/lib/ui";
-
-const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_COUPLE_POSTER);
 
 type Profiles = { a: AstroProfileResult; b: AstroProfileResult };
 
-export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean; photoReady: boolean }) {
+export function CouplePosterStudio({
+  saleOpen,
+  photoReady,
+  printOpen,
+}: {
+  saleOpen: boolean;
+  photoReady: boolean;
+  printOpen: boolean;
+}) {
   const [a, setA] = useState<PersonForm>(emptyPerson);
   const [b, setB] = useState<PersonForm>(emptyPerson);
   const [profiles, setProfiles] = useState<Profiles | null>(null);
@@ -41,6 +54,14 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
   const [textMode, setTextMode] = useState<PosterTextMode>("vorschlag");
   const [customText, setCustomText] = useState("");
   const [consent, setConsent] = useState(false);
+  const [version, setVersionState] = useState<PosterVersion>(printOpen ? "druck" : "datei");
+  const [frame, setFrame] = useState<PosterFrame>("schwarz");
+  const printed = version !== "datei";
+  // Datei und Druck brauchen verschiedene Zustimmungen.
+  const setVersion = (v: PosterVersion) => {
+    setVersionState(v);
+    setConsent(false);
+  };
   const [photoConsent, setPhotoConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,6 +148,8 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
           photo,
           photoConsent,
           consent,
+          version,
+          frame,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; message?: string };
@@ -192,18 +215,20 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
           </ChangeInputButton>
         </div>
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <PosterCanvas
-            label={`Vorschau: Paarposter für ${cleanPosterName(a.name)} und ${cleanPosterName(b.name)}`}
-            photo={photo}
-            shapes={buildCoupleShapes({
-              a: { profile: profiles.a, name: cleanPosterName(a.name) },
-              b: { profile: profiles.b, name: cleanPosterName(b.name) },
-              withPhoto,
-              text: coupleTextLines(textMode, cleanPosterText(customText), profiles.a, profiles.b),
-              signature: posterSignature(textMode, true),
-              sinceLine: posterSinceLine(since),
-            })}
-          />
+          <FramedPreview version={version} frame={frame}>
+            <PosterCanvas
+              label={`Vorschau: Paarposter für ${cleanPosterName(a.name)} und ${cleanPosterName(b.name)}`}
+              photo={photo}
+              shapes={buildCoupleShapes({
+                a: { profile: profiles.a, name: cleanPosterName(a.name) },
+                b: { profile: profiles.b, name: cleanPosterName(b.name) },
+                withPhoto,
+                text: coupleTextLines(textMode, cleanPosterText(customText), profiles.a, profiles.b),
+                signature: posterSignature(textMode, true),
+                sinceLine: posterSinceLine(since),
+              })}
+            />
+          </FramedPreview>
           <div className="space-y-7">
             {photoReady ? (
               <div>
@@ -242,22 +267,30 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
             />
             <div>
               <GiftBadge>{coupleGiftLabel()}</GiftBadge>
-              <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
+              {printOpen ? (
+                <div className="mt-5">
+                  <PosterVersionChoice kind="paar" version={version} onVersion={setVersion} frame={frame} onFrame={setFrame} />
+                </div>
+              ) : (
+                <p className="mt-4 font-heading text-4xl font-bold">{formatPosterPrice("paar", "datei")}</p>
+              )}
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
-                {["Mit eurem Foto und euren Namen", "Beide Geburtshimmel auf einem Bild", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen"].map((t) => (
+                {["Mit eurem Foto und euren Namen", "Beide Geburtshimmel auf einem Bild", ...VERSION_FEATURES[version]].map((t) => (
                   <li key={t} className="flex gap-2">
                     <span aria-hidden className="text-gold">✓</span>
                     {t}
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
-                <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
-                <p className="mt-1 text-base leading-7 text-white/90">
-                  Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
-                  dann etwas kleiner.
-                </p>
-              </div>
+              {printed ? null : (
+                <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
+                  <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
+                  <p className="mt-1 text-base leading-7 text-white/90">
+                    Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
+                    dann etwas kleiner.
+                  </p>
+                </div>
+              )}
             </div>
             {saleOpen ? (
               <form
@@ -292,13 +325,18 @@ export function CouplePosterStudio({ saleOpen, photoReady }: { saleOpen: boolean
                     onChange={(e) => setConsent(e.target.checked)}
                     className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
                   />
-                  <span>{DIGITAL_WITHDRAWAL_CONSENT_TEXT}</span>
+                  <span>
+                    {printed
+                      ? "Ich habe Namen, Geburtsdaten und Text geprüft. Mir ist bekannt, dass das Poster eigens für mich angefertigt wird und deshalb kein Widerrufsrecht besteht."
+                      : DIGITAL_WITHDRAWAL_CONSENT_TEXT}
+                  </span>
                 </label>
                 <button type="submit" disabled={loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
                   {loading ? "Einen Moment…" : "Weiter zur Zahlung"}
                 </button>
                 <p className="text-sm leading-6 text-white/70">
-                  Endpreis. Als Kleinunternehmer im Sinne von §&nbsp;19 UStG wird keine Umsatzsteuer ausgewiesen. Es
+                  {printed ? `Endpreis inklusive Versand innerhalb Deutschlands. Lieferzeit ${DELIVERY_TIME}. ` : "Endpreis. "}
+                  Als Kleinunternehmer im Sinne von §&nbsp;19 UStG wird keine Umsatzsteuer ausgewiesen. Es
                   gelten die <Link href="/agb" className="text-gold underline underline-offset-4">AGB</Link>. Mehr zum{" "}
                   <Link href="/widerruf" className="text-gold underline underline-offset-4">Widerruf</Link> und zum{" "}
                   <Link href="/datenschutz" className="text-gold underline underline-offset-4">Datenschutz</Link>.

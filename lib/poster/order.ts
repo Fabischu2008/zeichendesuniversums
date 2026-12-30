@@ -13,6 +13,7 @@ import {
   type PosterTextMode,
 } from "@/lib/poster/product";
 import { coupleTextLines, posterSignature, posterTextLines } from "@/lib/poster/texts";
+import { parsePosterFrame, parsePosterVersion, type PosterFrame, type PosterVersion } from "@/lib/poster/versions";
 import { getSiteUrl } from "@/lib/site";
 import {
   checkoutSessionPaymentOk,
@@ -21,7 +22,17 @@ import {
   retrieveCheckoutSession,
 } from "@/lib/stripe-checkout-session";
 
-type OrderBase = { textMode: PosterTextMode; customText: string; customerEmail: string | null };
+export type PosterShipping = { name: string; line1: string; line2: string; postalCode: string; city: string; country: string };
+
+type OrderBase = {
+  textMode: PosterTextMode;
+  customText: string;
+  customerEmail: string | null;
+  version: PosterVersion;
+  frame: PosterFrame;
+  /** Lieferadresse aus der Bezahlung, nur bei gedruckten Postern. */
+  shipping: PosterShipping | null;
+};
 
 export type PosterOrder = OrderBase &
   (
@@ -45,10 +56,23 @@ export async function getPaidPosterOrder(sessionId: string): Promise<PosterOrder
   const session = await retrieveCheckoutSession(sessionId);
   if (!session || !checkoutSessionPaymentOk(session)) return null;
   const meta = session.metadata ?? {};
+  const to = session.collected_information?.shipping_details;
   const base: OrderBase = {
     // Bestellungen vor dieser Auswahl hatten keinen Text.
     textMode: parsePosterTextMode(meta.poster_text_mode),
     customText: cleanPosterText(meta.poster_text),
+    version: parsePosterVersion(meta.poster_version),
+    frame: parsePosterFrame(meta.poster_frame),
+    shipping: to?.address?.line1
+      ? {
+          name: to.name ?? "",
+          line1: to.address.line1,
+          line2: to.address.line2 ?? "",
+          postalCode: to.address.postal_code ?? "",
+          city: to.address.city ?? "",
+          country: to.address.country ?? "",
+        }
+      : null,
     customerEmail: session.customer_details?.email?.trim() || session.customer_email?.trim() || null,
   };
   if (meta.cms_product_id === PRODUCT_ID_POSTER) {
@@ -86,13 +110,14 @@ function profileOf(birth: ProfileTokenBirthPayload) {
   }).profile;
 }
 
-export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Array> {
+export async function renderPosterForOrder(order: PosterOrder, bleed = false): Promise<Uint8Array> {
   const title = posterTitle(order);
   if (order.kind === "einzel") {
     const { birth } = order;
     const profile = profileOf(birth);
     return buildPosterPdf({
       title,
+      bleed,
       shapes: buildPosterShapes({
         profile,
         name: order.name,
@@ -108,6 +133,7 @@ export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Arr
   const b = profileOf(order.birthB);
   return buildPosterPdf({
     title,
+    bleed,
     photo: photo ?? undefined,
     shapes: buildCoupleShapes({
       a: { profile: a, name: order.nameA },
@@ -121,7 +147,7 @@ export async function renderPosterForOrder(order: PosterOrder): Promise<Uint8Arr
 }
 
 /** Signierter Link; beim Öffnen wird die Zahlung noch einmal bei Stripe geprüft. */
-export function posterDownloadUrl(sessionId: string): string | null {
+export function posterDownloadUrl(sessionId: string, forPrint = false): string | null {
   const token = createBookAccessToken(sessionId);
-  return token ? `${getSiteUrl().replace(/\/+$/, "")}/api/poster/download?t=${encodeURIComponent(token)}` : null;
+  return token ? `${getSiteUrl().replace(/\/+$/, "")}/api/poster/download?t=${encodeURIComponent(token)}${forPrint ? "&druck=1" : ""}` : null;
 }

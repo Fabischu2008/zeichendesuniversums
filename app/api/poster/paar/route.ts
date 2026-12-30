@@ -4,12 +4,11 @@ import { decodePosterPhoto, photoStorageReady, savePosterPhoto } from "@/lib/pos
 import {
   cleanPosterName,
   cleanPosterText,
-  COUPLE_POSTER_NAME,
   parsePosterTextMode,
   posterSaleOpen,
-  PRICE_COUPLE_POSTER,
   PRODUCT_ID_COUPLE_POSTER,
 } from "@/lib/poster/product";
+import { parsePosterFrame, parsePosterVersion, posterPrintOpen } from "@/lib/poster/versions";
 import { stripeMetadataAstroJson } from "@/lib/stripe/create-checkout-session";
 
 export const runtime = "nodejs";
@@ -31,6 +30,8 @@ function tooManyUploads(ip: string): boolean {
 export async function POST(req: Request) {
   if (!posterSaleOpen()) return bad("Das Paarposter gibt es bald.", 403);
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const version = parsePosterVersion(body?.version);
+  if (version !== "datei" && !posterPrintOpen()) return bad("Gedruckte Poster gibt es bald.", 403);
   if (body?.consent !== true) return bad("Bitte setze zuerst das Häkchen.");
   const a = readAstro(body.a);
   const b = readAstro(body.b);
@@ -62,8 +63,9 @@ export async function POST(req: Request) {
 
   const url = await startPosterCheckout({
     productId: PRODUCT_ID_COUPLE_POSTER,
-    name: COUPLE_POSTER_NAME,
-    price: PRICE_COUPLE_POSTER,
+    kind: "paar",
+    version,
+    frame: parsePosterFrame(body.frame),
     cancelPath: "/poster/paar",
     metadata: {
       zd_astro_a: stripeMetadataAstroJson(a),

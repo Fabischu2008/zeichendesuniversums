@@ -5,6 +5,7 @@ import { StripeProfileEmailOnce } from "@/components/StripeProfileEmailOnce";
 import { LEGAL_PROVIDER } from "@/lib/legal";
 import { getPaidPosterOrder, posterDownloadUrl, posterTitle } from "@/lib/poster/order";
 import { PHOTO_KEEP_DAYS, PRODUCT_ID_COUPLE_POSTER, PRODUCT_ID_POSTER } from "@/lib/poster/product";
+import { DELIVERY_TIME, posterProductName } from "@/lib/poster/versions";
 import { asyncPaymentPendingForProduct } from "@/lib/stripe-checkout-session";
 import { btnPrimary, nightCard } from "@/lib/ui";
 
@@ -30,7 +31,33 @@ export default async function PosterReadyPage({
   return (
     <div className="mx-auto w-full max-w-xl">
       <section className={nightCard}>
-        {order && url ? (
+        {order && order.version !== "datei" ? (
+          <>
+            <h1 className="text-balance text-3xl font-semibold tracking-tight">Danke! Dein Poster wird jetzt gedruckt</h1>
+            <p className="mt-3 text-base leading-7 text-white/85">
+              {posterProductName(order.kind, order.version, order.frame)}, 30 × 40 cm. Lieferzeit: {DELIVERY_TIME}.
+            </p>
+            {order.shipping ? (
+              <p className="mt-4 text-base leading-7 text-white/85">
+                Es kommt zu:
+                <br />
+                <strong>{order.shipping.name}</strong>
+                <br />
+                {[order.shipping.line1, order.shipping.line2].filter(Boolean).join(", ")}
+                <br />
+                {order.shipping.postalCode} {order.shipping.city}
+              </p>
+            ) : null}
+            {order.customerEmail ? (
+              <>
+                <StripeProfileEmailOnce sessionId={sessionId} />
+                <p className="mt-4 text-base leading-7 text-white/85">
+                  Die Bestätigung schicken wir an <strong className="break-all">{order.customerEmail}</strong>.
+                </p>
+              </>
+            ) : null}
+          </>
+        ) : order && url ? (
           <>
             <h1 className="text-balance text-3xl font-semibold tracking-tight">
               {`${posterTitle(order)} ist fertig`}

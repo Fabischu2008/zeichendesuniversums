@@ -5,7 +5,8 @@ import { getPaidPosterOrder, PosterPhotoGoneError, renderPosterForOrder } from "
 export const runtime = "nodejs";
 
 export async function GET(req: Request) {
-  const verified = verifyBookAccessToken(new URL(req.url).searchParams.get("t") ?? "");
+  const query = new URL(req.url).searchParams;
+  const verified = verifyBookAccessToken(query.get("t") ?? "");
   if (!verified.ok) {
     return NextResponse.json({ error: "Link ungültig oder abgelaufen." }, { status: 404 });
   }
@@ -13,7 +14,7 @@ export async function GET(req: Request) {
   if (!order) return NextResponse.json({ error: "Kauf nicht bestätigt." }, { status: 403 });
   let pdf: Uint8Array;
   try {
-    pdf = await renderPosterForOrder(order);
+    pdf = await renderPosterForOrder(order, query.get("druck") === "1");
   } catch (e) {
     if (!(e instanceof PosterPhotoGoneError)) throw e;
     return new NextResponse(

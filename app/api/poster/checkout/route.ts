@@ -4,11 +4,10 @@ import {
   cleanPosterName,
   cleanPosterText,
   parsePosterTextMode,
-  POSTER_NAME,
   posterSaleOpen,
-  PRICE_POSTER,
   PRODUCT_ID_POSTER,
 } from "@/lib/poster/product";
+import { parsePosterFrame, parsePosterVersion, posterPrintOpen } from "@/lib/poster/versions";
 import { stripeMetadataAstroJson } from "@/lib/stripe/create-checkout-session";
 
 export const runtime = "nodejs";
@@ -20,6 +19,8 @@ function bad(message: string, status = 400) {
 export async function POST(req: Request) {
   if (!posterSaleOpen()) return bad("Das Poster gibt es bald.", 403);
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
+  const version = parsePosterVersion(body?.version);
+  if (version !== "datei" && !posterPrintOpen()) return bad("Gedruckte Poster gibt es bald.", 403);
   if (body?.consent !== true) return bad("Bitte setze zuerst das Häkchen.");
   const astro = readAstro(body.astro);
   if (!astro) return bad("Bitte prüf noch einmal die Geburtsdaten.");
@@ -29,8 +30,9 @@ export async function POST(req: Request) {
 
   const url = await startPosterCheckout({
     productId: PRODUCT_ID_POSTER,
-    name: POSTER_NAME,
-    price: PRICE_POSTER,
+    kind: "einzel",
+    version,
+    frame: parsePosterFrame(body.frame),
     cancelPath: "/poster",
     metadata: {
       zd_astro: stripeMetadataAstroJson(astro),

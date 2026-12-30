@@ -20,6 +20,8 @@ import glyphData from "@/lib/poster/pagella-glyphs.json";
 const PAGE_W = (30 / 2.54) * 72;
 const K = PAGE_W / POSTER_W;
 const PAGE_H = POSTER_H * K;
+/** Druckereien schneiden rundum 4 mm ab; der Himmel muss so weit überstehen. */
+const BLEED = (0.4 / 2.54) * 72;
 
 const GLYPHS = glyphData as unknown as Record<"regular" | "bold", Record<string, [number, string]>>;
 
@@ -51,19 +53,29 @@ export async function buildPosterPdf(params: {
   title: string;
   shapes: PosterShape[];
   photo?: Uint8Array;
+  /** Für die Druckerei: Himmel rundum 4 mm größer. */
+  bleed?: boolean;
 }): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
   pdf.setTitle(params.title);
   pdf.setAuthor("Zeichen des Universums");
   pdf.setLanguage("de-DE");
-  const page = pdf.addPage([PAGE_W, PAGE_H]);
+  const edge = params.bleed ? BLEED : 0;
+  const page = pdf.addPage([PAGE_W + 2 * edge, PAGE_H + 2 * edge]);
   const sky = await pdf.embedJpg(await readFile(path.join(process.cwd(), "private/poster/himmel.jpg")));
-  page.drawImage(sky, { x: 0, y: 0, width: PAGE_W, height: PAGE_H });
+  // Gleichmäßig vergrößert, damit der Himmel beide Seiten füllt und sich nicht verzerrt.
+  const zoom = 1 + (2 * edge) / PAGE_W;
+  page.drawImage(sky, {
+    x: 0,
+    y: (PAGE_H + 2 * edge - PAGE_H * zoom) / 2,
+    width: PAGE_W * zoom,
+    height: PAGE_H * zoom,
+  });
 
   const photo = params.photo ? await pdf.embedJpg(params.photo) : null;
 
-  const X = (x: number) => x * K;
-  const Y = (y: number) => PAGE_H - y * K;
+  const X = (x: number) => edge + x * K;
+  const Y = (y: number) => edge + PAGE_H - y * K;
 
   for (const s of params.shapes) {
     switch (s.kind) {

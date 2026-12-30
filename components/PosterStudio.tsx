@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { BirthDataForm, nightField, nightLabel, StarBackdrop } from "@/components/BirthDataForm";
+import { FramedPreview, PosterVersionChoice } from "@/components/PosterVersionChoice";
 import { PosterTextChoice } from "@/components/PosterTextChoice";
 import { ChangeInputButton } from "@/components/ChangeInputButton";
 import { GiftBadge } from "@/components/GiftBadge";
@@ -17,13 +18,17 @@ import {
   cleanPosterName,
   cleanPosterText,
   POSTER_NAME_MAX,
-  PRICE_POSTER,
   type PosterTextMode,
 } from "@/lib/poster/product";
 import { posterSignature, posterTextLines } from "@/lib/poster/texts";
+import {
+  DELIVERY_TIME,
+  formatPosterPrice,
+  VERSION_FEATURES,
+  type PosterFrame,
+  type PosterVersion,
+} from "@/lib/poster/versions";
 import { btnPrimary } from "@/lib/ui";
-
-const price = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(PRICE_POSTER);
 
 type Birth = { birthdate: string; birthtime: string; place: StoredPlace };
 type Draft = { birth: Birth; name: string; textMode: PosterTextMode; customText: string };
@@ -49,7 +54,7 @@ function writeDraft(draft: Draft | null) {
   }
 }
 
-export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
+export function PosterStudio({ saleOpen, printOpen }: { saleOpen: boolean; printOpen: boolean }) {
   const [birthdate, setBirthdate] = useState("");
   const [birthtime, setBirthtime] = useState("");
   const [query, setQuery] = useState("");
@@ -62,6 +67,14 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
   const [textMode, setTextMode] = useState<PosterTextMode>("vorschlag");
   const [customText, setCustomText] = useState("");
   const [consent, setConsent] = useState(false);
+  const [version, setVersionState] = useState<PosterVersion>(printOpen ? "druck" : "datei");
+  const [frame, setFrame] = useState<PosterFrame>("schwarz");
+  const printed = version !== "datei";
+  // Datei und Druck brauchen verschiedene Zustimmungen.
+  const setVersion = (v: PosterVersion) => {
+    setVersionState(v);
+    setConsent(false);
+  };
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement | null>(null);
@@ -133,7 +146,7 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
       const res = await fetch("/api/poster/checkout", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ name, textMode, customText, consent, astro: birth }),
+        body: JSON.stringify({ name, textMode, customText, consent, version, frame, astro: birth }),
       });
       const data = (await res.json().catch(() => ({}))) as { url?: string; message?: string };
       if (!res.ok || !data.url) throw new Error(data.message);
@@ -189,7 +202,9 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
           </ChangeInputButton>
         </div>
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
-          <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} signature={posterSignature(textMode)} />
+          <FramedPreview version={version} frame={frame}>
+            <PosterPreview profile={profile} name={cleanPosterName(name)} birthLine={birthLine} text={posterTextLines(textMode, cleanPosterText(customText), profile)} signature={posterSignature(textMode)} />
+          </FramedPreview>
           <div className="space-y-6">
             <label className="block">
               <span className={nightLabel}>Welcher Name soll auf das Poster?</span>
@@ -205,22 +220,30 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
             <PosterTextChoice mode={textMode} onMode={setTextMode} text={customText} onText={setCustomText} />
             <div>
               <GiftBadge>Ideal als Geschenk</GiftBadge>
-              <p className="mt-4 font-heading text-4xl font-bold">{price}</p>
+              {printOpen ? (
+                <div className="mt-5">
+                  <PosterVersionChoice kind="einzel" version={version} onVersion={setVersion} frame={frame} onFrame={setFrame} />
+                </div>
+              ) : (
+                <p className="mt-4 font-heading text-4xl font-bold">{formatPosterPrice("einzel", "datei")}</p>
+              )}
               <ul className="mt-4 space-y-2 text-base leading-7 text-white/90">
-                {["Mit deinem Namen, allen Planeten und deinem Text", "Sofort zum Herunterladen, dazu per E-Mail", "30 × 40 cm, passt in Standardrahmen", "Beliebig oft ausdrucken"].map((t) => (
+                {["Mit deinem Namen, allen Planeten und deinem Text", ...VERSION_FEATURES[version]].map((t) => (
                   <li key={t} className="flex gap-2">
                     <span aria-hidden className="text-gold">✓</span>
                     {t}
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
-                <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
-                <p className="mt-1 text-base leading-7 text-white/90">
-                  Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
-                  dann etwas kleiner.
-                </p>
-              </div>
+              {printed ? null : (
+                <div className="mt-5 rounded-2xl border border-gold/45 bg-night/70 p-4">
+                  <p className="text-base font-semibold text-gold">Zum Selbstausdrucken, kein Versand per Post</p>
+                  <p className="mt-1 text-base leading-7 text-white/90">
+                    Du bekommst eine Datei. Am schönsten wird sie im Fotoladen oder Copyshop. Zu Hause geht es auch, auf A4
+                    dann etwas kleiner.
+                  </p>
+                </div>
+              )}
             </div>
             {saleOpen ? (
               <form
@@ -238,13 +261,18 @@ export function PosterStudio({ saleOpen }: { saleOpen: boolean }) {
                     onChange={(e) => setConsent(e.target.checked)}
                     className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
                   />
-                  <span>{DIGITAL_WITHDRAWAL_CONSENT_TEXT}</span>
+                  <span>
+                    {printed
+                      ? "Ich habe Namen, Geburtsdaten und Text geprüft. Mir ist bekannt, dass das Poster eigens für mich angefertigt wird und deshalb kein Widerrufsrecht besteht."
+                      : DIGITAL_WITHDRAWAL_CONSENT_TEXT}
+                  </span>
                 </label>
                 <button type="submit" disabled={loading} className={`${btnPrimary} h-14 w-full text-lg!`}>
                   {loading ? "Einen Moment…" : "Weiter zur Zahlung"}
                 </button>
                 <p className="text-sm leading-6 text-white/70">
-                  Endpreis. Als Kleinunternehmer im Sinne von §&nbsp;19 UStG wird keine Umsatzsteuer ausgewiesen. Es gelten die{" "}
+                  {printed ? `Endpreis inklusive Versand innerhalb Deutschlands. Lieferzeit ${DELIVERY_TIME}. ` : "Endpreis. "}
+                  Als Kleinunternehmer im Sinne von §&nbsp;19 UStG wird keine Umsatzsteuer ausgewiesen. Es gelten die{" "}
                   <Link href="/agb" className="text-gold underline underline-offset-4">AGB</Link>. Mehr zum{" "}
                   <Link href="/widerruf" className="text-gold underline underline-offset-4">Widerruf</Link>.
                 </p>
