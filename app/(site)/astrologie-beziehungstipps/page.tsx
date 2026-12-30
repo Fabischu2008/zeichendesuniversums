@@ -109,7 +109,7 @@ export default function AstrologieBeziehungstippsPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Was sich damit verändert
         </h2>
-        <ul className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>• Du unterbrichst Streitspiralen früher und bewusster.</li>
           <li>• Du kommunizierst klarer, ohne dich selbst zu verlieren.</li>
           <li>• Du schaffst mehr Sicherheit und Verbindung im Alltag.</li>
@@ -119,10 +119,10 @@ export default function AstrologieBeziehungstippsPage() {
           <li>• Du setzt konkrete Schritte um statt nur weiter zu grübeln.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
+          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright">
             Paaranalyse starten
           </Link>
-          <Link href="/liebes-test" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5">
+          <Link href="/liebes-test" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-base font-medium hover:bg-black/5">
             Liebes-Test machen
           </Link>
         </div>
@@ -141,7 +141,7 @@ export default function AstrologieBeziehungstippsPage() {
               <div className="flex items-baseline gap-3">
                 <span
                   aria-hidden
-                  className="text-sm font-semibold text-violet-700 dark:text-violet-300"
+                  className="text-base font-semibold text-violet-700 dark:text-violet-300"
                 >
                   {index + 1}
                 </span>
@@ -149,13 +149,13 @@ export default function AstrologieBeziehungstippsPage() {
                   {tipp.title}
                 </h3>
               </div>
-              <p className="mt-1 pl-7 text-xs font-medium uppercase tracking-[0.14em] text-black/65 dark:text-white/45">
+              <p className="mt-1 pl-7 text-sm font-medium uppercase tracking-[0.14em] text-black/65 dark:text-white/45">
                 {tipp.astro}
               </p>
-              <p className="mt-3 pl-7 text-sm leading-6 text-black/75 dark:text-white/75">
+              <p className="mt-3 pl-7 text-base leading-7 text-black/75 dark:text-white/75">
                 {tipp.body}
               </p>
-              <p className="mt-3 pl-7 text-sm leading-6 text-black/75 dark:text-white/75">
+              <p className="mt-3 pl-7 text-base leading-7 text-black/75 dark:text-white/75">
                 <span className="font-semibold text-black dark:text-white">
                   Heute umsetzbar:
                 </span>{" "}

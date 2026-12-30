@@ -166,7 +166,7 @@ export default async function CheckoutPage({
           <button type="submit" className={`${btnPrimary} w-full`}>
             Weiter zur Zahlung
           </button>
-          <p className="text-xs leading-5 text-black/65">
+          <p className="text-sm leading-5 text-black/65">
             Endpreis. Als Kleinunternehmer im Sinne von § 19 UStG wird keine
             Umsatzsteuer ausgewiesen. Es gelten die <Link href="/agb" className="underline underline-offset-4">AGB</Link>.
             Einzelheiten zum Widerruf stehen in der{" "}

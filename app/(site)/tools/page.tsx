@@ -123,7 +123,7 @@ const tools: readonly ToolEntry[] = [
       "Selbsteinschätzung und nächste Schritte",
       "Ohne Geburtsort – nur Sternzeichen wählen",
     ],
-    cta: "Zum Bewusstseins-Tool",
+    cta: "Zum Bewusstseins-Test",
     related: [
       { href: "/tools/bewusstsein/stufen", label: "Alle Stufen" },
       { href: "/blog", label: "Passende Artikel" },
@@ -146,7 +146,7 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
             {tool.icon}
             {"\uFE0E"}
           </span>
-          <span className="block pt-1 text-xs font-semibold uppercase leading-5 tracking-wider text-gold">
+          <span className="block pt-1 text-sm font-semibold uppercase leading-5 tracking-wider text-gold">
             {tool.badge ? `${tool.badge} · ` : ""}
             {tool.subtitle}
           </span>
@@ -164,11 +164,11 @@ function ToolCard({ tool }: { tool: ToolEntry }) {
             </li>
           ))}
         </ul>
-        <span className="mt-7 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition group-hover:bg-gold-bright">
+        <span className="mt-7 inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night transition group-hover:bg-gold-bright">
           {tool.cta}
         </span>
       </Link>
-      <p className="text-center text-sm leading-relaxed text-black/65">
+      <p className="text-center text-base leading-relaxed text-black/65">
         {tool.related.map((item, i) => (
           <span key={item.href}>
             {i > 0 ? " · " : ""}
@@ -261,15 +261,15 @@ export default function ToolsPage() {
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5 sm:p-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold-ink">
               Orientierung
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-              Du bist unsicher, welches Tool für dich passt?
+              Du bist unsicher, welcher Rechner zu dir passt?
             </h2>
-            <p className="mt-2 text-sm text-black/70 dark:text-white/70">
+            <p className="mt-2 text-base text-black/70 dark:text-white/70">
               Dann starte mit einer kurzen Erklärseite. So verstehst du schnell, worum es
-              geht, und kannst danach das passende Tool für deinen nächsten Schritt wählen.
+              geht, und kannst danach den passenden Rechner für deinen nächsten Schritt wählen.
             </p>
           </div>
         </div>
@@ -306,10 +306,10 @@ export default function ToolsPage() {
                   className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-night/10"
                 />
                 <div className="relative z-10 flex min-h-[170px] flex-col justify-end p-4">
-                  <p className="text-sm font-semibold leading-snug text-white">
+                  <p className="text-base font-semibold leading-snug text-white">
                     {item.title}
                   </p>
-                  <span className="mt-2 inline-flex items-center text-xs font-medium text-white/90">
+                  <span className="mt-2 inline-flex items-center text-base font-medium text-white/90">
                     Jetzt öffnen <span className="ml-1" aria-hidden>→</span>
                   </span>
                 </div>
@@ -321,13 +321,13 @@ export default function ToolsPage() {
 
       <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
             Weiter geht&rsquo;s
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
             Was möchtest du als Nächstes machen?
           </h2>
-          <p className="mt-2 text-sm leading-6 text-white/85">
+          <p className="mt-2 text-base leading-7 text-white/85">
             Wenn du noch Orientierung willst, starte mit einem kostenlosen Guide.
             Wenn du dir erst einen Überblick über alles holen möchtest, geh zurück
             zur Startseite.
@@ -335,7 +335,7 @@ export default function ToolsPage() {
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link
               href="/freebie"
-              className="group inline-flex h-12 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night transition hover:-translate-y-0.5 hover:bg-gold-bright"
+              className="group inline-flex h-12 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night transition hover:-translate-y-0.5 hover:bg-gold-bright"
             >
               Kostenlosen Guide holen
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">
@@ -344,7 +344,7 @@ export default function ToolsPage() {
             </Link>
             <Link
               href="/"
-              className="group inline-flex h-12 items-center justify-center rounded-full border border-white/35 px-5 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-white/10"
+              className="group inline-flex h-12 items-center justify-center rounded-full border border-white/35 px-5 text-base font-medium text-white transition hover:-translate-y-0.5 hover:bg-white/10"
             >
               Zur Startseite
               <span aria-hidden className="ml-2 transition group-hover:translate-x-0.5">

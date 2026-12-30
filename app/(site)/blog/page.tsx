@@ -73,7 +73,7 @@ export default function BlogPage() {
 
       <section className="rounded-3xl border border-gold/45 bg-night p-6 text-white sm:p-8">
         <div className="mx-auto max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-gold">
             Nächster Schritt
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">

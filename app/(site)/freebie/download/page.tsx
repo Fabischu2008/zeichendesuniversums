@@ -48,7 +48,7 @@ export default function FreebieDownloadPage() {
             Zur Startseite
           </Link>
         </div>
-        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
+        <p className="mt-4 text-sm text-black/65 dark:text-white/50">
           Falls der Download nicht startet, tippe mit gedrückter Taste auf den
           Button oder öffne den Link im Browser.
         </p>

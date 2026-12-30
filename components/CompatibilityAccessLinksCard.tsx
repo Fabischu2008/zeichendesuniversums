@@ -100,12 +100,12 @@ export function CompatibilityAccessLinksCard({
             key={e.key}
             className="rounded-2xl border border-black/10 bg-white/85 p-3 dark:border-white/15 dark:bg-black/20"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
+            <p className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
               {e.title}
             </p>
             <div className="mt-2 flex flex-col gap-2 sm:flex-row">
               <div
-                className="min-w-0 flex-1 overflow-hidden rounded-xl border border-black/10 bg-white px-3 py-2 text-xs leading-relaxed break-all line-clamp-3 dark:border-white/15 dark:bg-black/20"
+                className="min-w-0 flex-1 overflow-hidden rounded-xl border border-black/10 bg-white px-3 py-2 text-sm leading-relaxed break-all line-clamp-3 dark:border-white/15 dark:bg-black/20"
                 title={e.url}
               >
                 {e.url}
@@ -123,10 +123,10 @@ export function CompatibilityAccessLinksCard({
       </div>
 
       <form onSubmit={sendByEmail} className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
+        <p className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/50">
           Optional: Paaranalyse-Link per E-Mail senden
         </p>
-        <p className="mt-1 text-xs text-black/65 dark:text-white/55">
+        <p className="mt-1 text-sm text-black/65 dark:text-white/55">
           Du kannst den Versand beliebig oft wiederholen, z. B. separat an Person A
           und Person B.
         </p>

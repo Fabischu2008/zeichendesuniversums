@@ -104,16 +104,16 @@ export default function VenusMarsKompatibilitaetPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum diese Achse so entscheidend ist</h2>
-        <ul className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>• Du erkennst, was euch emotional verbindet und was euch auseinanderzieht.</li>
           <li>• Du verstehst eure Konflikt- und Sexualdynamik klarer und schneller.</li>
           <li>• Du bekommst konkrete Hebel für mehr Nähe, Klarheit und Stabilität.</li>
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright">
+          <Link href="/tools/compatibility" className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright">
             Venus-Mars im Vergleich sehen
           </Link>
-          <Link href="/buch" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10">
+          <Link href="/buch" className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-base font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10">
             Buch für mein Zeichen
           </Link>
         </div>
@@ -138,20 +138,20 @@ export default function VenusMarsKompatibilitaetPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Der klassische Venus-Mars-Konflikt
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Spannend wird es, wenn Venus und Mars innerhalb einer Person nicht
           zusammenpassen. Eine Venus im Wasser will Tiefe, Verlässlichkeit und
           langsames Vertrauen – ein Mars im Feuer handelt schnell, direkt und
           ungeduldig. Das Ergebnis: Man zieht Menschen an, mit denen man kurzfristig
           intensiv und langfristig unzufrieden ist, und versteht lange nicht, warum.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Zwischen zwei Personen gilt dasselbe in umgekehrter Richtung. Venus der
           einen auf Mars der anderen erzeugt sehr zuverlässig körperliche Anziehung –
           unabhängig davon, ob der Rest zusammenpasst. Das erklärt die Beziehungen,
           die sich von außen unerklärlich anfühlen und von innen wie ein Magnet.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Praktisch nutzbar ist das als Einordnung, nicht als Urteil: Anziehung über
           Venus und Mars sagt nichts über Alltagstauglichkeit. Dafür braucht es die
           Mond-Positionen und die Saturn-Kontakte beider Horoskope.

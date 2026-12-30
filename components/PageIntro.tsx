@@ -59,7 +59,7 @@ export function PageIntro({
           </Link>
         ) : null}
         {eyebrow ? (
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold">
             {eyebrow}
           </p>
         ) : null}

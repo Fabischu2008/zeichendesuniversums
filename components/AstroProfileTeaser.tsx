@@ -27,7 +27,7 @@ export function AstroProfileTeaser({
       <section
         className={`rounded-3xl border border-violet-500/20 bg-gradient-to-br from-violet-500/10 via-amber-500/10 to-amber-500/10 ${pad} dark:border-white/10`}
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
+        <p className="text-sm font-medium uppercase tracking-wide text-black/65 dark:text-white/50">
           Astro-Archetyp · Vorschau
         </p>
         <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -36,7 +36,7 @@ export function AstroProfileTeaser({
         <p className="mt-2 text-sm text-black/75 dark:text-white/75">
           {profile.archetype.subtitle}
         </p>
-        <p className="mt-4 text-xs text-black/65 dark:text-white/50">
+        <p className="mt-4 text-sm text-black/65 dark:text-white/50">
           {profile.meta.model}
         </p>
       </section>

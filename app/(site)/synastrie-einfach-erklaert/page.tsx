@@ -107,7 +107,7 @@ export default function SynastrieEinfachErklaertPage() {
 
       <section className="rounded-3xl border border-black/5 bg-white/60 p-6 dark:border-white/10 dark:bg-white/5">
         <h2 className="text-xl font-semibold tracking-tight">Warum das für eure Zukunft entscheidend ist</h2>
-        <ul className="mt-4 space-y-2 text-sm text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-2 text-base text-black/75 dark:text-white/75">
           <li>• Ihr erkennt früh, welche Konflikte immer wieder dieselbe Ursache haben.</li>
           <li>• Ihr versteht, wie Nähe, Kommunikation und Tempo wirklich zusammenpassen.</li>
           <li>• Ihr bekommt eine klare Grundlage für bessere Entscheidungen als Paar.</li>
@@ -115,13 +115,13 @@ export default function SynastrieEinfachErklaertPage() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/tools/compatibility"
-            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-sm font-semibold text-night hover:bg-gold-bright"
+            className="inline-flex h-11 items-center justify-center rounded-full bg-gold px-5 text-base font-semibold text-night hover:bg-gold-bright"
           >
             Jetzt Synastrie starten
           </Link>
           <Link
             href="/buch"
-            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-sm font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-black/10 px-5 text-base font-medium hover:bg-black/5 dark:border-white/15 dark:hover:bg-white/10"
           >
             Buch für mein Zeichen
           </Link>
@@ -139,12 +139,12 @@ export default function SynastrieEinfachErklaertPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Welche Planeten-Paarungen wirklich zählen
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           In jeder Synastrie entstehen dutzende Aspekte. Die meisten davon sind
           Hintergrundrauschen. Diese fünf Verbindungen tragen den größten Teil der
           Aussage:
         </p>
-        <ul className="mt-4 space-y-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <ul className="mt-4 space-y-3 text-base leading-7 text-black/75 dark:text-white/75">
           <li>
             <span className="font-medium text-black dark:text-white">
               Sonne zu Mond:
@@ -187,14 +187,14 @@ export default function SynastrieEinfachErklaertPage() {
         <h2 className="text-xl font-semibold tracking-tight">
           Was Synastrie ausdrücklich nicht kann
         </h2>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Eine Synastrie sagt nicht, ob eine Beziehung hält. Sie beschreibt
           Reibungsflächen und Leichtigkeiten, nicht Entscheidungen. Paare mit vielen
           harmonischen Aspekten trennen sich, weil es bequem und langweilig wurde;
           Paare mit vielen Quadraten bleiben vierzig Jahre zusammen, weil beide die
           Spannung als Entwicklung genutzt haben.
         </p>
-        <p className="mt-3 text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="mt-3 text-base leading-7 text-black/75 dark:text-white/75">
           Deshalb ist der nützlichste Umgang damit nicht die Frage „passen wir?“,
           sondern „wo müssen wir bewusst Arbeit reinstecken, die andere Paare
           geschenkt bekommen?“. Darauf gibt eine Synastrie eine ziemlich präzise

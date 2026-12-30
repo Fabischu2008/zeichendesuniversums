@@ -14,14 +14,14 @@ export function BewusstseinStufenInfo() {
   return (
     <div className="mx-auto max-w-3xl space-y-10">
       <PageIntro
-        back={{ href: "/tools/bewusstsein", label: "Zum Bewusstsein-Tool" }}
+        back={{ href: "/tools/bewusstsein", label: "Zum Bewusstseins-Test" }}
         eyebrow="Infoseite"
         title="Stufen nach Sternzeichen"
       >
         <p>
           Wähle ein Sonnenzeichen und lies die <strong className="font-medium">acht Stufen</strong>{" "}
           dieser Lebensbühne – unabhängig vom Fragebogen. Die Texte sind dieselben wie in der
-          Auswertung des Tools.
+          Auswertung des Tests.
         </p>
       </PageIntro>
 
@@ -36,7 +36,7 @@ export function BewusstseinStufenInfo() {
               key={s}
               type="button"
               onClick={() => setSign(s)}
-              className={`flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-center text-xs font-medium transition sm:text-sm ${
+              className={`flex flex-col items-center gap-2 rounded-2xl border px-2 py-3 text-center text-sm font-medium transition sm:text-sm ${
                 sign === s
                   ? "border-violet-500 bg-violet-500/10 text-violet-950 dark:border-violet-400 dark:bg-violet-500/15 dark:text-violet-50"
                   : "border-black/10 hover:bg-black/[0.03] dark:border-white/15 dark:hover:bg-white/10"
@@ -75,7 +75,7 @@ export function BewusstseinStufenInfo() {
                 key={st.stufe}
                 className="rounded-2xl border border-black/8 bg-white/80 p-4 dark:border-white/10 dark:bg-white/5"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink">
+                <p className="text-sm font-semibold uppercase tracking-wide text-gold-ink">
                   Stufe {st.stufe} · {st.kurz}
                 </p>
                 <p className="mt-2 text-sm leading-relaxed text-black/80 dark:text-white/80">
@@ -87,14 +87,14 @@ export function BewusstseinStufenInfo() {
         </div>
       </section>
 
-      <p className="text-xs text-black/65 dark:text-white/50">
+      <p className="text-sm text-black/65 dark:text-white/50">
         Hinweis: Stufen beschreiben typische Ausprägungen – keine feste „Stufe fürs Leben“. Zum
         Einordnen mit Situationsfragen nutze das{" "}
         <Link
           href="/tools/bewusstsein"
           className="font-medium text-violet-700 underline-offset-2 hover:underline dark:text-violet-300"
         >
-          Bewusstsein-Tool
+          Bewusstseins-Test
         </Link>
         .
       </p>

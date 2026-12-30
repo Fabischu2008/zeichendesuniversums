@@ -25,13 +25,13 @@ export function ReferenceTable({
     <section className="space-y-4">
       <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
       {intro ? (
-        <p className="text-sm leading-6 text-black/75 dark:text-white/75">
+        <p className="text-base leading-7 text-black/75 dark:text-white/75">
           {intro}
         </p>
       ) : null}
 
       <div className="hidden overflow-hidden rounded-3xl border border-black/5 dark:border-white/10 sm:block">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-left text-base">
           <thead className="bg-black/[0.03] dark:bg-white/[0.06]">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold">
@@ -59,7 +59,7 @@ export function ReferenceTable({
                 {row.cells.map((cell, i) => (
                   <td
                     key={headers[i + 1] ?? i}
-                    className="px-4 py-3 leading-6 text-black/75 dark:text-white/75"
+                    className="px-4 py-3 leading-7 text-black/75 dark:text-white/75"
                   >
                     {cell}
                   </td>
@@ -82,10 +82,10 @@ export function ReferenceTable({
             <dl className="mt-2 space-y-2">
               {row.cells.map((cell, i) => (
                 <div key={headers[i + 1] ?? i}>
-                  <dt className="text-xs font-medium uppercase tracking-wide text-black/65 dark:text-white/45">
+                  <dt className="text-sm font-medium uppercase tracking-wide text-black/65 dark:text-white/45">
                     {headers[i + 1]}
                   </dt>
-                  <dd className="text-sm leading-6 text-black/75 dark:text-white/75">
+                  <dd className="text-base leading-7 text-black/75 dark:text-white/75">
                     {cell}
                   </dd>
                 </div>
@@ -96,7 +96,7 @@ export function ReferenceTable({
       </div>
 
       {note ? (
-        <p className="text-xs leading-5 text-black/65 dark:text-white/55">
+        <p className="text-base leading-7 text-black/65 dark:text-white/55">
           {note}
         </p>
       ) : null}

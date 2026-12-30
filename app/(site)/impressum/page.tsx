@@ -66,19 +66,7 @@ export default function ImpressumPage() {
         {LEGAL_PROVIDER.street}, {LEGAL_PROVIDER.zipCity}
       </p>
 
-      <h2>EU-Online-Streitbeilegung</h2>
-      <p>
-        Die Europäische Kommission stellt eine Plattform zur
-        Online-Streitbeilegung (OS) bereit:{" "}
-        <a
-          href="https://ec.europa.eu/consumers/odr/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          https://ec.europa.eu/consumers/odr/
-        </a>
-        . Unsere E-Mail-Adresse findest du oben im Impressum.
-      </p>
+      <h2>Verbraucherstreitbeilegung</h2>
       <p>
         Wir sind weder verpflichtet noch bereit, an Streitbeilegungsverfahren
         vor einer Verbraucherschlichtungsstelle teilzunehmen.
@@ -103,7 +91,7 @@ export default function ImpressumPage() {
         verantwortlich.
       </p>
 
-      <p className="text-xs text-black/65 dark:text-white/50">
+      <p className="text-sm text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME} · {CANONICAL_SITE_ORIGIN}
       </p>
     </LegalPageShell>

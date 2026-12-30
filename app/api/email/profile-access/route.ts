@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { tokenFromOwnLink } from "@/lib/own-access-link";
+import { verifyProfileAccessToken } from "@/lib/profile-access-token";
 import {
   isValidProfileEmail,
   sendProfileAccessEmail,
@@ -24,7 +26,8 @@ export async function POST(req: Request) {
     );
   }
 
-  if (!profileUrl || !profileUrl.startsWith("http")) {
+  const token = tokenFromOwnLink(profileUrl, req.url);
+  if (!token || !verifyProfileAccessToken(token)) {
     return NextResponse.json(
       { ok: false, message: "Ungültiger Profil-Link." },
       { status: 400 },

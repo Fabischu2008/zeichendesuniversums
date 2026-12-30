@@ -1,6 +1,6 @@
 "use client";
 
-import { DateField } from "@/components/DateField";
+import { BirthDataForm } from "@/components/BirthDataForm";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PageIntro } from "@/components/PageIntro";
@@ -13,7 +13,7 @@ import {
   type HumanDesignResult,
   type HumanDesignType,
 } from "@/lib/tools/human-design";
-import { btnPrimary, card, eyebrow, sectionCard, eyebrowOnNight, inlineLink, choiceButton } from "@/lib/ui";
+import { card, eyebrow, sectionCard, eyebrowOnNight, choiceButton } from "@/lib/ui";
 
 type Place = {
   id: string;
@@ -157,7 +157,7 @@ function ExplainCard({
     <article className={card}>
       <p className={eyebrow}>{label}</p>
       <p className="mt-2 text-lg font-semibold tracking-tight">{value}</p>
-      <p className="mt-2 text-sm leading-6 text-black/70">{text}</p>
+      <p className="mt-2 text-base leading-7 text-black/70">{text}</p>
     </article>
   );
 }
@@ -165,9 +165,9 @@ function ExplainCard({
 function DetailItem({ label, value, text }: { label: string; value: string; text: string }) {
   return (
     <div className="rounded-2xl border border-black/5 bg-white px-4 py-3">
-      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-ink">{label}</p>
-      <p className="mt-1 text-sm font-semibold">{value}</p>
-      <p className="mt-1 text-sm leading-6 text-black/65">{text}</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-ink">{label}</p>
+      <p className="mt-1 text-base font-semibold">{value}</p>
+      <p className="mt-1 text-base leading-7 text-black/65">{text}</p>
     </div>
   );
 }
@@ -183,7 +183,7 @@ function GuidanceList({ guidance }: { guidance: HumanDesignGuidance }) {
       {columns.map((column) => (
         <div key={column.title} className="rounded-2xl border border-black/5 bg-white p-4">
           <p className={eyebrow}>{column.title}</p>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-black/75">
+          <ul className="mt-3 space-y-2 text-base leading-7 text-black/75">
             {column.items.map((item) => (
               <li key={item}>{item}</li>
             ))}
@@ -222,7 +222,7 @@ function ResultView({
         <p className={eyebrowOnNight}>Dein Typ</p>
         <h2 className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">{typeLabel}</h2>
         <p className="mt-3 max-w-2xl text-base leading-7 text-white/85">{TYPE_COPY[type].hero}</p>
-        <p className="mt-4 text-sm text-lilac">
+        <p className="mt-4 text-base text-lilac">
           {birthdate.split("-").reverse().join(".")}, {birthtime} Uhr Ortszeit · {placeLabel}
         </p>
       </section>
@@ -254,7 +254,7 @@ function ResultView({
 
       <section className={sectionCard}>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Bodygraph</h2>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-black/65">
+        <p className="mt-1 max-w-2xl text-base leading-7 text-black/65">
           Definierte Zentren sind farbig gefüllt, offene bleiben
           weiß. Dunkel ist die Persönlichkeit, Gold das Design. Ein gestreiftes Tor
           trägt beide Seiten.
@@ -279,20 +279,20 @@ function ResultView({
           <div className={`${card} space-y-4`}>
             <div>
               <p className={eyebrow}>Definierte Zentren</p>
-              <p className="mt-2 text-sm leading-6">{definedCenters}</p>
+              <p className="mt-2 text-base leading-7">{definedCenters}</p>
             </div>
             <div>
               <p className={eyebrow}>Offene Zentren</p>
-              <p className="mt-2 text-sm leading-6">{openCenters}</p>
+              <p className="mt-2 text-base leading-7">{openCenters}</p>
             </div>
           </div>
         </div>
         {result.profileData.mechanics.channels.length > 0 ? (
-          <p className="mt-4 text-sm leading-6 text-black/65">
+          <p className="mt-4 text-base leading-7 text-black/65">
             Aktive Kanäle: {result.profileData.mechanics.channels.join(", ")}
           </p>
         ) : (
-          <p className="mt-4 text-sm leading-6 text-black/65">Keine aktiven Kanäle.</p>
+          <p className="mt-4 text-base leading-7 text-black/65">Keine aktiven Kanäle.</p>
         )}
       </section>
 
@@ -300,13 +300,13 @@ function ResultView({
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
           Planeten-Aktivierungen
         </h2>
-        <p className="mt-1 text-sm leading-6 text-black/65">
+        <p className="mt-1 text-base leading-7 text-black/65">
           Tor und Linie. Persönlichkeit ist die bewusste Seite, Design die unbewusste.
         </p>
         <div className="mt-5 overflow-x-auto">
-          <table className="w-full border-separate border-spacing-0 text-left text-sm">
+          <table className="w-full border-separate border-spacing-0 text-left text-base">
             <thead>
-              <tr className="text-[11px] uppercase tracking-normal text-black/65 sm:text-xs sm:tracking-[0.14em]">
+              <tr className="text-sm uppercase tracking-normal text-black/65 sm:text-sm sm:tracking-[0.14em]">
                 <th className="border-b border-black/10 px-1.5 py-2 sm:px-3 font-semibold">Planet</th>
                 <th className="border-b border-black/10 px-1.5 py-2 sm:px-3 font-semibold text-violet-700">
                   Persönlichkeit
@@ -338,7 +338,7 @@ function ResultView({
 
       <section className={sectionCard}>
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">Weitere Ebenen</h2>
-        <p className="mt-1 text-sm leading-6 text-black/65">
+        <p className="mt-1 text-base leading-7 text-black/65">
           Abgeleitet aus Sonne, Erde und Mondknoten. Dafür muss die Geburtszeit genau sein. Sie ergänzen Typ und Autorität.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -384,7 +384,7 @@ function ResultView({
         <h2 className="text-xl font-semibold tracking-tight sm:text-2xl">
           Impulse für den Alltag
         </h2>
-        <p className="mt-1 text-sm leading-6 text-black/65">
+        <p className="mt-1 text-base leading-7 text-black/65">
           Kurze Hinweise aus Typ und Autorität, kein Fahrplan.
         </p>
         <div className="mt-5">
@@ -525,100 +525,48 @@ export default function HumanDesignToolPage() {
         </p>
       </PageIntro>
 
-      <section className={sectionCard}>
-        <h2 className="text-lg font-semibold tracking-tight">
-          Geburtsdaten
-        </h2>
-
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          <DateField
-            label="Geburtsdatum"
-            value={birthdate}
-            onChange={(value) => {
-              setBirthdate(value);
-              setResult(null);
-            }}
-            fieldClassName="h-12 w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            labelClassName="mb-2 block text-sm font-medium"
-          />
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtszeit</span>
-            <input
-              value={birthtime}
-              onChange={(e) => {
-                setBirthtime(e.target.value);
-                setResult(null);
-              }}
-              type="time"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm dark:border-white/15 dark:bg-black/20"
-            />
-          </label>
-        </div>
-
-        <div className="mt-5">
-          <label className="space-y-2">
-            <span className="text-sm font-medium">Geburtsort</span>
-            <input
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPlace(null);
-                setResult(null);
-              }}
-              placeholder="z. B. Berlin"
-              className="h-12 w-full rounded-2xl border border-black/10 bg-white px-4 text-sm outline-none focus:border-black/30 dark:border-white/15 dark:bg-black/20 dark:focus:border-white/30"
-            />
-          </label>
-
-          {placesError ? (
-            <p className="mt-2 text-sm text-red-600 dark:text-red-400">{placesError}</p>
-          ) : null}
-          {placesLoading ? (
-            <p className="mt-2 text-sm text-black/60 dark:text-white/60">Suche Orte…</p>
-          ) : null}
-
-          {place ? (
-            <div className="mt-3 rounded-2xl border border-violet-500/20 bg-violet-500/10 p-3 text-sm text-violet-900 dark:text-violet-200">
-              Ausgewählt: <span className="font-medium">{place.label}</span>
-            </div>
-          ) : null}
-
-          {!place && places.length > 0 ? (
-            <div className="mt-3 grid gap-2">
-              {places.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    setPlace(p);
-                    setQuery(p.label);
-                    setPlaces([]);
-                  }}
-                  className="rounded-2xl border border-black/10 bg-white px-4 py-3 text-left text-sm hover:bg-black/5 dark:border-white/15 dark:bg-transparent dark:hover:bg-white/10"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-          ) : null}
-        </div>
-        <p className="mt-4 text-sm text-black/65">
-          Ohne Geburtszeit geht es hier leider nicht. Dein{" "}
-          <Link href="/tools/birth-chart" className={inlineLink}>
-            Horoskop
-          </Link>{" "}
-          kannst du aber auch ohne Uhrzeit berechnen.
-        </p>
-
-        <button
-          type="button"
-          disabled={!canCalculate || loading}
-          onClick={() => void calculate()}
-          className={`${btnPrimary} mt-8 w-full`}
-        >
-          {loading ? "Berechne…" : "Human Design berechnen"}
-        </button>
-      </section>
+      <BirthDataForm
+        title="Wann und wo wurdest du geboren?"
+        intro="Für dein Design brauchst du die Geburtszeit. Sie steht oft in der Geburtsurkunde."
+        birthdate={birthdate}
+        onBirthdate={(value) => {
+          setBirthdate(value);
+          setResult(null);
+        }}
+        birthtime={birthtime}
+        onBirthtime={(value) => {
+          setBirthtime(value);
+          setResult(null);
+        }}
+        query={query}
+        onQuery={(value) => {
+          setQuery(value);
+          setPlace(null);
+          setResult(null);
+        }}
+        place={place}
+        places={places}
+        onPlace={(p) => {
+          setPlace(p);
+          setQuery(p.label);
+          setPlaces([]);
+        }}
+        placesLoading={placesLoading}
+        placesError={placesError}
+        canSubmit={canCalculate}
+        loading={loading}
+        onSubmit={() => void calculate()}
+        submitLabel="Human Design berechnen"
+        footer={
+          <p className="mt-5 text-base leading-7 text-white/85">
+            Du kennst sie nicht? Dein{" "}
+            <Link href="/tools/birth-chart" className="font-medium text-gold underline underline-offset-4">
+              Horoskop
+            </Link>{" "}
+            geht auch ohne.
+          </p>
+        }
+      />
 
       <section
         ref={resultRef}
@@ -626,7 +574,7 @@ export default function HumanDesignToolPage() {
         className="scroll-mt-24 space-y-6"
       >
         {error ? (
-          <p role="alert" className="mt-3 text-sm text-red-600 dark:text-red-400">
+          <p role="alert" className="mt-3 text-base text-red-600 dark:text-red-400">
             {error}
           </p>
         ) : null}
@@ -674,12 +622,7 @@ export default function HumanDesignToolPage() {
               placeLabel={selectedLabel}
             />
           </div>
-        ) : (
-          <p className="rounded-2xl border border-black/10 bg-white/80 p-5 text-sm text-black/65 dark:border-white/10 dark:bg-white/5 dark:text-white/65">
-            Trag deine Geburtsdaten ein und berechne dein Design, um den
-            vollständigen Report zu sehen.
-          </p>
-        )}
+        ) : null}
       </section>
 
       <ToolFooterCta />

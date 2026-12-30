@@ -420,7 +420,7 @@ export default async function SuccessPage({
                 </>
               ) : null}
               {bookDownloadUrl && bookReady ? (
-                <p className="mt-4 text-xs text-black/65">
+                <p className="mt-4 text-sm text-black/65">
                   Falls der Download nicht startet, tippe mit gedrückter Taste
                   auf den Button oder öffne den Link im Browser.
                 </p>
@@ -465,7 +465,7 @@ export default async function SuccessPage({
                 : "Der Zugangslink konnte nicht erstellt werden. Typische Ursachen: "}
               {!pollAsync ? (
                 <>
-                  <code className="rounded bg-black/5 px-1 py-0.5 text-xs dark:bg-white/10">
+                  <code className="rounded bg-black/5 px-1 py-0.5 text-sm dark:bg-white/10">
                     STRIPE_SECRET_KEY
                   </code>{" "}
                   fehlt auf dem Server, oder diese Seite wurde ohne gültige Stripe-Session
@@ -507,12 +507,12 @@ export default async function SuccessPage({
               ) : (
                 <>
                   Die Zugangslinks konnten nicht erstellt werden. Häufige Ursachen:{" "}
-                  <code className="rounded bg-black/5 px-1 py-0.5 text-xs dark:bg-white/10">
+                  <code className="rounded bg-black/5 px-1 py-0.5 text-sm dark:bg-white/10">
                     STRIPE_SECRET_KEY
                   </code>{" "}
                   fehlt auf Vercel (Production) oder passt nicht zur Stripe-Umgebung (Test- vs.
                   Live-Key), die Success-URL enthält keine{" "}
-                  <code className="rounded bg-black/5 px-1 py-0.5 text-xs dark:bg-white/10">
+                  <code className="rounded bg-black/5 px-1 py-0.5 text-sm dark:bg-white/10">
                     session_id
                   </code>{" "}
                   {!hasSession ? (
@@ -563,7 +563,7 @@ export default async function SuccessPage({
               Support kontaktieren
             </a>
             <Link href="/tools" className={`${btnSecondary} w-full sm:w-auto`}>
-              Zu den Tools
+              Zu den Rechnern
             </Link>
           </div>
           {canTrackAdsPurchase ? (

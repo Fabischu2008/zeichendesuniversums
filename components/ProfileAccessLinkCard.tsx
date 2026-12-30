@@ -71,7 +71,7 @@ export function ProfileAccessLinkCard({
         das Vollprofil freizuschalten. Auf dem Handy kannst du den Link auch in
         deine Notizen legen.
       </p>
-      <p className="mt-2 text-xs text-black/65 dark:text-white/55">
+      <p className="mt-2 text-sm text-black/65 dark:text-white/55">
         Tipp: Den Link nicht öffentlich teilen – er ist nur für dich bestimmt.
       </p>
 
@@ -90,12 +90,12 @@ export function ProfileAccessLinkCard({
       ) : null}
 
       <div className="mt-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-gold-ink dark:text-violet-200">
+        <p className="text-sm font-semibold uppercase tracking-wide text-gold-ink dark:text-violet-200">
           Dein persönlicher Link
         </p>
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-stretch">
           <div
-            className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-black/10 bg-white/90 px-3 py-3 text-xs leading-snug break-all text-black/80 line-clamp-3 sm:text-sm dark:border-white/15 dark:bg-black/30 dark:text-white/85"
+            className="min-w-0 flex-1 overflow-hidden rounded-2xl border border-black/10 bg-white/90 px-3 py-3 text-sm leading-snug break-all text-black/80 line-clamp-3 sm:text-sm dark:border-white/15 dark:bg-black/30 dark:text-white/85"
             title={profileUrl}
           >
             {profileUrl}
@@ -114,7 +114,7 @@ export function ProfileAccessLinkCard({
         className="mt-10 border-t border-black/10 pt-8 dark:border-white/10"
         aria-labelledby="profile-email-alt-heading"
       >
-        <p className="text-xs font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
+        <p className="text-sm font-semibold uppercase tracking-wide text-black/65 dark:text-white/45">
           Alternativ
         </p>
         <h3

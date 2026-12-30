@@ -376,7 +376,7 @@ function ActivationColumn({
   return (
     <div>
       <p
-        className="whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em]"
+        className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.14em]"
         style={{ color }}
       >
         {title}
@@ -385,7 +385,7 @@ function ActivationColumn({
         {rows.map((row) => (
           <li
             key={`${tone}-${row.name}`}
-            className="flex items-baseline justify-between gap-2 text-[13px] leading-5 tabular-nums"
+            className="flex items-baseline justify-between gap-2 text-sm leading-5 tabular-nums"
             style={{ color }}
           >
             <span className="flex items-baseline gap-1.5">
@@ -569,7 +569,7 @@ export function HumanDesignBodygraph({
           </div>
         </div>
       </div>
-      <figcaption className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs text-black/60">
+      <figcaption className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-black/60">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full" style={{ background: PERSONALITY }} />
           Persönlichkeit

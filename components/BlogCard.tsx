@@ -35,7 +35,7 @@ export function BlogCard({ post }: { post: Post }) {
         {post.publishedAt ? (
           <time
             dateTime={post.publishedAt}
-            className="mb-2 text-xs font-medium text-black/65 dark:text-white/50"
+            className="mb-2 text-sm font-medium text-black/65 dark:text-white/50"
           >
             {formatPostDate(post.publishedAt)}
           </time>
@@ -60,7 +60,7 @@ export function BlogCard({ post }: { post: Post }) {
             {post.keywords.slice(0, 2).map((k) => (
               <span
                 key={k}
-                className="rounded-full bg-black/5 px-3 py-1 text-xs text-black/65 dark:bg-white/10 dark:text-white/70"
+                className="rounded-full bg-black/5 px-3 py-1 text-sm text-black/65 dark:bg-white/10 dark:text-white/70"
               >
                 {k}
               </span>

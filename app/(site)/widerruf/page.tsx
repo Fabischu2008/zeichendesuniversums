@@ -113,12 +113,12 @@ export default function WiderrufPage() {
           _________________________
         </p>
         <p className="mt-4">Datum</p>
-        <p className="mt-4 text-xs text-black/60 dark:text-white/60">
+        <p className="mt-4 text-sm text-black/60 dark:text-white/60">
           (*) Unzutreffendes streichen.
         </p>
       </div>
 
-      <p className="mt-8 text-xs text-black/65 dark:text-white/50">
+      <p className="mt-8 text-sm text-black/65 dark:text-white/50">
         Stand: {LEGAL_STAND} · {SITE_NAME}
       </p>
     </LegalPageShell>
