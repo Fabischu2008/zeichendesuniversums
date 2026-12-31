@@ -29,7 +29,7 @@ function isLocalOrPreviewHost(host: string): boolean {
 }
 
 /**
- * Absender für Profil-Mails und Lead-Mail (`/api/email/subscribe`).
+ * Absender für Profil-Mails und Lead-Mail.
  * - `RESEND_FROM` hat Vorrang (nach Normalisierung; Anführungszeichen werden entfernt).
  * - In Vercel **Production** wird ein expliziter Absender mit `onboarding@resend.dev`
  *   ignoriert, damit der automatische `noreply@…`-Absender greifen kann.

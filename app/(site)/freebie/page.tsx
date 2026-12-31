@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
-import { EmailForm } from "@/components/EmailForm";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
   SITE_NAME,
@@ -15,7 +15,7 @@ const ogImage = absoluteUrl(SOCIAL_PREVIEW_IMAGE);
 export const metadata: Metadata = {
   title: "Kostenloser Sternzeichen-Guide als PDF",
   description:
-    "Hol dir den kostenlosen Sternzeichen-Guide als PDF: Persönlichkeit, Stärken und Beziehungsmuster kompakt erklärt.",
+    "Hol dir den kostenlosen Sternzeichen-Guide als PDF: So erkennst du deine Muster. Einfach erklärt.",
   alternates: { canonical: path },
   openGraph: {
     title: `Kostenloser Sternzeichen-Guide · ${SITE_NAME}`,
@@ -38,22 +38,22 @@ const freebieFaqs = [
   {
     question: "Ist der Sternzeichen-Guide wirklich kostenlos?",
     answer:
-      "Ja. Du trägst dich kurz mit Namen und E-Mail ein und kannst den Guide danach direkt herunterladen.",
+      "Ja. Du brauchst nur deine E-Mail-Adresse.",
   },
   {
-    question: "Wie schnell bekomme ich den Download?",
+    question: "Wie bekomme ich den Guide?",
     answer:
-      "Direkt nach dem Absenden des Formulars landest du auf der Download-Seite und kannst den Guide sofort speichern.",
+      "Per E-Mail, meistens nach wenigen Sekunden. Ist nichts da, schau bitte auch im Spam-Ordner nach.",
   },
   {
     question: "Für wen ist der Guide geeignet?",
     answer:
-      "Für alle, die ihre Persönlichkeit, Stärken und Beziehungsmuster besser verstehen und praktisch im Alltag nutzen möchten.",
+      "Für alle, die sich selbst besser verstehen wollen. Du musst nichts über Astrologie wissen.",
   },
   {
-    question: "Was kann ich danach als nächsten Schritt machen?",
+    question: "Was kann ich danach machen?",
     answer:
-      "Nach dem Guide kannst du direkt in die Astrologie-Tools wechseln oder mit dem Buch für dein Sternzeichen tiefer einsteigen.",
+      "Mach den kostenlosen Liebes-Test oder hol dir dein ganzes Horoskop. Beides findest du hier auf der Website.",
   },
 ] as const;
 
@@ -80,8 +80,8 @@ export default function FreebiePage() {
         title="Kostenloser Sternzeichen-Guide"
       >
         <p>
-            In wenigen Minuten bekommst du Klarheit über Persönlichkeit, Stärken
-            und Beziehungsmuster – kompakt, umsetzbar, ohne Buzzwords.
+            Warum passiert dir manches immer wieder? Der Guide zeigt dir, wie du deine Muster
+            erkennst. Einfach erklärt.
           </p>
       </PageIntro>
 
@@ -90,13 +90,13 @@ export default function FreebiePage() {
           <div className="rounded-3xl border border-black/5 bg-white/60 p-5 text-base sm:p-6 dark:border-white/10 dark:bg-white/5">
             <p className="text-base font-semibold tracking-tight">Was du bekommst</p>
             <p className="mt-1 text-base text-black/60 dark:text-white/60">
-              In weniger als 3 Minuten gelesen.
+              Zwölf Seiten, in unter zehn Minuten gelesen.
             </p>
             <ul className="mt-4 space-y-2 text-base text-black/80 dark:text-white/80">
-              <li>• Warum du unter Stress so reagierst wie du reagierst</li>
-              <li>• Welche Beziehungsmuster dich wiederholen (und warum)</li>
-              <li>• Wie du deine Stärken gezielt im Alltag nutzt</li>
-              <li>• 3 einfache Schritte, die du sofort umsetzen kannst</li>
+              <li>• Warum sich manche Themen in deinem Leben wiederholen</li>
+              <li>• Was Sonne, Mond und Aszendent über dich erzählen</li>
+              <li>• Drei Beispiele aus dem Alltag</li>
+              <li>• Fünf Fragen, mit denen du dein Muster findest</li>
             </ul>
           </div>
 
@@ -105,39 +105,25 @@ export default function FreebiePage() {
               So liest sich der Guide
             </p>
             <p className="mt-2 text-base text-black/70 dark:text-white/70">
-              Ein Ausschnitt aus dem Kapitel zu Beziehungsmustern:
+              Drei Sätze aus dem Guide:
             </p>
-            <div className="mt-4 space-y-3 rounded-2xl bg-gold/10 p-4 text-base text-black/80 dark:bg-white/10 dark:text-white/80">
-              <p className="font-medium">Wenn du dich oft „zu viel“ fühlst…</p>
-              <p className="text-black/70 dark:text-white/70">
-                Das ist häufig kein Charakterfehler, sondern ein Muster: Bedürfnis
-                nach Sicherheit vs. Bedürfnis nach Freiheit.
-              </p>
-              <p className="text-black/70 dark:text-white/70">
-                <span className="font-medium">Mini‑Übung:</span> Schreib 1 Trigger
-                auf, dann formuliere 1 klare Bitte statt Vorwurf.
-              </p>
+            <div className="mt-4 space-y-3 rounded-2xl bg-gold/10 p-4 text-base text-black/80">
+              <p>„Was sich wiederholt, ist oft kein Zufall.“</p>
+              <p>„Wenn du Muster erkennst, entsteht Wahlfreiheit.“</p>
+              <p>„Du bist nicht dein Muster.“</p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-black/5 bg-white p-6 sm:p-8 dark:border-white/10 dark:bg-white/5">
-          <h2 className="text-xl font-semibold tracking-tight">
-            Jetzt kostenlos laden
-          </h2>
-          <p className="mt-2 text-base text-black/70 dark:text-white/70">
-            Trage dich kurz ein und lade den Guide danach direkt herunter.
-          </p>
-          <div className="mt-6">
-            <EmailForm
-              source="freebie_homepage"
-              redirectTo="/freebie/download"
-              submitLabel="Kostenlosen Guide laden"
-            />
-          </div>
-          <p className="mt-4 text-base text-black/65 dark:text-white/50">
-            Du brauchst nur deine E-Mail-Adresse.
-          </p>
+        {/* Auf dem Handy steht das Feld ganz oben. */}
+        <div className="order-first md:order-none">
+          <ResultMailCard
+            endpoint="/api/email/guide"
+            title="Hol dir den Guide"
+            buttonLabel="Guide kostenlos zuschicken"
+          >
+            Trag einfach deine E-Mail-Adresse ein. Der Guide kommt sofort in dein Postfach.
+          </ResultMailCard>
         </div>
       </div>
 

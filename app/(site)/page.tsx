@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { EmailForm } from "@/components/EmailForm";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { GiftBadge } from "@/components/GiftBadge";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
@@ -251,29 +251,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section
-        id="newsletter"
-        className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8"
-      >
-        <div className="grid gap-6 md:grid-cols-2 md:items-center">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Nichts verpassen
-            </h2>
-            <p className="mt-3 text-base leading-7 text-black/75">
-              Wir schreiben dir, wenn es etwas Neues zu deinem Sternzeichen
-              gibt. Kostenlos und jederzeit abbestellbar.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-black/5 bg-white p-5">
-            <EmailForm
-              source="homepage_newsletter"
-              redirectTo={null}
-              submitLabel="Kostenlos eintragen"
-            />
-          </div>
-        </div>
-      </section>
+      <div id="newsletter" className="scroll-mt-28">
+        <ResultMailCard
+          endpoint="/api/email/newsletter"
+          title="Nichts verpassen"
+          buttonLabel="Kostenlos eintragen"
+          isNewsletter
+        >
+          Wir schreiben dir, wenn es etwas Neues zu deinem Sternzeichen gibt. Kostenlos und
+          jederzeit abbestellbar.
+        </ResultMailCard>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * API-Key für Profil-Link & transaktionale Mails (Resend).
- * Standard: `RESEND_API_KEY` (wie `/api/email/subscribe`).
+ * Standard: `RESEND_API_KEY`.
  * Optional: `ZD_RESEND_PROFILE_KEY` nur wenn kein `RESEND_API_KEY` gesetzt ist
  * oder beide Keys absichtlich getrennt sind – sind **beide** gesetzt, gewinnt
  * `RESEND_API_KEY`, damit kein veralteter Test-Key in ZD den Live-Key überstimmt.
