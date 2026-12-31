@@ -2,12 +2,12 @@ import { SITE_NAME } from "@/lib/brand";
 import type { ReadingRow } from "@/lib/astro/simple-reading";
 import type { ZodiacSign } from "@/lib/astro/signs";
 
-const NIGHT = "#140b26";
-const NIGHT_SOFT = "#221440";
-const GOLD = "#f2c14e";
-const LILAC = "#c9bedf";
-const SERIF = "'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
-const SANS = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
+export const NIGHT = "#140b26";
+export const NIGHT_SOFT = "#221440";
+export const GOLD = "#f2c14e";
+export const LILAC = "#c9bedf";
+export const SERIF = "'Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif";
+export const SANS = "-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 
 export const SIGN_ICON: Record<ZodiacSign, string> = {
   Widder: "widder",
@@ -24,7 +24,7 @@ export const SIGN_ICON: Record<ZodiacSign, string> = {
   Fische: "fische",
 };
 
-function esc(text: string) {
+export function esc(text: string) {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -32,7 +32,7 @@ function esc(text: string) {
     .replace(/"/g, "&quot;");
 }
 
-function button(href: string, label: string) {
+export function button(href: string, label: string) {
   return `<a href="${esc(href)}" style="display:inline-block;background:${GOLD};color:${NIGHT};font-family:${SANS};font-size:17px;font-weight:700;text-decoration:none;padding:16px 30px;border-radius:999px;">${esc(label)}</a>`;
 }
 

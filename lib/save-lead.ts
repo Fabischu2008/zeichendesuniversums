@@ -10,6 +10,8 @@ const DEFAULT_LEAD_TO_EMAIL = "zeichendesuniversums.info@gmail.com";
 const SOURCE_LABEL: Record<string, string> = {
   horoskop: "Horoskop",
   horoskop_newsletter_offen: "Horoskop, Newsletter noch nicht bestätigt",
+  wort_2027: "Wort für 2027",
+  wort_2027_newsletter_offen: "Wort für 2027, Newsletter noch nicht bestätigt",
   newsletter_bestaetigt: "Newsletter bestätigt",
 };
 
