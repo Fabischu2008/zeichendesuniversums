@@ -81,7 +81,7 @@ export default async function SignYearPage({ params }: Props) {
         <p className="mx-auto mt-6 max-w-md text-lg leading-8">{y.lead}</p>
       </section>
 
-      <YearMailCard sign={sign} word={y.word} />
+      <YearMailCard sign={sign} />
 
       <section className={sectionCard}>
         <h2 className="text-2xl font-semibold tracking-tight">Was dahintersteckt</h2>
