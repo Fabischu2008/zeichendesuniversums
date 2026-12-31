@@ -150,8 +150,8 @@ export default async function SignBookPage({ params }: Props) {
               </a>
             </div>
             <p className="mt-4 text-sm leading-6 text-lilac">
-              {SIGN_BOOK_PAGES} Seiten, sofort zum Lesen auf Handy, Tablet oder
-              Computer. Einmal zahlen, kein Abo, kein gedrucktes Buch.
+              {SIGN_BOOK_PAGES} Seiten als PDF, zum Lesen am Handy oder zum
+              Selbstausdrucken. Einmal zahlen, kein Abo, kein gedrucktes Buch.
             </p>
           </div>
         </div>

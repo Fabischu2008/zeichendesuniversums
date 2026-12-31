@@ -12,6 +12,7 @@ import {
   PRODUCT_ID_BOOK_BALANCE_CALL,
   PRODUCT_ID_COACHING_EINFLUSS,
 } from "@/lib/cms";
+import { LEGAL_PROVIDER } from "@/lib/legal";
 import { signBookById } from "@/lib/sign-books";
 import { bookFileExists } from "@/lib/book-file";
 import { discontinuedOfferMessage } from "@/lib/discontinued-offers";
@@ -138,8 +139,24 @@ export default async function CheckoutPage({
           <ul className="space-y-2 text-base leading-6 text-black/80">
             <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Sofort nach der Zahlung herunterladen</span></li>
             <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Kommt zusätzlich per E-Mail</span></li>
-            <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Digital zum Lesen, kein gedrucktes Buch</span></li>
+            <li className="flex gap-2"><span aria-hidden className="text-gold-ink">✓</span><span>Zum Lesen am Handy oder Selbstausdrucken, kein gedrucktes Buch</span></li>
           </ul>
+
+          <div className="rounded-2xl bg-gold/10 p-4 text-base leading-7 text-black/80">
+            <h2 className="font-semibold">Warum du hier etwas ankreuzt</h2>
+            <p className="mt-1">
+              Normalerweise kannst du einen Kauf 14 Tage lang widerrufen. Dein
+              Buch bekommst du aber sofort als Datei, und dann geht das nicht
+              mehr. Das Gesetz verlangt, dass du dem vorher zustimmst.
+            </p>
+            <p className="mt-2">
+              Stimmt mit der Datei etwas nicht? Schreib mir, dann kümmere ich
+              mich darum:{" "}
+              <a href={`mailto:${LEGAL_PROVIDER.email}`} className="break-all underline underline-offset-4">
+                {LEGAL_PROVIDER.email}
+              </a>
+            </p>
+          </div>
 
           <label className="flex items-start gap-3 rounded-2xl border border-black/10 bg-white p-4 text-sm leading-6 text-black/80">
             <input
@@ -166,6 +183,10 @@ export default async function CheckoutPage({
           <button type="submit" className={`${btnPrimary} w-full`}>
             Weiter zur Zahlung
           </button>
+          <p className="text-center text-base leading-6 text-black/75">
+            Mit diesem Knopf bezahlst du noch nichts. Im nächsten Schritt wählst
+            du, wie du zahlen möchtest.
+          </p>
           <p className="text-sm leading-5 text-black/65">
             Endpreis. Als Kleinunternehmer im Sinne von § 19 UStG wird keine
             Umsatzsteuer ausgewiesen. Es gelten die <Link href="/agb" className="underline underline-offset-4">AGB</Link>.
