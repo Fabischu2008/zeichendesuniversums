@@ -7,14 +7,19 @@ import { btnPrimary, nightCard } from "@/lib/ui";
 /** Ergebnis per E-Mail zuschicken lassen: ein Feld, ein Knopf, freiwilliges Häkchen. */
 export function ResultMailCard({
   endpoint,
-  payload,
+  payload = {},
   title = "Möchtest du das per E-Mail haben?",
+  buttonLabel = "Kostenlos zuschicken",
+  isNewsletter = false,
   children,
 }: {
   endpoint: string;
   /** Zusätzliche Angaben für die Mail, z. B. das Sternzeichen. */
-  payload: Record<string, string>;
+  payload?: Record<string, string>;
   title?: string;
+  buttonLabel?: string;
+  /** Reine Newsletter-Anmeldung: kein Häkchen, dafür Hinweis auf die Bestätigung. */
+  isNewsletter?: boolean;
   children: React.ReactNode;
 }) {
   const [email, setEmail] = useState("");
@@ -54,10 +59,13 @@ export function ResultMailCard({
   if (status === "sent") {
     return (
       <section ref={statusRef} className={`${nightCard} scroll-mt-24`} role="status">
-        <h2 className="text-2xl font-semibold tracking-tight">Deine E-Mail ist unterwegs ✨</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {isNewsletter ? "Nur noch ein Klick ✨" : "Deine E-Mail ist unterwegs ✨"}
+        </h2>
         <p className="mt-3 text-base leading-7 text-white/85">
-          Schau in dein Postfach: <strong className="break-all">{email}</strong>. Nichts da? Dann
-          sieh bitte auch im Spam-Ordner nach.
+          Schau in dein Postfach: <strong className="break-all">{email}</strong>.{" "}
+          {isNewsletter ? "Tippe dort auf den Knopf, dann bist du dabei. " : ""}
+          Nichts da? Dann sieh bitte auch im Spam-Ordner nach.
         </p>
         <button
           type="button"
@@ -95,7 +103,7 @@ export function ResultMailCard({
             disabled={status === "loading"}
             className={`${btnPrimary} shrink-0 sm:h-13`}
           >
-            {status === "loading" ? "Wird verschickt…" : "Kostenlos zuschicken"}
+            {status === "loading" ? "Wird verschickt…" : buttonLabel}
           </button>
         </div>
         <div aria-hidden className="hidden">
@@ -112,18 +120,20 @@ export function ResultMailCard({
             {error}
           </p>
         ) : null}
-        <label className="flex cursor-pointer items-start gap-3 text-base leading-6 text-white/85">
-          <input
-            type="checkbox"
-            checked={newsletter}
-            onChange={(e) => setNewsletter(e.target.checked)}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
-          />
-          <span>
-            Ich möchte auch Neuigkeiten und Angebote zu meinem Sternzeichen per E-Mail bekommen.
-            Freiwillig und jederzeit abbestellbar.
-          </span>
-        </label>
+        {isNewsletter ? null : (
+          <label className="flex cursor-pointer items-start gap-3 text-base leading-6 text-white/85">
+            <input
+              type="checkbox"
+              checked={newsletter}
+              onChange={(e) => setNewsletter(e.target.checked)}
+              className="mt-0.5 h-5 w-5 shrink-0 accent-[#f2c14e]"
+            />
+            <span>
+              Ich möchte auch Neuigkeiten und Angebote zu meinem Sternzeichen per E-Mail bekommen.
+              Freiwillig und jederzeit abbestellbar.
+            </span>
+          </label>
+        )}
         <p className="text-sm leading-6 text-white/70">
           Wie deine Daten geschützt sind, steht in der{" "}
           <Link href="/datenschutz" className="text-gold underline underline-offset-4">

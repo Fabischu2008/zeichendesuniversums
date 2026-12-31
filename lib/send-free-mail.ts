@@ -28,15 +28,17 @@ export async function sendFreeMail(params: {
   body: Record<string, unknown> | null;
   source: string;
   page: string;
+  /** Reine Newsletter-Anmeldung: Der Bestätigungslink ist immer dabei. */
+  optInOnly?: boolean;
   build: (ctx: { assetBase: string; confirmUrl: string | null }) => {
     subject: string;
     text: string;
     html: string;
   };
 }) {
-  const { req, body, source, page, build } = params;
+  const { req, body, source, page, optInOnly = false, build } = params;
   const email = str(body?.email, 200).toLowerCase();
-  const newsletter = body?.newsletter === true;
+  const newsletter = optInOnly || body?.newsletter === true;
 
   // Unsichtbares Feld: Menschen lassen es leer.
   if (str(body?.website, 50)) return NextResponse.json({ ok: true });
@@ -77,7 +79,7 @@ export async function sendFreeMail(params: {
   }
 
   const saved = await saveLead({
-    source: newsletter ? `${source}_newsletter_offen` : source,
+    source: newsletter && !optInOnly ? `${source}_newsletter_offen` : source,
     email,
     page,
     notify: true,
