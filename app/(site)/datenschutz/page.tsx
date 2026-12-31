@@ -107,7 +107,8 @@ export default function DatenschutzPage() {
       <p>
         Wenn du dir dein Wort für 2027 schicken lässt, verarbeiten wir deine
         E-Mail-Adresse und das gewählte Sternzeichen, um dir die E-Mail
-        zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Auch hier bekommst du
+        zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Beim Liebes-Test gilt dasselbe:
+        Dein Ergebnis steht in der E-Mail an dich, wir speichern es nicht. Auch hier bekommst du
         Neuigkeiten und Angebote nur mit dem freiwilligen Häkchen und nach deiner
         Bestätigung.
       </p>

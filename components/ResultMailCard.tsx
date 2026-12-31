@@ -2,12 +2,21 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { ZodiacSign } from "@/lib/astro/signs";
 import { btnPrimary, nightCard } from "@/lib/ui";
-import { SIGN_SLUG } from "@/lib/year-2027";
 
-/** Direkt unter dem Wort: Wort, Tage und Frage per E-Mail zum Aufheben. */
-export function YearMailCard({ sign }: { sign: ZodiacSign }) {
+/** Ergebnis per E-Mail zuschicken lassen: ein Feld, ein Knopf, freiwilliges Häkchen. */
+export function ResultMailCard({
+  endpoint,
+  payload,
+  title = "Möchtest du das per E-Mail haben?",
+  children,
+}: {
+  endpoint: string;
+  /** Zusätzliche Angaben für die Mail, z. B. das Sternzeichen. */
+  payload: Record<string, string>;
+  title?: string;
+  children: React.ReactNode;
+}) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [newsletter, setNewsletter] = useState(false);
@@ -26,10 +35,10 @@ export function YearMailCard({ sign }: { sign: ZodiacSign }) {
     setStatus("loading");
     setError(null);
     try {
-      const res = await fetch("/api/email/year-2027", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ email, website, newsletter, sign: SIGN_SLUG[sign] }),
+        body: JSON.stringify({ ...payload, email, website, newsletter }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
       if (!res.ok || !data.ok) {
@@ -63,10 +72,9 @@ export function YearMailCard({ sign }: { sign: ZodiacSign }) {
 
   return (
     <section className={nightCard}>
-      <h2 className="text-2xl font-semibold tracking-tight">Möchtest du das per E-Mail haben?</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">{title}</h2>
       <p className="mt-3 text-base leading-7 text-white/85">
-        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
-        welche Tage für dich wichtig werden. Kostenlos.
+        {children}
       </p>
       <form onSubmit={onSubmit} className="mt-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row">
