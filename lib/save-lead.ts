@@ -12,6 +12,8 @@ const SOURCE_LABEL: Record<string, string> = {
   horoskop_newsletter_offen: "Horoskop, Newsletter noch nicht bestätigt",
   wort_2027: "Wort für 2027",
   wort_2027_newsletter_offen: "Wort für 2027, Newsletter noch nicht bestätigt",
+  liebes_test: "Liebes-Test",
+  liebes_test_newsletter_offen: "Liebes-Test, Newsletter noch nicht bestätigt",
   newsletter_bestaetigt: "Newsletter bestätigt",
 };
 

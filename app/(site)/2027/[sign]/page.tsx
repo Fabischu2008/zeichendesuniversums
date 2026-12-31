@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SignPicker2027 } from "@/components/SignPicker2027";
-import { YearMailCard } from "@/components/YearMailCard";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS } from "@/lib/astro/signs";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { checkoutHrefForProduct } from "@/lib/cms";
@@ -81,7 +81,10 @@ export default async function SignYearPage({ params }: Props) {
         <p className="mx-auto mt-6 max-w-md text-lg leading-8">{y.lead}</p>
       </section>
 
-      <YearMailCard sign={sign} />
+      <ResultMailCard endpoint="/api/email/year-2027" payload={{ sign: SIGN_SLUG[sign] }}>
+        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
+        welche Tage für dich wichtig werden. Kostenlos.
+      </ResultMailCard>
 
       <section className={sectionCard}>
         <h2 className="text-2xl font-semibold tracking-tight">Was dahintersteckt</h2>

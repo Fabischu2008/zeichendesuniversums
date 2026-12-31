@@ -1,21 +1,20 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useInnerStep } from "@/hooks/useInnerStep";
-import { EmailForm } from "@/components/EmailForm";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS, type ZodiacSign } from "@/lib/astro/signs";
 import {
   LOVE_BY_SIGN,
   LOVE_PATTERNS,
   LOVE_QUESTIONS,
-  LOVE_TEST_PATH,
   lovePatternFromAnswers,
   type LovePatternKey,
 } from "@/lib/love-test";
 import { SIGN_WINDOW } from "@/lib/sales-book";
-import { btnGhost, card, choiceButton, eyebrow, inlineLink, sectionCard } from "@/lib/ui";
+import { SIGN_SLUG } from "@/lib/year-2027";
+import { btnGhost, card, choiceButton, eyebrow, sectionCard } from "@/lib/ui";
 
 /** Wechselnde Reihenfolge, damit nicht immer dieselbe Antwort oben steht. */
 const ORDERS: LovePatternKey[][] = [
@@ -131,7 +130,8 @@ export function LoveTest() {
     );
   }
 
-  const pattern = LOVE_PATTERNS[lovePatternFromAnswers(answers)];
+  const patternKey = lovePatternFromAnswers(answers);
+  const pattern = LOVE_PATTERNS[patternKey];
   const love = LOVE_BY_SIGN[sign];
 
   return (
@@ -145,6 +145,15 @@ export function LoveTest() {
         <p className="mt-4 text-base leading-7 text-white/90">{pattern.text}</p>
         <p className="mt-3 text-base leading-7 text-white/75">{pattern.why}</p>
       </section>
+
+      <ResultMailCard
+        endpoint="/api/email/liebes-test"
+        payload={{ pattern: patternKey, sign: SIGN_SLUG[sign] }}
+        title="Möchtest du dein Ergebnis per E-Mail haben?"
+      >
+        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Liebesmuster zum Nachlesen und den
+        ganzen Guide mit sieben kleinen Schritten für eine Woche. Kostenlos.
+      </ResultMailCard>
 
       <section className={sectionCard}>
         <h2 className="text-2xl font-semibold tracking-tight">Was dir jetzt hilft</h2>
@@ -170,34 +179,6 @@ export function LoveTest() {
       </section>
 
       <VollreportCoachingCta context="relationship" sign={sign} />
-
-      <section className="rounded-3xl border border-gold-ink/20 bg-gold/10 p-6 sm:p-8">
-        <div className="grid gap-6 md:grid-cols-2 md:items-center">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Der ganze Guide, kostenlos
-            </h2>
-            <p className="mt-3 text-base leading-7 text-black/75">
-              Alle vier Muster, alle zwölf Sternzeichen und sieben kleine
-              Schritte für eine Woche. Zum Lesen, Ausfüllen und Weitergeben.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-black/5 bg-white p-5">
-            <EmailForm
-              source="liebes_test"
-              redirectTo={`${LOVE_TEST_PATH}/guide`}
-              submitLabel="Guide kostenlos laden"
-            />
-            <p className="mt-3 text-sm leading-6 text-black/65">
-              Wie wir mit deiner Adresse umgehen, steht in der{" "}
-              <Link href="/datenschutz" className={inlineLink}>
-                Datenschutzerklärung
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
-      </section>
 
       <p className="text-sm leading-6 text-black/65">
         Der Test ist ein Spiegel zum Nachdenken, keine Diagnose. Macht dir
