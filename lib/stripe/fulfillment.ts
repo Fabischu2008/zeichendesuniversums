@@ -14,6 +14,7 @@ import { sendPosterEmail } from "@/lib/poster/email";
 import { getPaidPosterOrder } from "@/lib/poster/order";
 import { createProfileAccessToken } from "@/lib/profile-access-token";
 import { buildProfileAccessWithUnlockUrl } from "@/lib/profile-unlock-url";
+import { sendSaleNotice } from "@/lib/sale-notice";
 import { getSiteUrl } from "@/lib/site";
 import {
   getPaidBookCheckoutSessionInfo,
@@ -129,6 +130,15 @@ async function finish(
  * muss seinen Zugang trotzdem bekommen.
  */
 export async function fulfillCheckoutSession(
+  sessionId: string,
+): Promise<FulfillmentResult> {
+  const result = await deliverCheckoutSession(sessionId);
+  // „sent“ gibt es pro Kauf nur einmal, also auch nur eine Meldung an uns.
+  if (result.status === "sent") await sendSaleNotice(sessionId.trim());
+  return result;
+}
+
+async function deliverCheckoutSession(
   sessionId: string,
 ): Promise<FulfillmentResult> {
   const sid = sessionId.trim();

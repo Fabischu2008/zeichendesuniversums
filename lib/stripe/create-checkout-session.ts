@@ -375,6 +375,8 @@ export async function createCheckoutSessionForProduct(
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}&productId=${encodeURIComponent(product.id)}`,
       cancel_url: cancelUrl,
       metadata,
+      // Damit in der Zahlungsliste bei Stripe steht, was gekauft wurde.
+      payment_intent_data: { description: product.name },
     });
 
     if (!session.url) {
