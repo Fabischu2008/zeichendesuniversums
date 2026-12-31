@@ -8,6 +8,7 @@ import { ProfileAccessLinkCard } from "@/components/ProfileAccessLinkCard";
 import { StripeCompatibilityEmailOnce } from "@/components/StripeCompatibilityEmailOnce";
 import { BookEmailButton } from "@/components/BookEmailButton";
 import { StripeProfileEmailOnce } from "@/components/StripeProfileEmailOnce";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { StripSuccessEmailQuery } from "@/components/StripSuccessEmailQuery";
 import { buildCompatibilityAccessLinks } from "@/lib/compatibility-access-links";
 import {
@@ -439,6 +440,17 @@ export default async function SuccessPage({
                 />
               ) : null}
             </section>
+            {bookPaid.ok ? (
+              <ResultMailCard
+                endpoint="/api/email/newsletter"
+                title="Magst du in Verbindung bleiben?"
+                buttonLabel="Kostenlos eintragen"
+                isNewsletter
+              >
+                Ich schreibe dir, wenn es etwas Neues zu deinem Sternzeichen gibt.
+                Kostenlos und jederzeit abbestellbar.
+              </ResultMailCard>
+            ) : null}
           </div>
         </main>
       </>

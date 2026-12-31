@@ -4,6 +4,7 @@ import {
   PRODUCT_ID_COMPAT_PAARANALYSE,
 } from "@/lib/cms";
 import { buildBookDownloadUrl, createBookAccessToken } from "@/lib/book-access-token";
+import { scheduleAfterSaleMail } from "@/lib/after-sale-email";
 import { sendBookAccessEmail } from "@/lib/email-book-access";
 import { buildCompatibilityAccessLinks } from "@/lib/compatibility-access-links";
 import {
@@ -133,8 +134,10 @@ export async function fulfillCheckoutSession(
   sessionId: string,
 ): Promise<FulfillmentResult> {
   const result = await deliverCheckoutSession(sessionId);
-  // „sent“ gibt es pro Kauf nur einmal, also auch nur eine Meldung an uns.
-  if (result.status === "sent") await sendSaleNotice(sessionId.trim());
+  // „sent“ gibt es pro Kauf nur einmal, also auch diese beiden Mails.
+  if (result.status === "sent") {
+    await Promise.all([sendSaleNotice(sessionId.trim()), scheduleAfterSaleMail(sessionId.trim())]);
+  }
   return result;
 }
 
