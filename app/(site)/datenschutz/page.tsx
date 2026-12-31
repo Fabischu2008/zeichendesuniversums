@@ -113,6 +113,14 @@ export default function DatenschutzPage() {
         Bestätigung.
       </p>
       <p>
+        Wenn du ein Sternzeichen-Buch kaufst, schicken wir dir ein paar Tage
+        später einmalig eine E-Mail mit einem Lesetipp, der Frage nach deiner
+        Meinung und der Einladung zum Newsletter. Dafür nutzen wir die
+        E-Mail-Adresse aus deinem Kauf (Art. 6 Abs. 1 lit. f DSGVO, § 7 Abs. 3
+        UWG). Du kannst dem jederzeit kostenlos widersprechen, eine kurze
+        Nachricht an {LEGAL_PROVIDER.email} genügt.
+      </p>
+      <p>
         Zur internen Organisation können Anmeldungen zusätzlich über einen
         automatisierten Webhook an <strong>Make (Integromat)</strong> und von
         dort in eine <strong>Google Sheets</strong>-Tabelle übermittelt werden.

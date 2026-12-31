@@ -1,3 +1,4 @@
+import { AFTER_SALE_FLAG, AFTER_SALE_NOTICE } from "@/lib/after-sale-email";
 import Stripe from "stripe";
 import { bookFileExists } from "@/lib/book-file";
 import {
@@ -344,6 +345,7 @@ export async function createCheckoutSessionForProduct(
   }
 
   const signBook = signBookById(product.id);
+  if (signBook) metadata[AFTER_SALE_FLAG] = "yes";
   const cancelUrl = signBook
     ? `${site}${signBook.href}`
     : product.id === PRODUCT_ID_BOOK_BALANCE ||
@@ -375,6 +377,9 @@ export async function createCheckoutSessionForProduct(
       success_url: `${site}/success?session_id={CHECKOUT_SESSION_ID}&productId=${encodeURIComponent(product.id)}`,
       cancel_url: cancelUrl,
       metadata,
+      // Damit in der Zahlungsliste bei Stripe steht, was gekauft wurde.
+      payment_intent_data: { description: product.name },
+      ...(signBook ? { custom_text: { submit: { message: AFTER_SALE_NOTICE } } } : {}),
     });
 
     if (!session.url) {
