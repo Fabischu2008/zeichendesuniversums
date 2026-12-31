@@ -7,7 +7,7 @@ import { btnPrimary, nightCard } from "@/lib/ui";
 import { SIGN_SLUG } from "@/lib/year-2027";
 
 /** Direkt unter dem Wort: Wort, Tage und Frage per E-Mail zum Aufheben. */
-export function YearMailCard({ sign, word }: { sign: ZodiacSign; word: string }) {
+export function YearMailCard({ sign }: { sign: ZodiacSign }) {
   const [email, setEmail] = useState("");
   const [website, setWebsite] = useState("");
   const [newsletter, setNewsletter] = useState(false);
@@ -45,7 +45,7 @@ export function YearMailCard({ sign, word }: { sign: ZodiacSign; word: string })
   if (status === "sent") {
     return (
       <section ref={statusRef} className={`${nightCard} scroll-mt-24`} role="status">
-        <h2 className="text-2xl font-semibold tracking-tight">Dein Wort ist unterwegs ✨</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">Deine E-Mail ist unterwegs ✨</h2>
         <p className="mt-3 text-base leading-7 text-white/85">
           Schau in dein Postfach: <strong className="break-all">{email}</strong>. Nichts da? Dann
           sieh bitte auch im Spam-Ordner nach.
@@ -63,10 +63,10 @@ export function YearMailCard({ sign, word }: { sign: ZodiacSign; word: string })
 
   return (
     <section className={nightCard}>
-      <h2 className="text-2xl font-semibold tracking-tight">Nimm dein Wort mit durch 2027</h2>
+      <h2 className="text-2xl font-semibold tracking-tight">Möchtest du das per E-Mail haben?</h2>
       <p className="mt-3 text-base leading-7 text-white/85">
-        Du bekommst „{word}“, deine wichtigsten Tage und deine Frage für das Jahr per E-Mail, zum
-        Aufheben. Kostenlos.
+        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
+        welche Tage für dich wichtig werden. Kostenlos.
       </p>
       <form onSubmit={onSubmit} className="mt-5 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row">
@@ -87,7 +87,7 @@ export function YearMailCard({ sign, word }: { sign: ZodiacSign; word: string })
             disabled={status === "loading"}
             className={`${btnPrimary} shrink-0 sm:h-13`}
           >
-            {status === "loading" ? "Wird verschickt…" : "Schick es mir"}
+            {status === "loading" ? "Wird verschickt…" : "Kostenlos zuschicken"}
           </button>
         </div>
         <div aria-hidden className="hidden">
