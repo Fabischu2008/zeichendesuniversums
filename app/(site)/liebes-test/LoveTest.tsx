@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInnerStep } from "@/hooks/useInnerStep";
+import { BookAfterMail } from "@/components/BookAfterMail";
 import { ResultMailCard } from "@/components/ResultMailCard";
 import { VollreportCoachingCta } from "@/components/VollreportCoachingCta";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS, type ZodiacSign } from "@/lib/astro/signs";
@@ -150,6 +151,7 @@ export function LoveTest() {
         endpoint="/api/email/liebes-test"
         payload={{ pattern: patternKey, sign: SIGN_SLUG[sign] }}
         title="Möchtest du dein Ergebnis per E-Mail haben?"
+        after={<BookAfterMail sign={sign} />}
       >
         Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Liebesmuster zum Nachlesen und den
         ganzen Guide mit sieben kleinen Schritten für eine Woche. Kostenlos.

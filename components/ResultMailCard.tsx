@@ -11,6 +11,7 @@ export function ResultMailCard({
   title = "Möchtest du das per E-Mail haben?",
   buttonLabel = "Kostenlos zuschicken",
   isNewsletter = false,
+  after,
   children,
 }: {
   endpoint: string;
@@ -20,6 +21,8 @@ export function ResultMailCard({
   buttonLabel?: string;
   /** Reine Newsletter-Anmeldung: kein Häkchen, dafür Hinweis auf die Bestätigung. */
   isNewsletter?: boolean;
+  /** Erscheint unter der Bestätigung, wenn die E-Mail unterwegs ist. */
+  after?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const [email, setEmail] = useState("");
@@ -74,6 +77,7 @@ export function ResultMailCard({
         >
           Adresse ändern oder noch einmal schicken
         </button>
+        {after}
       </section>
     );
   }
