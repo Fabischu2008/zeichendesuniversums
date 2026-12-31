@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/PageIntro";
+import { BookAfterMail } from "@/components/BookAfterMail";
 import { ResultMailCard } from "@/components/ResultMailCard";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -121,6 +122,7 @@ export default function FreebiePage() {
             endpoint="/api/email/guide"
             title="Hol dir den Guide"
             buttonLabel="Guide kostenlos zuschicken"
+            after={<BookAfterMail />}
           >
             Trag einfach deine E-Mail-Adresse ein. Der Guide kommt sofort in dein Postfach.
           </ResultMailCard>
