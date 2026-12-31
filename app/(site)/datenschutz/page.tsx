@@ -105,6 +105,13 @@ export default function DatenschutzPage() {
         bestätigst (Art. 6 Abs. 1 lit. a DSGVO).
       </p>
       <p>
+        Wenn du dir dein Wort für 2027 schicken lässt, verarbeiten wir deine
+        E-Mail-Adresse und das gewählte Sternzeichen, um dir die E-Mail
+        zuzustellen (Art. 6 Abs. 1 lit. b DSGVO). Auch hier bekommst du
+        Neuigkeiten und Angebote nur mit dem freiwilligen Häkchen und nach deiner
+        Bestätigung.
+      </p>
+      <p>
         Zur internen Organisation können Anmeldungen zusätzlich über einen
         automatisierten Webhook an <strong>Make (Integromat)</strong> und von
         dort in eine <strong>Google Sheets</strong>-Tabelle übermittelt werden.

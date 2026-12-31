@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { EmailForm } from "@/components/EmailForm";
 import { SignPicker2027 } from "@/components/SignPicker2027";
+import { YearMailCard } from "@/components/YearMailCard";
 import { ZODIAC_SIGNS, ZODIAC_SYMBOLS } from "@/lib/astro/signs";
 import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/lib/brand";
 import { checkoutHrefForProduct } from "@/lib/cms";
 import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, signBookBySign } from "@/lib/sign-books";
 import { absoluteUrl } from "@/lib/site";
-import { btnOnNight, btnPrimary, card, inlineLink, nightCard, sectionCard } from "@/lib/ui";
+import { btnOnNight, btnPrimary, card, nightCard, sectionCard } from "@/lib/ui";
 import { signFromSlug, SIGN_SLUG, YEAR_2027, year2027Href } from "@/lib/year-2027";
 
 type Props = { params: Promise<{ sign: string }> };
@@ -81,6 +81,8 @@ export default async function SignYearPage({ params }: Props) {
         <p className="mx-auto mt-6 max-w-md text-lg leading-8">{y.lead}</p>
       </section>
 
+      <YearMailCard sign={sign} word={y.word} />
+
       <section className={sectionCard}>
         <h2 className="text-2xl font-semibold tracking-tight">Was dahintersteckt</h2>
         <p className="mt-3 text-base leading-8 text-black/80">{y.body}</p>
@@ -143,20 +145,6 @@ export default async function SignYearPage({ params }: Props) {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className={sectionCard}>
-        <h2 className="text-2xl font-semibold tracking-tight">Bleib durch das Jahr begleitet</h2>
-        <p className="mb-5 mt-3 text-base leading-7 text-black/75">
-          Trag dich ein und bekomm Impulse zu Sternzeichen und Beziehungen per
-          E-Mail. Hinweise dazu stehen in der{" "}
-          <Link href="/datenschutz" className={inlineLink}>Datenschutzerklärung</Link>.
-        </p>
-        <EmailForm
-          source={`2027_${SIGN_SLUG[sign]}`}
-          redirectTo={null}
-          submitLabel="Kostenlos eintragen"
-        />
       </section>
 
       <section className={sectionCard}>

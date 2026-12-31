@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 const TEXTS = {
   ok: ["Du bist dabei", "Ab jetzt bekommst du Neuigkeiten zu deinem Sternzeichen. Abmelden kannst du dich jederzeit."],
-  abgelaufen: ["Der Link ist abgelaufen", "Lass dir dein Horoskop einfach noch einmal schicken. Dann bekommst du einen neuen Link."],
+  abgelaufen: ["Der Link ist abgelaufen", "Fordere die E-Mail einfach noch einmal an. Dann bekommst du einen neuen Link."],
   fehler: ["Das hat gerade nicht geklappt", "Bitte klick in ein paar Minuten noch einmal auf den Link in der E-Mail."],
 } as const;
 

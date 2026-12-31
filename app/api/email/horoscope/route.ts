@@ -14,20 +14,11 @@ import { createProfileAccessToken } from "@/lib/profile-access-token";
 import { buildProfileAccessWithUnlockUrl } from "@/lib/profile-unlock-url";
 import { saveLead } from "@/lib/save-lead";
 import { getSiteUrl } from "@/lib/site";
+import { createThrottle } from "@/lib/throttle";
 
 export const runtime = "nodejs";
 
-/** Einfache Bremse je Serverinstanz, damit niemand fremde Postfächer flutet. */
-const WINDOW_MS = 60 * 60 * 1000;
-const hits = new Map<string, number[]>();
-
-function tooMany(key: string, limit: number): boolean {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (hits.size > 5000) hits.clear();
-  hits.set(key, [...recent, now]);
-  return recent.length >= limit;
-}
+const tooMany = createThrottle();
 
 function str(value: unknown, max: number): string {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
