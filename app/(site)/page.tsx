@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AboutDominik } from "@/components/AboutDominik";
 import { ResultMailCard } from "@/components/ResultMailCard";
 import { GiftBadge } from "@/components/GiftBadge";
 import { Hero } from "@/components/Hero";
@@ -214,6 +215,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <AboutDominik />
 
       <section>
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">

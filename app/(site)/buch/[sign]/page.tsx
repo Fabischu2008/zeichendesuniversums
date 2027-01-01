@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AboutDominik } from "@/components/AboutDominik";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ZODIAC_SYMBOLS } from "@/lib/astro/signs";
@@ -222,6 +223,8 @@ export default async function SignBookPage({ params }: Props) {
             ))}
           </ol>
         </section>
+
+        <AboutDominik />
 
         <section className={nightCard}>
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
