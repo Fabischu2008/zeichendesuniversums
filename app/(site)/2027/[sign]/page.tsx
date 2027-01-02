@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AboutDominik } from "@/components/AboutDominik";
 import { SignPicker2027 } from "@/components/SignPicker2027";
 import { BookAfterMail } from "@/components/BookAfterMail";
 import { ResultMailCard } from "@/components/ResultMailCard";
@@ -10,7 +11,7 @@ import { SITE_NAME, SOCIAL_PREVIEW_IMAGE, SOCIAL_PREVIEW_IMAGE_SIZE } from "@/li
 import { checkoutHrefForProduct } from "@/lib/cms";
 import { PRICE_SIGN_BOOK, SIGN_BOOK_PAGES, signBookBySign } from "@/lib/sign-books";
 import { absoluteUrl } from "@/lib/site";
-import { btnOnNight, btnPrimary, card, nightCard, sectionCard } from "@/lib/ui";
+import { btnOnNight, btnPrimary, card, eyebrowOnNight, nightCard, sectionCard } from "@/lib/ui";
 import { signFromSlug, SIGN_SLUG, YEAR_2027, year2027Href } from "@/lib/year-2027";
 
 type Props = { params: Promise<{ sign: string }> };
@@ -82,19 +83,53 @@ export default async function SignYearPage({ params }: Props) {
         <p className="mx-auto mt-6 max-w-md text-lg leading-8">{y.lead}</p>
       </section>
 
-      <ResultMailCard
-        endpoint="/api/email/year-2027"
-        payload={{ sign: SIGN_SLUG[sign] }}
-        after={<BookAfterMail sign={sign} />}
-      >
-        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
-        welche Tage für dich wichtig werden. Kostenlos.
-      </ResultMailCard>
-
       <section className={sectionCard}>
         <h2 className="text-2xl font-semibold tracking-tight">Was dahintersteckt</h2>
         <p className="mt-3 text-base leading-8 text-black/80">{y.body}</p>
         <p className="mt-4 border-t border-black/10 pt-4 text-sm leading-7 text-black/70">{y.sky}</p>
+      </section>
+
+      <section className={nightCard}>
+        <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-8">
+          <Image
+            src={book.cover}
+            alt={`Buch ${sign} 2027: ${book.title}`}
+            width={638}
+            height={906}
+            sizes="180px"
+            className="mx-auto w-44 rounded-xl shadow-2xl shadow-black/60 sm:w-full"
+          />
+          <div>
+            <p className={eyebrowOnNight}>Dein {sign}-Buch für 2027</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">
+              Kennst du das von dir?
+            </h2>
+            <ul className="mt-4 space-y-3 text-base leading-7 text-white/90">
+              {book.known.map((line) => (
+                <li key={line} className="flex gap-3">
+                  <span aria-hidden className="text-gold">✓</span>
+                  {line}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-base leading-7 text-white/85">
+              Im Buch liest du, woher das kommt, und bekommst drei Schritte
+              heraus. Dazu dein Jahr 2027, Monat für Monat.
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <Link href={checkoutHrefForProduct(book.id)} className={btnPrimary}>
+                Buch kaufen · {eur.format(PRICE_SIGN_BOOK)}
+              </Link>
+              <Link href={book.href} className={btnOnNight}>
+                Erst reinschauen
+              </Link>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-lilac">
+              {SIGN_BOOK_PAGES} Seiten, sofort lesbar. Einmal zahlen, kein Abo,
+              kein gedrucktes Buch.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className={sectionCard}>
@@ -119,41 +154,16 @@ export default async function SignYearPage({ params }: Props) {
         </div>
       </section>
 
-      <section className={nightCard}>
-        <div className="grid items-center gap-6 sm:grid-cols-[180px_1fr] sm:gap-8">
-          <Image
-            src={book.cover}
-            alt={`Buch ${sign} 2027: ${book.title}`}
-            width={638}
-            height={906}
-            sizes="180px"
-            className="mx-auto w-44 rounded-xl shadow-2xl shadow-black/60 sm:w-full"
-          />
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight">
-              Willst du mehr? Dein{" "}
-              <span className="whitespace-nowrap">{sign}-Buch</span> für 2027
-            </h2>
-            <ul className="mt-4 space-y-2 text-base leading-7 text-white/85">
-              <li><span aria-hidden className="mr-2 text-gold">✓</span>Warum du so bist, wie du bist</li>
-              <li><span aria-hidden className="mr-2 text-gold">✓</span>Was dir in Liebe und Geld hilft</li>
-              <li><span aria-hidden className="mr-2 text-gold">✓</span>Dein Jahr 2027, Monat für Monat</li>
-            </ul>
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link href={checkoutHrefForProduct(book.id)} className={btnPrimary}>
-                Buch kaufen · {eur.format(PRICE_SIGN_BOOK)}
-              </Link>
-              <Link href={book.href} className={btnOnNight}>
-                Erst reinschauen
-              </Link>
-            </div>
-            <p className="mt-3 text-sm leading-6 text-lilac">
-              {SIGN_BOOK_PAGES} Seiten, sofort lesbar. Einmal zahlen, kein Abo,
-              kein gedrucktes Buch.
-            </p>
-          </div>
-        </div>
-      </section>
+      <ResultMailCard
+        endpoint="/api/email/year-2027"
+        payload={{ sign: SIGN_SLUG[sign] }}
+        after={<BookAfterMail sign={sign} />}
+      >
+        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
+        welche Tage für dich wichtig werden. Kostenlos.
+      </ResultMailCard>
+
+      <AboutDominik />
 
       <section className={sectionCard}>
         <h2 className="mb-5 text-2xl font-semibold tracking-tight">
@@ -167,6 +177,13 @@ export default async function SignYearPage({ params }: Props) {
         Vorhersage. Die Termine sind astronomisch berechnet und gelten in
         deutscher Zeit.
       </p>
+
+      <div className="sticky bottom-3 z-20 flex items-center justify-between gap-3 rounded-full border border-gold/60 bg-night py-2 pl-5 pr-2 text-white shadow-xl shadow-black/30 sm:hidden">
+        <span className="text-base font-medium">{sign}-Buch 2027</span>
+        <Link href={book.href} className={`${btnPrimary} shrink-0`}>
+          Ansehen · {eur.format(PRICE_SIGN_BOOK)}
+        </Link>
+      </div>
     </div>
   );
 }
