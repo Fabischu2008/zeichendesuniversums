@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AboutDominik } from "@/components/AboutDominik";
 import { notFound } from "next/navigation";
+import { ResultMailCard } from "@/components/ResultMailCard";
 import { JsonLd } from "@/components/JsonLd";
 import { ZODIAC_SYMBOLS } from "@/lib/astro/signs";
 import { SITE_NAME } from "@/lib/brand";
@@ -243,6 +244,16 @@ export default async function SignBookPage({ params }: Props) {
             </Link>
           </div>
         </section>
+
+        <ResultMailCard
+          endpoint="/api/email/year-2027"
+          payload={{ sign: book.slug }}
+          title="Noch nicht sicher? Hol dir erst dein Wort"
+          askFirstName
+        >
+          Ich schicke dir kostenlos dein Wort für 2027, was es bedeutet und
+          deine wichtigsten Tage.
+        </ResultMailCard>
 
         <section className="space-y-3">
           <h2 className="text-2xl font-semibold tracking-tight">

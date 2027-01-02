@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { isValidProfileEmail } from "@/lib/email-profile-access";
 import { getResendApiKeyForProfileMail } from "@/lib/email-resend-env";
 import { getResendFromForProfileMail } from "@/lib/email-resend-from";
+import { cleanFirstName } from "@/lib/first-name";
 import { createNewsletterToken } from "@/lib/newsletter-token";
 import { saveLead } from "@/lib/save-lead";
 import { getSiteUrl } from "@/lib/site";
@@ -79,6 +80,7 @@ export async function sendFreeMail(params: {
   }
 
   const saved = await saveLead({
+    firstName: cleanFirstName(body?.firstName),
     source: newsletter && !optInOnly ? `${source}_newsletter_offen` : source,
     email,
     page,

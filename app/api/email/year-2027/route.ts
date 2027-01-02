@@ -1,3 +1,4 @@
+import { cleanFirstName } from "@/lib/first-name";
 import { bad, sendFreeMail, str } from "@/lib/send-free-mail";
 import { signFromSlug, year2027Href } from "@/lib/year-2027";
 import { buildYear2027Email } from "@/lib/year-2027-email";
@@ -14,6 +15,6 @@ export async function POST(req: Request) {
     body,
     source: "wort_2027",
     page: year2027Href(sign),
-    build: (ctx) => buildYear2027Email({ sign, ...ctx }),
+    build: (ctx) => buildYear2027Email({ sign, firstName: cleanFirstName(body?.firstName), ...ctx }),
   });
 }
