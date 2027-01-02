@@ -7,7 +7,14 @@ import {
   socialOpenGraphImages,
   socialTwitterImages,
 } from "@/lib/social-metadata";
+import { SignPicker2027 } from "@/components/SignPicker2027";
+import { PRICE_SIGN_BOOK } from "@/lib/sign-books";
 import { absoluteUrl } from "@/lib/site";
+import { btnPrimary, sectionCard } from "@/lib/ui";
+
+const PRICE = new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(
+  PRICE_SIGN_BOOK,
+);
 
 const path = "/tools";
 const url = absoluteUrl(path);
@@ -251,6 +258,20 @@ export default function ToolsPage() {
           der <Link href="/tools/compatibility">Paaranalyse</Link>.
         </p>
       </PageIntro>
+
+      <section className={sectionCard}>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          Dein Wort für 2027
+        </h2>
+        <p className="mb-5 mt-2 text-base leading-7 text-black/75">
+          Tippe auf dein Sternzeichen und lies sofort, was das Jahr für dich
+          bereithält.
+        </p>
+        <SignPicker2027 />
+        <Link href="/buch" className={`${btnPrimary} mt-6 w-full sm:w-auto`}>
+          Dein Sternzeichen-Buch · {PRICE}
+        </Link>
+      </section>
 
       <div className="grid gap-6 md:grid-cols-2 lg:gap-8 xl:grid-cols-6 xl:[&>*:nth-child(n+4)]:col-span-3 xl:[&>*]:col-span-2">
         {tools.map((tool) => (
