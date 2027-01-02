@@ -18,6 +18,7 @@ const SOURCE_LABEL: Record<string, string> = {
   guide_newsletter_offen: "Kostenloser Guide, Newsletter noch nicht bestätigt",
   newsletter_offen: "Newsletter noch nicht bestätigt",
   newsletter_bestaetigt: "Newsletter bestätigt",
+  newsletter_abgemeldet: "Newsletter ABGEMELDET, bitte nicht mehr anschreiben",
 };
 
 /**

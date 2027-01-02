@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { readNewsletterToken } from "@/lib/newsletter-token";
 import { saveLead } from "@/lib/save-lead";
 import { absoluteUrl } from "@/lib/site";
+import { scheduleWelcomeMail } from "@/lib/welcome-email";
 
 export const runtime = "nodejs";
 
@@ -13,6 +14,7 @@ export async function GET(req: Request) {
     return NextResponse.redirect(absoluteUrl("/newsletter/bestaetigt?status=abgelaufen"));
   }
   const saved = await saveLead({ source: "newsletter_bestaetigt", email, page: "/api/email/confirm" });
+  if (saved) await scheduleWelcomeMail(email);
   return NextResponse.redirect(
     absoluteUrl(saved ? "/newsletter/bestaetigt" : "/newsletter/bestaetigt?status=fehler"),
   );
