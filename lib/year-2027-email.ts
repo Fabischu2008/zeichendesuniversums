@@ -9,18 +9,21 @@ const NOTE = "Astrologie ist ein Spiegel zur Selbstreflexion, keine gesicherte V
 /** Wort, Tage und Frage für 2027 zum Aufheben, im Stil der Horoskop-Mail. */
 export function buildYear2027Email(params: {
   sign: ZodiacSign;
+  /** Freiwillig, für die persönliche Anrede. */
+  firstName?: string;
   assetBase: string;
   /** Nur gesetzt, wenn das freiwillige Häkchen aktiv war. */
   confirmUrl?: string | null;
 }) {
-  const { sign, assetBase, confirmUrl } = params;
+  const { sign, firstName, assetBase, confirmUrl } = params;
+  const who = firstName || sign;
   const y = YEAR_2027[sign];
   const site = assetBase.replace(/^https?:\/\//, "");
   const chartUrl = `${assetBase}/tools/birth-chart`;
   const subject = `Dein Wort für 2027: ${y.word} ✨`;
 
   const text = [
-    `${sign}, dein Wort für 2027 ist: ${y.word}`,
+    `${who}, dein Wort für 2027 ist: ${y.word}`,
     y.lead,
     "",
     y.body,
@@ -52,7 +55,7 @@ export function buildYear2027Email(params: {
   <tr><td align="center" style="padding:4px 28px 26px 28px;">
     <p style="margin:0;font-family:${SERIF};font-size:18px;color:${GOLD};">${esc(SITE_NAME)}</p>
     <img src="${esc(`${assetBase}/images/email/${SIGN_ICON[sign]}.png`)}" width="56" height="56" alt="" style="display:block;border:0;margin:20px auto 0 auto;"/>
-    <p style="margin:12px 0 0 0;font-family:${SANS};font-size:16px;color:${LILAC};">${esc(sign)}, dein Wort für 2027</p>
+    <p style="margin:12px 0 0 0;font-family:${SANS};font-size:16px;color:${LILAC};">${esc(who)}, dein Wort für 2027</p>
     <h1 style="margin:6px 0 0 0;font-family:${SERIF};font-size:42px;line-height:1.15;color:#ffffff;">${esc(y.word)}</h1>
     <p style="margin:12px 0 0 0;font-family:${SERIF};font-size:20px;line-height:1.5;color:${GOLD};">${esc(y.lead)}</p>
   </td></tr>

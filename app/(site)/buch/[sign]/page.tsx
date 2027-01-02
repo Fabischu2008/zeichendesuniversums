@@ -249,6 +249,7 @@ export default async function SignBookPage({ params }: Props) {
           endpoint="/api/email/year-2027"
           payload={{ sign: book.slug }}
           title="Noch nicht sicher? Hol dir erst dein Wort"
+          askFirstName
         >
           Ich schicke dir kostenlos dein Wort für 2027, was es bedeutet und
           deine wichtigsten Tage.

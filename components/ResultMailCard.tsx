@@ -11,6 +11,7 @@ export function ResultMailCard({
   title = "Möchtest du das per E-Mail haben?",
   buttonLabel = "Kostenlos zuschicken",
   isNewsletter = false,
+  askFirstName = false,
   after,
   children,
 }: {
@@ -21,11 +22,14 @@ export function ResultMailCard({
   buttonLabel?: string;
   /** Reine Newsletter-Anmeldung: kein Häkchen, dafür Hinweis auf die Bestätigung. */
   isNewsletter?: boolean;
+  /** Zusätzliches freiwilliges Feld für den Vornamen. */
+  askFirstName?: boolean;
   /** Erscheint unter der Bestätigung, wenn die E-Mail unterwegs ist. */
   after?: React.ReactNode;
   children: React.ReactNode;
 }) {
   const [email, setEmail] = useState("");
+  const [firstName, setFirstName] = useState("");
   const [website, setWebsite] = useState("");
   const [newsletter, setNewsletter] = useState(false);
   const [status, setStatus] = useState<"idle" | "loading" | "sent">("idle");
@@ -46,7 +50,7 @@ export function ResultMailCard({
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ...payload, email, website, newsletter }),
+        body: JSON.stringify({ ...payload, firstName, email, website, newsletter }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string };
       if (!res.ok || !data.ok) {
@@ -89,6 +93,19 @@ export function ResultMailCard({
         {children}
       </p>
       <form onSubmit={onSubmit} className="mt-5 space-y-4">
+        {askFirstName ? (
+          <input
+            type="text"
+            name="given-name"
+            aria-label="Dein Vorname, freiwillig"
+            autoComplete="given-name"
+            maxLength={24}
+            placeholder="Dein Vorname (freiwillig)"
+            value={firstName}
+            onChange={(e) => setFirstName(e.target.value)}
+            className="h-13 w-full min-w-0 rounded-2xl border border-white/20 bg-white px-4 text-base text-black outline-none placeholder:text-black/55 focus:border-gold"
+          />
+        ) : null}
         <div className="flex flex-col gap-3 sm:flex-row">
           <input
             type="email"
