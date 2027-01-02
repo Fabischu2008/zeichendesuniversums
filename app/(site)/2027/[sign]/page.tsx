@@ -156,11 +156,12 @@ export default async function SignYearPage({ params }: Props) {
 
       <ResultMailCard
         endpoint="/api/email/year-2027"
+        title="Noch nicht sicher? Nimm dein Wort mit"
         payload={{ sign: SIGN_SLUG[sign] }}
         after={<BookAfterMail sign={sign} />}
       >
-        Trag einfach deine E-Mail-Adresse ein. Du bekommst dein Wort für 2027, was es bedeutet und
-        welche Tage für dich wichtig werden. Kostenlos.
+        Ich schicke dir dein Wort für 2027, was es bedeutet und deine wichtigsten Tage zum
+        Nachlesen. Kostenlos, ein Feld genügt.
       </ResultMailCard>
 
       <AboutDominik />
